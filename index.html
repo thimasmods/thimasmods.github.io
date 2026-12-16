@@ -204,6 +204,9 @@
     padding:16px;margin-top:16px}
   .sendok h4{margin:0 0 8px;font-size:18px;color:var(--green2)}
   .sendok p{margin:6px 0;color:#e8eef6;word-break:break-word}
+  .sendok .sharehint{font-size:17px}
+  .sendok .sharehint b{color:var(--gold)}
+  .sendok .altlabel{color:var(--mut);font-size:14.5px;margin-top:16px}
 
   .pixbox{background:var(--bg2);border:4px solid var(--line);
     box-shadow:inset 0 0 0 2px #33445c;padding:18px;text-align:center}
@@ -617,7 +620,7 @@
     </details>
     <details>
       <summary>Como mando meu mod pra vitrine MODS DA GALERA?</summary>
-      <p>Na parte MODS DA GALERA aqui do site tem o botão grande <b>ENVIAR MEU MOD</b>. Aperta ele, preenche nome do mod, teu nome e descrição curta, escolhe o arquivo .lmmod (e um print, se tiver) e aperta <b>PREPARAR ENVIO</b>: o site baixa um pacote de envio pronto no teu aparelho. Aí aperta <b>MANDAR PRO CRIADOR</b>, que abre teu e-mail já endereçado pra ele — <b>anexa o pacote baixado</b> antes de enviar. Ele recebe, avalia e testa: só entra na vitrine o mod que ele aprovar. Mod quebrado ou com código estranho não entra.</p>
+      <p>Na parte MODS DA GALERA aqui do site tem o botão grande <b>ENVIAR MEU MOD</b>. Aperta ele, preenche nome do mod, teu nome e descrição curta, escolhe o arquivo .lmmod (e um print, se tiver) e aperta <b>PREPARAR ENVIO</b>: o site monta um pacote de envio pronto. Aí aperta <b>ENVIAR COM ANEXO</b>, escolhe o Gmail e manda para <b>thomasgocalves1@gmail.com</b> — o pacote já vai anexado. Se esse botão não aparecer no teu navegador, aperta <b>MANDAR PRO CRIADOR</b> e <b>anexa o pacote baixado pelo clipe</b> antes de enviar. Ele recebe, avalia e testa: só entra na vitrine o mod que ele aprovar. Mod quebrado ou com código estranho não entra.</p>
     </details>
     <details>
       <summary>Como deixo feedback pro criador?</summary>
@@ -639,18 +642,18 @@
       aria-controls="sendBox">📤 ENVIAR MEU MOD</button>
     <ol class="sendsteps">
       <li><b>Preenche e escolhe o mod</b> — nome do mod, teu nome e o arquivo .lmmod.</li>
-      <li><b>Aperta PREPARAR ENVIO</b> e baixa o pacote de envio pronto.</li>
-      <li>Aperta <b>MANDAR PRO CRIADOR</b> e <b>anexa o pacote baixado</b> no e-mail que abrir.</li>
+      <li><b>Aperta PREPARAR ENVIO</b> e o site monta o pacote de envio pronto.</li>
+      <li>Aperta <b>ENVIAR COM ANEXO</b>, escolhe o Gmail e manda pro criador — <b>o pacote já vai anexado</b>.</li>
       <li>Ele avalia e testa: <b>se aprovar, teu mod entra na vitrine</b> pra todo mundo baixar.</li>
     </ol>
 
     <div id="sendBox" class="panelbox sendbox hidden">
       <h3>📤 Enviar meu mod pra vitrine</h3>
       <p class="hint">Preenche aqui embaixo e aperta <b>PREPARAR ENVIO</b>: o site monta
-        <b>um pacote só</b> com teu .lmmod, o print e as informações, e baixa ele no teu aparelho.
-        Aí aperta <b>MANDAR PRO CRIADOR</b>: abre teu e-mail já endereçado pra ele —
-        é só <b>anexar o pacote baixado</b> e enviar. Ele avalia na área dele e só então
-        o mod entra na vitrine.</p>
+        <b>um pacote só</b> com teu .lmmod, o print e as informações.
+        Aí aperta <b>ENVIAR COM ANEXO</b>, escolhe o Gmail e manda para
+        <b>thomasgocalves1@gmail.com</b> — o pacote já vai anexado, sem precisar de clipe.
+        Ele avalia na área dele e só então o mod entra na vitrine.</p>
       <form id="sendForm" novalidate>
         <div class="field">
           <label for="sendModName">Nome do mod</label>
@@ -692,8 +695,8 @@
       <h3 style="margin-top:0;font-size:20px">Quer ver teu mod aqui?</h3>
       <ol class="rules">
         <li><b>Faz teu mod</b> no app e baixa o arquivo <b>.lmmod</b>.</li>
-        <li>Aperta o botão <b>ENVIAR MEU MOD</b> aqui em cima, preenche nome do mod, teu nome e descrição curta, escolhe o .lmmod e um print, e aperta <b>PREPARAR ENVIO</b> pra baixar o pacote.</li>
-        <li>Aperta <b>MANDAR PRO CRIADOR</b>, <b>anexa o pacote baixado</b> no e-mail que abrir e envia. Ele <b>recebe, avalia e testa</b> o arquivo na área dele: só entra na vitrine o mod que ele aprovar.</li>
+        <li>Aperta o botão <b>ENVIAR MEU MOD</b> aqui em cima, preenche nome do mod, teu nome e descrição curta, escolhe o .lmmod e um print, e aperta <b>PREPARAR ENVIO</b> pra montar o pacote.</li>
+        <li>Aperta <b>ENVIAR COM ANEXO</b>, escolhe o Gmail e manda para <b>thomasgocalves1@gmail.com</b> — o pacote já vai anexado. Ele <b>recebe, avalia e testa</b> o arquivo na área dele: só entra na vitrine o mod que ele aprovar.</li>
         <li>Mod <b>quebrado, corrompido ou com código estranho não entra</b> — sem exceção.</li>
       </ol>
       <div class="warn">⚠️ Baixar mod da galera é por tua conta: mesmo aprovado, testa primeiro num
@@ -5889,9 +5892,9 @@ var INTENTS=[
  {id:"enviar-vitrine",q:"Como mando meu mod pra vitrine?",
   words:{enviar:3,vitrine:4,mod:1,email:2,anexar:3,pacote:3,botao:2,onde:1},
   phrases:[["mandar meu mod",6],["enviar meu mod",6],["mod pra vitrine",6],["onde esta o botao",5],["botao de enviar",5],["como mando",4],["como envio",4]],
-  a:"É no botão grande <b>📤 ENVIAR MEU MOD</b>, na parte <b>MODS DA GALERA</b> aqui do site. Preenche nome do mod, teu nome e descrição, escolhe o <b>.lmmod</b> (e um print, se tiver) e aperta <b>PREPARAR ENVIO</b>: o site baixa um <b>pacote de envio</b> no teu aparelho. Aí aperta <b>MANDAR PRO CRIADOR</b>, que abre teu e-mail já endereçado pro criador — <b>anexa o pacote baixado</b> antes de enviar. Ele avalia e testa; só entra na vitrine o que ele aprovar.",
+  a:"É no botão grande <b>📤 ENVIAR MEU MOD</b>, na parte <b>MODS DA GALERA</b> aqui do site. Preenche nome do mod, teu nome e descrição, escolhe o <b>.lmmod</b> (e um print, se tiver) e aperta <b>PREPARAR ENVIO</b>: o site monta um <b>pacote de envio</b> com tudo dentro. Aí aperta <b>ENVIAR COM ANEXO</b>, escolhe o <b>Gmail</b> e manda para <b>thomasgocalves1@gmail.com</b> — <b>o pacote já vai anexado</b>, sem precisar tocar no clipe. Se esse botão não aparecer no teu navegador, aperta <b>MANDAR PRO CRIADOR</b> e anexa o pacote baixado pelo clipe antes de enviar. Ele avalia e testa; só entra na vitrine o que ele aprovar.",
   actions:[["📤 Abrir o ENVIAR MEU MOD","enviar"],["Ver a vitrine","sec:galera"]],
-  depois:{a:"Preparou o pacote? Agora aperta o botão <b>MANDAR PRO CRIADOR</b> que aparece na tela: abre teu e-mail já endereçado e escrito. <b>Anexa o pacote de envio que baixou</b> e só então envia. O criador recebe, avalia, baixa pra testar e decide se deixa entrar na vitrine.",
+  depois:{a:"Preparou o pacote? Agora aperta o botão <b>ENVIAR COM ANEXO</b> que aparece na tela, escolhe o <b>Gmail</b> e manda para <b>thomasgocalves1@gmail.com</b> — o pacote já vai anexado. Se o botão não aparecer, usa o <b>MANDAR PRO CRIADOR</b> e anexa o pacote baixado pelo clipe. O criador recebe, avalia, baixa pra testar e decide se deixa entrar na vitrine.",
     actions:[["📤 Abrir o ENVIAR MEU MOD","enviar"]],next:"avaliar"}},
  {id:"avaliar",q:"Quem avalia os mods da vitrine?",
   words:{avaliar:4,aprovar:4,excluir:3,vitrine:2,criador:2},
@@ -6190,11 +6193,14 @@ renderVitrine();
 /* ================= ENVIAR MEU MOD ================= */
 /* ------------------------------------------------------------------
    CONTATO DO CRIADOR — e-mail que ele mandou publicar no site.
-   O envio funciona assim: a pessoa aperta PREPARAR ENVIO, baixa o
-   pacote de envio (.zip) e aperta MANDAR PRO CRIADOR, que abre o
-   e-mail dela já endereçado pra cá, com assunto e texto prontos.
-   E-mail não anexa arquivo sozinho: a tela manda anexar o pacote
-   baixado antes de enviar. O criador recebe, importa o pacote na
+   O envio funciona assim: a pessoa aperta PREPARAR ENVIO, o site
+   monta o pacote de envio (.zip) e mostra o botão ENVIAR COM ANEXO,
+   que usa o compartilhamento do aparelho (navigator.share com o
+   arquivo) — ela escolhe o Gmail e o pacote já vai anexado, com o
+   e-mail do criador escrito no texto pra ela saber pra quem mandar.
+   Sem suporte a compartilhar arquivo, ficam as alternativas: baixar
+   o pacote e MANDAR PRO CRIADOR (mailto), anexando pelo clipe.
+   O criador recebe, importa o pacote na
    área dele, avalia, baixa pra testar e decide se deixa entrar.
    ------------------------------------------------------------------ */
 var CONTATO_CRIADOR={whatsapp:"",email:"thomasgocalves1@gmail.com"};
@@ -6502,27 +6508,78 @@ function prepararEnvio(){
       ];
       if(printBytes)entries.push({name:printEntry,data:printBytes});
       var pacoteNome="envio-"+slugify(nome)+"-"+slugify(autor)+".zip";
-      downloadBlob(makeZipBlob(entries),pacoteNome);
+      var pacoteBlob=makeZipBlob(entries);
+      downloadBlob(pacoteBlob,pacoteNome);
       renderSendIssues(issues);
       var emailMod=buildModEmail(nome,autor,desc);
+      /* Arquivo do pacote pro compartilhamento do aparelho: no Android
+         a folha de compartilhamento abre já com o anexo — a pessoa
+         escolhe o Gmail e manda. Só mostra o botão se o navegador
+         confirmar que sabe compartilhar arquivo. */
+      var pacoteFile=null;
+      try{pacoteFile=new File([pacoteBlob],pacoteNome,{type:"application/zip"});}
+      catch(e){pacoteFile=null;}
+      var podeCompartilhar=false;
+      try{
+        podeCompartilhar=!!(pacoteFile&&navigator.share&&navigator.canShare
+          &&navigator.canShare({files:[pacoteFile]}));
+      }catch(e){podeCompartilhar=false;}
+      var textoCompartilhar=emailMod.corpo
+        +"\n\nManda para: "+EMAIL_CRIADOR;
+      var blocoCompartilhar=podeCompartilhar
+        ?'<p class="sharehint">Toca em <b>ENVIAR COM ANEXO</b>, escolhe o Gmail e manda para '
+          +'<b>'+esc(EMAIL_CRIADOR)+'</b> — o pacote já vai anexado.</p>'
+          +'<p style="margin:14px 0"><button class="cta big gold" type="button" '
+          +'id="shareSendBtn">📎 ENVIAR COM ANEXO</button></p>'
+          +'<p class="msg" id="shareSendMsg" role="status"></p>'
+          +'<p class="altlabel">Não deu certo por aí? Usa o caminho antigo:</p>'
+        :'<p>Agora aperta o botão aqui embaixo: abre teu e-mail já endereçado pro '
+          +'<b>CRIADOR: THIMAS</b>, com assunto e texto prontos.</p>';
       $("sendResult").innerHTML='<div class="sendok"><h4>✅ Pacote de envio pronto!</h4>'
-        +'<p>Baixei o pacote <b>'+esc(pacoteNome)+'</b> no teu aparelho, com o teu '
+        +'<p>Montei o pacote <b>'+esc(pacoteNome)+'</b> com o teu '
         +'<b>'+esc(modEntry)+'</b> do jeitinho que tu escolheu'
         +(printEntry?', o print <b>'+esc(printEntry)+'</b>':"")
-        +' e as informações do mod.</p>'
-        +'<p>Agora aperta o botão aqui embaixo: abre teu e-mail já endereçado pro '
-        +'<b>CRIADOR: THIMAS</b>, com assunto e texto prontos.</p>'
-        +'<p style="margin:14px 0"><a class="cta big gold" style="display:block;'
-        +'text-align:center;text-decoration:none" href="'+esc(emailMod.href)
-        +'">✉ MANDAR PRO CRIADOR</a></p>'
-        +'<p><b>⚠️ Antes de enviar, anexa o pacote '+esc(pacoteNome)+' que baixou</b> '
+        +' e as informações do mod — e já baixei uma cópia dele no teu aparelho.</p>'
+        +blocoCompartilhar
+        +'<p style="margin:14px 0"><a class="cta '+(podeCompartilhar?"small":"big gold")
+        +'" style="display:block;text-align:center;text-decoration:none" href="'
+        +esc(emailMod.href)+'">✉ MANDAR PRO CRIADOR</a></p>'
+        +'<p><b>⚠️ Nesse caminho, antes de enviar, anexa o pacote '+esc(pacoteNome)
+        +' que baixou, tocando no clipe de papel</b> '
         +'— o e-mail abre escrito, mas o anexo é tu que coloca.</p>'
+        +'<p style="margin:14px 0"><button class="cta small purple" type="button" '
+        +'id="downloadPacoteBtn">⬇ BAIXAR O PACOTE DE NOVO</button></p>'
         +'<p>Ele recebe, avalia e testa: <b>se aprovar, teu mod entra na vitrine MODS DA GALERA</b> '
         +'pra todo mundo baixar. Boa sorte! 💚</p>'
         +'<p style="margin-top:14px">Prefere mandar de outro jeito? O e-mail do criador é este:</p>'
         +'<div class="emailbox"><span class="addr">'+esc(EMAIL_CRIADOR)+'</span>'
         +'<button class="cta small gold" type="button" id="copyCreatorEmailBtn">COPIAR E-MAIL</button></div>'
         +'<p class="msg" id="sendEmailMsg" role="status"></p></div>';
+      if(podeCompartilhar){
+        $("shareSendBtn").addEventListener("click",function(){
+          var sbtn=this,smsg=$("shareSendMsg");
+          sbtn.disabled=true;
+          navigator.share({files:[pacoteFile],title:emailMod.assunto,
+            text:textoCompartilhar}).then(function(){
+            sbtn.disabled=false;
+            smsg.textContent="Pronto! Confere se mandou pro "+EMAIL_CRIADOR
+              +" com o pacote anexado. Boa sorte! 💚";
+          },function(err){
+            sbtn.disabled=false;
+            if(err&&err.name==="AbortError"){
+              /* a pessoa fechou a folha de compartilhamento: sem erro */
+              smsg.textContent="Tudo bem, não enviou nada ainda. "
+                +"Quando quiser, toca em ENVIAR COM ANEXO de novo.";
+            }else{
+              smsg.textContent="Não consegui abrir o compartilhamento aqui. "
+                +"Usa o MANDAR PRO CRIADOR aqui embaixo e anexa o pacote pelo clipe.";
+            }
+          });
+        });
+      }
+      $("downloadPacoteBtn").addEventListener("click",function(){
+        downloadBlob(pacoteBlob,pacoteNome);
+      });
       $("copyCreatorEmailBtn").addEventListener("click",function(){
         var msg=$("sendEmailMsg");
         function ok(){msg.textContent="E-mail do criador copiado: "+EMAIL_CRIADOR+" 💚";}
