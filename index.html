@@ -228,7 +228,7 @@
   .btnrow .cta{flex:1 1 200px;text-align:center}
 
   .lockbox{max-width:460px;margin:0 auto;text-align:center}
-  .lockbox input[type=password]{width:100%;min-height:56px;font-size:20px;text-align:center;
+  .lockbox input[type=password],.lockbox input[type=email]{width:100%;min-height:56px;font-size:20px;text-align:center;
     letter-spacing:4px;background:#0d1117;color:#fff;border:4px solid var(--line);padding:10px;margin:12px 0}
   .lockmsg{color:#ffb3ab;font-weight:800;min-height:26px;margin:8px 0 0}
   .filedrop{border:4px dashed #3d5069;background:var(--bg2);padding:22px 16px;text-align:center}
@@ -427,18 +427,34 @@
   footer .footnav a{font-family:"Press Start 2P",monospace;font-size:9px;color:var(--mut);
     text-decoration:none;border:3px solid var(--line);background:var(--panel);padding:9px 10px;line-height:1.4}
   footer .footnav a:hover,footer .footnav a:focus{color:#fff;background:var(--panel2)}
+  .limitsbox{background:#12283a;border:4px solid var(--line);box-shadow:inset 0 0 0 2px #24506e;
+    padding:16px 18px;margin:0 0 16px;color:#d6ecff}
+  .limitsbox h3{margin:0 0 8px;font-size:19px;color:#fff}
+  .limitsbox ul{margin:0;padding-left:22px}
+  .limitsbox li{margin:6px 0}
+  .limitsbox b{color:var(--gold)}
+  #credTop{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .sendstatus{font-weight:900;color:var(--gold);min-height:26px;margin:12px 0 0;text-align:center}
+  .creatorlists h3{font-family:"Press Start 2P",monospace;font-size:13px;color:var(--gold);
+    line-height:1.7;margin:26px 0 10px}
+  .creatorlists .none{color:var(--mut);margin:0 0 8px}
+  .fbcard{background:var(--bg2);border:3px solid var(--line);padding:14px;margin-bottom:12px}
+  .fbcard .fbmeta{color:var(--gold);font-weight:900}
+  .fbcard p{margin:6px 0;color:#e8eef6;word-break:break-word}
+  .fbcard .fbdate{color:var(--mut);font-size:13px}
+  .modcard .btnrow{margin-top:auto}
+  .modcard .btnrow .cta{flex:1 1 150px}
 
 </style>
 </head>
 <body>
 
-<div class="topbar"><span class="cred">CRIADOR: <b>THIMAS</b></span>
+<div class="topbar"><span class="cred" id="credTop">CRIADOR: <b>THIMAS</b></span>
   <div class="hud" aria-hidden="true"><span class="hearts"><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0232e" d="M1 0h3v1h1V0h3v3H7v1H6v1H5v1H4V5H3V4H2V3H1z"/><path fill="#ff7a7a" d="M2 1h2v1H2z"/></svg><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0232e" d="M1 0h3v1h1V0h3v3H7v1H6v1H5v1H4V5H3V4H2V3H1z"/><path fill="#ff7a7a" d="M2 1h2v1H2z"/></svg><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0232e" d="M1 0h3v1h1V0h3v3H7v1H6v1H5v1H4V5H3V4H2V3H1z"/><path fill="#ff7a7a" d="M2 1h2v1H2z"/></svg><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0232e" d="M1 0h3v1h1V0h3v3H7v1H6v1H5v1H4V5H3V4H2V3H1z"/><path fill="#ff7a7a" d="M2 1h2v1H2z"/></svg><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0232e" d="M1 0h3v1h1V0h3v3H7v1H6v1H5v1H4V5H3V4H2V3H1z"/><path fill="#ff7a7a" d="M2 1h2v1H2z"/></svg></span><span class="lvl">LVL 99</span><span class="food"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABO0lEQVR42mNsaGhgoAQwMVAIWNAF7Hn2/IexD35xYSTJBfY8e/7z8AkwwLA9z57/zHeW/CfKAO6HS/5/+fIdRXLb0QcMn77+YPh6cc5/gl64/fQzg76qBFxi1fYLDHJi3Aw6qqJQkT3/sXkJ7gIpq0zGbcfvMbx49hyu2cJYFe4dBgYGBuUva//jDcS3n34yHLn8ikFOjJvBVFcWxTUIMOc/t34KI9ZAVHbMZbz77DMDAwMDw99f31C8EuZpwBDmacDgZa3AgBywGNGo417AeGB7//9rTz4z8LA9gnsFGdx79pFBXgVPQtL1LGR8/e4bw5uPPyGu+YEaO5+//yacEnXcCxg/f//NcOPRJ4bvv34yfPn0geHLpw8Mi7bdRFHHSCgvXNk54f+/vwwMTMyohuMMA2wuoWlmotgAACUlechtHgwWAAAAAElFTkSuQmCC" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABO0lEQVR42mNsaGhgoAQwMVAIWNAF7Hn2/IexD35xYSTJBfY8e/7z8AkwwLA9z57/zHeW/CfKAO6HS/5/+fIdRXLb0QcMn77+YPh6cc5/gl64/fQzg76qBFxi1fYLDHJi3Aw6qqJQkT3/sXkJ7gIpq0zGbcfvMbx49hyu2cJYFe4dBgYGBuUva//jDcS3n34yHLn8ikFOjJvBVFcWxTUIMOc/t34KI9ZAVHbMZbz77DMDAwMDw99f31C8EuZpwBDmacDgZa3AgBywGNGo417AeGB7//9rTz4z8LA9gnsFGdx79pFBXgVPQtL1LGR8/e4bw5uPPyGu+YEaO5+//yacEnXcCxg/f//NcOPRJ4bvv34yfPn0geHLpw8Mi7bdRFHHSCgvXNk54f+/vwwMTMyohuMMA2wuoWlmotgAACUlechtHgwWAAAAAElFTkSuQmCC" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABO0lEQVR42mNsaGhgoAQwMVAIWNAF7Hn2/IexD35xYSTJBfY8e/7z8AkwwLA9z57/zHeW/CfKAO6HS/5/+fIdRXLb0QcMn77+YPh6cc5/gl64/fQzg76qBFxi1fYLDHJi3Aw6qqJQkT3/sXkJ7gIpq0zGbcfvMbx49hyu2cJYFe4dBgYGBuUva//jDcS3n34yHLn8ikFOjJvBVFcWxTUIMOc/t34KI9ZAVHbMZbz77DMDAwMDw99f31C8EuZpwBDmacDgZa3AgBywGNGo417AeGB7//9rTz4z8LA9gnsFGdx79pFBXgVPQtL1LGR8/e4bw5uPPyGu+YEaO5+//yacEnXcCxg/f//NcOPRJ4bvv34yfPn0geHLpw8Mi7bdRFHHSCgvXNk54f+/vwwMTMyohuMMA2wuoWlmotgAACUlechtHgwWAAAAAElFTkSuQmCC" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABO0lEQVR42mNsaGhgoAQwMVAIWNAF7Hn2/IexD35xYSTJBfY8e/7z8AkwwLA9z57/zHeW/CfKAO6HS/5/+fIdRXLb0QcMn77+YPh6cc5/gl64/fQzg76qBFxi1fYLDHJi3Aw6qqJQkT3/sXkJ7gIpq0zGbcfvMbx49hyu2cJYFe4dBgYGBuUva//jDcS3n34yHLn8ikFOjJvBVFcWxTUIMOc/t34KI9ZAVHbMZbz77DMDAwMDw99f31C8EuZpwBDmacDgZa3AgBywGNGo417AeGB7//9rTz4z8LA9gnsFGdx79pFBXgVPQtL1LGR8/e4bw5uPPyGu+YEaO5+//yacEnXcCxg/f//NcOPRJ4bvv34yfPn0geHLpw8Mi7bdRFHHSCgvXNk54f+/vwwMTMyohuMMA2wuoWlmotgAACUlechtHgwWAAAAAElFTkSuQmCC" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABO0lEQVR42mNsaGhgoAQwMVAIWNAF7Hn2/IexD35xYSTJBfY8e/7z8AkwwLA9z57/zHeW/CfKAO6HS/5/+fIdRXLb0QcMn77+YPh6cc5/gl64/fQzg76qBFxi1fYLDHJi3Aw6qqJQkT3/sXkJ7gIpq0zGbcfvMbx49hyu2cJYFe4dBgYGBuUva//jDcS3n34yHLn8ikFOjJvBVFcWxTUIMOc/t34KI9ZAVHbMZbz77DMDAwMDw99f31C8EuZpwBDmacDgZa3AgBywGNGo417AeGB7//9rTz4z8LA9gnsFGdx79pFBXgVPQtL1LGR8/e4bw5uPPyGu+YEaO5+//yacEnXcCxg/f//NcOPRJ4bvv34yfPn0geHLpw8Mi7bdRFHHSCgvXNk54f+/vwwMTMyohuMMA2wuoWlmotgAACUlechtHgwWAAAAAElFTkSuQmCC" alt=""></span></div>
   <nav class="sitenav" aria-label="Partes do site">
     <a href="#como">COMO FUNCIONA</a><a href="#recursos">RECURSOS</a>
     <a href="#galera">MODS DA GALERA</a><a class="hot" href="#apoiar">APOIAR O CRIADOR</a>
     <a href="#feedback">FEEDBACK</a>
-    <a href="#criador">ÁREA DO CRIADOR</a>
   </nav></div>
 
 <header class="hero">
@@ -624,11 +640,15 @@
     </details>
     <details>
       <summary>Como mando meu mod pra vitrine MODS DA GALERA?</summary>
-      <p>Na parte MODS DA GALERA aqui do site tem o botão grande <b>ENVIAR MEU MOD</b>. Aperta ele, preenche nome do mod, teu nome e descrição curta, escolhe o arquivo .lmmod (e um print, se tiver) e aperta <b>PREPARAR ENVIO</b>: o site monta um pacote de envio pronto. Aí aperta <b>ENVIAR COM ANEXO</b>: no Chrome do celular ele abre o compartilhamento com o pacote já anexado — escolhe o Gmail e manda para <b>thomasgocalves1@gmail.com</b>. Se o compartilhamento não abrir no teu navegador, o site avisa na tela: aí aperta <b>MANDAR PRO CRIADOR</b> e <b>anexa o pacote baixado pelo clipe</b> antes de enviar. Ele recebe, avalia e testa: só entra na vitrine o mod que ele aprovar. Mod quebrado ou com código estranho não entra.</p>
+      <p>Na parte MODS DA GALERA aqui do site tem o botão grande <b>ENVIAR MEU MOD</b>. Aperta ele, preenche nome do mod, teu nome e descrição curta, escolhe o arquivo .lmmod (e um print, se tiver) e aperta <b>ENVIAR MEU MOD</b> de novo pra confirmar: o envio é <b>direto pelo site</b>, sem e-mail e sem anexo. O mod cai na fila de avaliação do criador: ele baixa, testa e só entra na vitrine o mod que ele aprovar. Mod quebrado ou com código estranho não entra.</p>
+    </details>
+    <details>
+      <summary>Qual é o tamanho máximo do mod?</summary>
+      <p>Pra <b>instalar no LostMiner</b>, o mod pode ter até <b>20 MB</b> — maior que isso o jogo nem aceita, e o envio aqui do site barra explicando o motivo. Pra <b>compartilhar no multiplayer</b>, o limite é <b>8 MB por mod</b>: dois mods de 8 MB compartilham <b>um de cada vez</b>, sem problema — o que não dá é juntar os dois num arquivo só de 16 MB pra compartilhar.</p>
     </details>
     <details>
       <summary>Como deixo feedback pro criador?</summary>
-      <p>Na parte <b>FEEDBACK</b> aqui do site: dá a nota de 1 a 5 corações, escolhe o que tu achou, escreve o comentário e aperta <b>ENVIAR FEEDBACK</b>. Abre teu e-mail já endereçado pro criador, com tudo escrito — é só enviar. Se preferir, dá pra baixar ou copiar o feedback e mandar do teu jeito.</p>
+      <p>Na parte <b>FEEDBACK</b> aqui do site: dá a nota de 1 a 5 corações, escolhe o que tu achou, escreve o comentário e aperta <b>ENVIAR FEEDBACK</b>. Vai direto pro criador pelo próprio site, sem precisar de e-mail.</p>
     </details>
     <details>
       <summary>Como faço pra apoiar o criador?</summary>
@@ -645,21 +665,27 @@
     <button class="cta big gold sendcta openSendBtn" type="button" aria-expanded="false"
       aria-controls="sendBox">📤 ENVIAR MEU MOD</button>
     <ol class="sendsteps">
-      <li><b>Preenche e escolhe o mod</b> — nome do mod, teu nome e o arquivo .lmmod.</li>
-      <li><b>Aperta PREPARAR ENVIO</b> e o site monta o pacote de envio pronto.</li>
-      <li>Aperta <b>ENVIAR COM ANEXO</b>: no Chrome do celular abre o compartilhamento com o pacote já anexado, aí escolhe o Gmail e manda pro criador. <b>Se não abrir, usa o MANDAR PRO CRIADOR e anexa o pacote pelo clipe.</b></li>
-      <li>Ele avalia e testa: <b>se aprovar, teu mod entra na vitrine</b> pra todo mundo baixar.</li>
+      <li><b>Preenche e escolhe o mod</b> — nome do mod, teu nome, descrição curta e o arquivo .lmmod (print é opcional).</li>
+      <li><b>Aperta ENVIAR MEU MOD</b> e o mod sobe direto pelo site, sem e-mail e sem anexo.</li>
+      <li>Ele cai na <b>fila de avaliação do criador</b>: ele baixa, testa num mundo de teste e confere se tá tudo certo.</li>
+      <li><b>Se aprovar, teu mod entra na vitrine na hora</b>, pra todo mundo baixar. Se não aprovar, ele é excluído e não aparece.</li>
     </ol>
+    <div class="limitsbox">
+      <h3>📏 Limites de tamanho do mod</h3>
+      <ul>
+        <li>Até <b>20 MB</b> pra <b>instalar no LostMiner</b> — maior que isso o jogo nem aceita, e o envio aqui do site barra explicando o motivo.</li>
+        <li>Até <b>8 MB</b> pra <b>compartilhar no multiplayer</b>.</li>
+        <li>Dois mods de 8 MB compartilham <b>um de cada vez</b>, sem problema. O que não dá é juntar os dois num arquivo só de 16 MB pra compartilhar.</li>
+      </ul>
+    </div>
 
     <div id="sendBox" class="panelbox sendbox hidden">
       <h3>📤 Enviar meu mod pra vitrine</h3>
-      <p class="hint">Preenche aqui embaixo e aperta <b>PREPARAR ENVIO</b>: o site monta
-        <b>um pacote só</b> com teu .lmmod, o print e as informações.
-        Aí aperta <b>ENVIAR COM ANEXO</b>: no Chrome do celular ele abre o compartilhamento
-        com o pacote já anexado — escolhe o Gmail e manda para
-        <b>thomasgocalves1@gmail.com</b>. Se não abrir no teu navegador, o site avisa
-        e tu usa o <b>MANDAR PRO CRIADOR</b> anexando o pacote pelo clipe.
-        Ele avalia na área dele e só então o mod entra na vitrine.</p>
+      <p class="hint">Preenche aqui embaixo e aperta <b>ENVIAR MEU MOD</b>: o envio é
+        <b>direto pelo site</b>, sem e-mail e sem anexo. Teu mod cai na fila de avaliação
+        do criador — ele baixa, testa e só então o mod entra na vitrine.
+        Lembra dos limites: até <b>20 MB</b> pra instalar no LostMiner e até
+        <b>8 MB</b> pra compartilhar no multiplayer.</p>
       <form id="sendForm" novalidate>
         <div class="field">
           <label for="sendModName">Nome do mod</label>
@@ -684,11 +710,12 @@
         <div class="field">
           <label for="sendPrintFile">Print do mod no jogo <span class="opt">(opcional, imagem)</span></label>
           <input type="file" id="sendPrintFile" accept="image/*">
-          <p class="chosen" id="sendPrintChosen">Sem print por enquanto — se tiver um, ele vai junto no pacote.</p>
+          <p class="chosen" id="sendPrintChosen">Sem print por enquanto — se tiver um, ele aparece no cartão da vitrine.</p>
           <img class="printpreview hidden" id="sendPrintPreview" alt="Prévia do print escolhido">
         </div>
         <div class="sendissues" id="sendIssues" aria-live="polite"></div>
-        <button class="cta big" type="submit" id="sendPrepareBtn">📦 PREPARAR ENVIO</button>
+        <button class="cta big" type="submit" id="sendPrepareBtn">📤 ENVIAR MEU MOD</button>
+        <p class="sendstatus" id="sendStatus" role="status"></p>
         <div style="text-align:center;margin-top:6px">
           <button class="linkbtn" type="button" id="sendCloseBtn">Fechar o formulário</button>
         </div>
@@ -700,10 +727,10 @@
     <div class="panelbox">
       <h3 style="margin-top:0;font-size:20px">Quer ver teu mod aqui?</h3>
       <ol class="rules">
-        <li><b>Faz teu mod</b> no app e baixa o arquivo <b>.lmmod</b>.</li>
-        <li>Aperta o botão <b>ENVIAR MEU MOD</b> aqui em cima, preenche nome do mod, teu nome e descrição curta, escolhe o .lmmod e um print, e aperta <b>PREPARAR ENVIO</b> pra montar o pacote.</li>
-        <li>Aperta <b>ENVIAR COM ANEXO</b>: no Chrome do celular abre o compartilhamento com o pacote já anexado, aí escolhe o Gmail e manda para <b>thomasgocalves1@gmail.com</b>. Se não abrir no teu navegador, usa o <b>MANDAR PRO CRIADOR</b> e anexa o pacote pelo clipe. Ele <b>recebe, avalia e testa</b> o arquivo na área dele: só entra na vitrine o mod que ele aprovar.</li>
-        <li>Mod <b>quebrado, corrompido ou com código estranho não entra</b> — sem exceção.</li>
+        <li><b>Faz teu mod</b> no app e baixa o arquivo <b>.lmmod</b> (até <b>20 MB</b> pra instalar no jogo; até <b>8 MB</b> se for pra compartilhar no multiplayer).</li>
+        <li>Aperta o botão <b>ENVIAR MEU MOD</b> aqui em cima, preenche nome do mod, teu nome e descrição curta, escolhe o .lmmod e um print, e aperta <b>ENVIAR MEU MOD</b> pra mandar direto pelo site — sem e-mail, sem anexo.</li>
+        <li>O criador <b>recebe na fila dele, baixa e testa</b> o arquivo: só entra na vitrine o mod que ele aprovar, e aí entra na hora.</li>
+        <li>Mod <b>quebrado, corrompido ou com código estranho não entra</b> — sem exceção. E o criador pode <b>apagar um mod da vitrine</b> depois, se precisar.</li>
       </ol>
       <div class="warn">⚠️ Baixar mod da galera é por tua conta: mesmo aprovado, testa primeiro num
         <b>mundo de teste ou de backup</b>, nunca direto no teu mundo principal.</div>
@@ -732,8 +759,8 @@
   <section id="feedback">
     <h2><img class="secicon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABiUlEQVR4nO2WPUvDUBSG39jSDzJIqBh0qEuWWpwCTjr5G/yV/Q2ddM2m7RIKdTCk1EoHsZZKHOSE0/uVm2YQIS+UcnNz7vPcnNtQoE6dOnXq/Md8ft9l/LtKjv4SbgXSzYnzRWK6680yYEq3MXZU99le45Fa0G2MHZviq+snBKEvzfP6yrm9H2T0EeeC0M9EAZUQYN5Ioa0IfxhNHREWR6lD4zhKHV091fJIZ8CUZLZCEPpZHKXOdrNDq/Nb3h/2pB0SOJmtcknVmoVPgBYnGGW72e2NW50muBSPDg5YvAdent+UxSqhsnBAaIGu3yaASYjkTetKdv1hL7u4PM3Hy2SNj/cvJYjaoGsPXwcA5pOF9ESVW5pPFnC9dj52vfaehC78XLheG8tkjZOz43xNVZT9oYPHJQDkErRj3haCizW8TnWetAfEVqIKHDD8CqhAfPQixAQX11LF+j3AAUVS/B4T3EqgSELXIhu4tYBKQhQoCy4tQBncnGcEFOFlwAcLcAnK9PH14P8AP7Oq/MhSdOzEAAAAAElFTkSuQmCC" alt="">FEEDBACK</h2>
     <p class="sub">Usou o app ou o site? Conta pro criador o que tu achou: nota, o que aconteceu
-      e um comentário. <b>O feedback sai pronto</b> — aperta <b>ENVIAR FEEDBACK</b> que abre teu
-      e-mail já endereçado pro criador, com tudo escrito. É só enviar.</p>
+      e um comentário. Aperta <b>ENVIAR FEEDBACK</b> que vai <b>direto pro criador pelo próprio
+      site</b> — sem precisar de e-mail.</p>
     <div class="panelbox sendbox">
       <form id="feedbackForm" novalidate>
         <div class="field">
@@ -768,59 +795,51 @@
             placeholder="Ex.: teu apelido no jogo">
         </div>
         <div class="sendissues" id="fbIssues" aria-live="polite"></div>
-        <a class="cta big" id="fbSendBtn" href="mailto:thomasgocalves1@gmail.com"
-          style="display:block;text-align:center;text-decoration:none">✉ ENVIAR FEEDBACK</a>
-        <div class="btnrow">
-          <button class="cta small gold" type="button" id="fbDownloadBtn">⬇ BAIXAR O FEEDBACK</button>
-          <button class="cta small purple" type="button" id="fbCopyBtn">📋 COPIAR O FEEDBACK</button>
-        </div>
-        <p class="hint" style="margin-top:14px">Prefere mandar de outro jeito? O e-mail do criador é este:</p>
-        <div class="emailbox">
-          <span class="addr" id="fbEmailAddr">thomasgocalves1@gmail.com</span>
-          <button class="cta small gold" type="button" id="fbCopyEmailBtn">COPIAR E-MAIL</button>
-        </div>
+        <button class="cta big" type="submit" id="fbSendBtn"
+          style="display:block;width:100%;text-align:center">💬 ENVIAR FEEDBACK</button>
         <p class="msg" id="fbMsg" role="status"></p>
         <div class="fbresult" id="fbResult" aria-live="polite"></div>
       </form>
     </div>
   </section>
 
-  <div class="grassdiv" aria-hidden="true"></div>
-  <section id="criador">
-    <h2><img class="secicon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR4nJWTQQrCMBBFvxIQqx7IhQtplxZBRPB03kCRumxxKZ7HNiVQ0EWcdJq0aftWQ4b8+TOTTI6n8xcA8qIEp1LSxGIWwGa5mAMApk5mJMKu7KvKoXuC29neHwCAJAoBANePbuPyfjXOOaaFLic2cZohTrPaKU8mUajd/MWoMkFOOcKXbOO53+mAz6DLvnHkQXizLdjFGgJDpj7aQV6URviwCswGSLwhYE99CL0OKiVr4Sh02nLewWgHtCbfS7xt1jpQ0vwRutfbQt+n+gHnRk0UPxUpJAAAAABJRU5ErkJggg==" alt="">ÁREA DO CRIADOR</h2>
-    <p class="sub">Parte só do criador: avaliar os mods que a galera manda antes de entrar na vitrine.</p>
+  <section id="criador" class="hidden">
+    <h2>ÁREA DO CRIADOR</h2>
+    <p class="sub">Parte só do criador: os mods que a galera mandou, a vitrine no ar e os feedbacks.</p>
     <div class="panelbox">
       <div id="creatorLock" class="lockbox">
-        <div style="font-size:44px" aria-hidden="true">🔒</div>
-        <p style="color:var(--mut)">Digita a senha do criador pra abrir a avaliação.</p>
+        <p style="color:var(--mut)">Digita teu e-mail e a senha do criador pra abrir.</p>
         <form id="creatorForm">
-          <input type="password" id="creatorPass" inputmode="numeric" autocomplete="off"
+          <input type="email" id="creatorEmail" autocomplete="username"
+            aria-label="E-mail do criador" placeholder="E-MAIL">
+          <input type="password" id="creatorPass" autocomplete="current-password"
             aria-label="Senha do criador" placeholder="SENHA">
           <button class="cta purple" type="submit" id="creatorEnter" style="width:100%">ENTRAR</button>
         </form>
         <p class="lockmsg" id="creatorLockMsg" role="status"></p>
       </div>
 
-      <div id="creatorArea" class="hidden">
+      <div id="creatorArea" class="hidden creatorlists">
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-          <b style="color:var(--green2)">🔓 Área do criador aberta</b>
-          <button class="linkbtn" type="button" id="creatorExit">Sair e trancar</button>
+          <b style="color:var(--green2)">Área do criador aberta</b>
+          <span>
+            <button class="linkbtn" type="button" id="creatorRefresh">Atualizar listas</button>
+            <button class="linkbtn" type="button" id="creatorExit">Sair e trancar</button>
+          </span>
         </div>
-        <div class="filedrop" style="margin-top:14px">
-          <div style="font-size:40px" aria-hidden="true">📦</div>
-          <b style="font-size:19px">Importa o pacote de envio ou o .lmmod que te mandaram</b>
-          <p>Chegou pelo e-mail o pacote de envio da pessoa? Importa ele aqui: o site abre o pacote,
-            mostra as informações e o print que vieram junto e avalia o .lmmod de dentro.
-            Também aceita o .lmmod solto. Nada sobe pra vitrine sozinho: só entra o que tu aprovar.</p>
-          <button class="cta" type="button" id="importModBtn">ESCOLHER O PACOTE / .LMMOD</button>
-          <input type="file" id="importModFile" accept=".lmmod,.zip" class="hidden">
-        </div>
+        <p class="msg" id="creatorMsg" role="status"></p>
+        <h3>📥 MODS PENDENTES</h3>
+        <p style="color:var(--mut);margin:0 0 12px">Baixa pra testar num mundo de teste/backup antes de decidir.
+          <b>DEIXAR ENTRAR</b> põe o mod na vitrine na hora, do jeitinho que veio.
+          <b>EXCLUIR</b> apaga o mod e os arquivos dele.</p>
+        <div id="pendingList" class="vitrine"></div>
         <div id="evalBox" class="eval"></div>
-        <h3 style="font-family:'Press Start 2P',monospace;font-size:13px;color:var(--gold);line-height:1.7;margin:26px 0 6px">APROVADOS NESTE APARELHO</h3>
-        <p style="color:var(--mut);margin:0">A avaliação acontece no teu aparelho. Pra um mod aprovado aparecer
-          pra todo mundo na vitrine, a entrada aprovada precisa ser publicada no site:
-          baixa o arquivo da entrada e manda pra publicar, ou hospeda o site atualizado.</p>
-        <div id="approvedList" class="approvedlist"></div>
+        <h3>🌟 MODS NO AR (VITRINE)</h3>
+        <p style="color:var(--mut);margin:0 0 12px">Esses já tão na vitrine pra todo mundo baixar.
+          <b>APAGAR DO AR</b> tira da vitrine na hora e apaga os arquivos.</p>
+        <div id="liveList" class="vitrine"></div>
+        <h3>💬 FEEDBACKS RECEBIDOS</h3>
+        <div id="feedbackList"></div>
       </div>
     </div>
   </section>
@@ -891,7 +910,6 @@
   <nav class="footnav" aria-label="Partes do site">
     <a href="#como">COMO FUNCIONA</a><a href="#galera">MODS DA GALERA</a>
     <a href="#apoiar">APOIAR O CRIADOR</a><a href="#feedback">FEEDBACK</a>
-    <a href="#criador">ÁREA DO CRIADOR</a>
   </nav>
 </footer>
 
@@ -5896,23 +5914,30 @@ var INTENTS=[
     a:"Se o jogo travou depois de instalar um mod, tira esse mod, fecha e reabre o jogo e entra num <b>mundo de teste</b> pra confirmar que voltou ao normal. Por isso o backup antes de testar é tão importante. Depois gera o .lmmod de novo no app, corrigindo o que o robozinho de lá apontar.",
     actions:[["Como instalo com segurança?","intent:instalar"],["Contar no feedback","sec:feedback"]]}]},
  {id:"enviar-vitrine",q:"Como mando meu mod pra vitrine?",
-  words:{enviar:3,vitrine:4,mod:1,email:2,anexar:3,pacote:3,botao:2,onde:1},
-  phrases:[["mandar meu mod",6],["enviar meu mod",6],["mod pra vitrine",6],["onde esta o botao",5],["botao de enviar",5],["como mando",4],["como envio",4],["botao nao funciona",6],["nao acontece nada",6],["nao abriu nada",6],["anexo nao vai",6],["nao consigo anexar",6]],
-  a:"É no botão grande <b>📤 ENVIAR MEU MOD</b>, na parte <b>MODS DA GALERA</b> aqui do site. Preenche nome do mod, teu nome e descrição, escolhe o <b>.lmmod</b> (e um print, se tiver) e aperta <b>PREPARAR ENVIO</b>: o site monta um <b>pacote de envio</b> com tudo dentro. Aí aperta <b>ENVIAR COM ANEXO</b>: no <b>Chrome do celular</b> ele abre o compartilhamento com <b>o pacote já anexado</b> — escolhe o <b>Gmail</b> e manda para <b>thomasgocalves1@gmail.com</b>. Se tocou e não abriu nada, é o navegador que não deixa anexar direto (acontece dentro de outros aplicativos): o site avisa na tela e destaca o botão <b>MANDAR PRO CRIADOR</b> — aperta ele e <b>anexa o pacote baixado pelo clipe</b> antes de enviar, ou abre o site no Chrome e tenta o ENVIAR COM ANEXO de novo. Ele avalia e testa; só entra na vitrine o que ele aprovar.",
-  actions:[["📤 Abrir o ENVIAR MEU MOD","enviar"],["Ver a vitrine","sec:galera"]],
-  depois:{a:"Preparou o pacote? Agora aperta o botão <b>ENVIAR COM ANEXO</b> que aparece na tela: no <b>Chrome do celular</b> abre o compartilhamento com o pacote já anexado, aí escolhe o <b>Gmail</b> e manda para <b>thomasgocalves1@gmail.com</b>. Se não abrir nada, o navegador não deixa anexar direto — o site avisa e destaca o <b>MANDAR PRO CRIADOR</b>: aperta ele e anexa o pacote baixado pelo clipe, ou abre o site no Chrome. O criador recebe, avalia, baixa pra testar e decide se deixa entrar na vitrine.",
-    actions:[["📤 Abrir o ENVIAR MEU MOD","enviar"]],next:"avaliar"}},
+  words:{enviar:3,vitrine:4,mod:1,email:2,anexar:3,botao:2,onde:1,galera:2},
+  phrases:[["mandar meu mod",6],["enviar meu mod",6],["mod pra vitrine",6],["onde esta o botao",5],["botao de enviar",5],["como mando",4],["como envio",4],["botao nao funciona",6],["nao acontece nada",6],["precisa de email",6],["manda por email",6]],
+  a:"É no botão grande <b>📤 ENVIAR MEU MOD</b>, na parte <b>MODS DA GALERA</b> aqui do site — e é <b>direto pelo site, sem e-mail e sem anexo</b>. Preenche nome do mod, teu nome e descrição, escolhe o <b>.lmmod</b> (e um print, se tiver) e aperta <b>ENVIAR MEU MOD</b>: ele cai na fila de avaliação do criador, que baixa, testa e só deixa entrar na vitrine o que aprovar. Limites: até <b>20 MB</b> pra instalar no LostMiner e até <b>8 MB</b> pra compartilhar no multiplayer.",
+  actions:[["📤 Abrir o ENVIAR MEU MOD","enviar"],["Ver a vitrine","sec:galera"],["Limites de tamanho","intent:limites"]],
+  depois:{a:"Enviou? Então teu mod tá na <b>fila de avaliação do criador</b>. Ele baixa, testa num mundo de teste e decide: se aprovar, o mod <b>entra na vitrine na hora</b>, pra todo mundo baixar. Se o envio deu erro, confere a internet e o tamanho do arquivo — até <b>20 MB</b> pra instalar — e tenta de novo.",
+    actions:[["Ver a vitrine","sec:galera"]],next:"avaliar"}},
+ {id:"limites",q:"Qual é o tamanho máximo do mod?",
+  words:{tamanho:5,limite:5,mb:5,multiplayer:4,compartilhar:4,instalar:2,pesado:3,grande:2},
+  phrases:[["tamanho maximo",6],["limite de tamanho",6],["quantos mb",6],["20 mb",6],["8 mb",6],["compartilhar no multiplayer",6],["dois mods de 8",6],["mod muito grande",5]],
+  a:"São dois limites, ó: pra <b>instalar no LostMiner</b>, o mod pode ter até <b>20 MB</b> — maior que isso o jogo nem aceita, e o envio aqui do site barra explicando o motivo. Pra <b>compartilhar no multiplayer</b>, o limite é <b>8 MB por mod</b>: dois mods de 8 MB compartilham <b>um de cada vez</b>, sem problema — o que não dá é juntar os dois num arquivo só de 16 MB pra compartilhar.",
+  actions:[["📤 Enviar meu mod","enviar"],["Ver a vitrine","sec:galera"]],
+  depois:{a:"Resumindo: <b>20 MB</b> é o teto pra instalar, <b>8 MB</b> é o teto pra compartilhar no multiplayer, um mod de cada vez. Se o teu passou, diminui as texturas e gera de novo no app.",
+    actions:[["📤 Enviar meu mod","enviar"]],next:"enviar-vitrine"}},
  {id:"avaliar",q:"Quem avalia os mods da vitrine?",
   words:{avaliar:4,aprovar:4,excluir:3,vitrine:2,criador:2},
-  phrases:[["quem aprova",5],["quem avalia",5],["deixar entrar",5],["area do criador",5],["como aprova",4]],
-  a:"Quem avalia é o <b>CRIADOR: THIMAS</b>, na área dele aqui do site, trancada com a senha dele. Ele importa o pacote que a pessoa mandou, o site mostra o que tem dentro e se tem sinal de arquivo corrompido, ele <b>baixa o mod pra testar</b> num mundo de teste e só depois aperta <b>DEIXAR ENTRAR</b> ou <b>EXCLUIR</b>. Nada entra na vitrine sem passar por ele.",
+  phrases:[["quem aprova",5],["quem avalia",5],["deixar entrar",5],["como aprova",4]],
+  a:"Quem avalia é o <b>CRIADOR: THIMAS</b>. O mod enviado pelo site cai na fila dele: ele <b>baixa pra testar</b> num mundo de teste, confere se tá corrompido e só depois aperta <b>DEIXAR ENTRAR</b> ou <b>EXCLUIR</b>. Nada entra na vitrine sem passar por ele — e ele também pode apagar um mod da vitrine depois, se precisar.",
   actions:[["Mandar meu mod","enviar"],["Ver a vitrine","sec:galera"]],
-  depois:{a:"Depois que o criador aprova e publica, o mod aparece na <b>MODS DA GALERA</b> pra todo mundo baixar, com o nome do autor. Mod quebrado ou corrompido não entra.",
+  depois:{a:"Depois que o criador aprova, o mod <b>entra na MODS DA GALERA na hora</b>, pra todo mundo baixar, com o nome do autor. Mod quebrado ou corrompido não entra.",
     actions:[["Ver a vitrine","sec:galera"]],next:"enviar-vitrine"}},
- {id:"senha",q:"Qual é a senha da área do criador?",
+ {id:"senha",q:"Precisa de senha pra mandar meu mod?",
   words:{senha:6,criador:1},
   phrases:[["qual a senha",6],["senha do criador",6],["esqueci a senha",6],["me passa a senha",6]],
-  a:"Essa eu não conto pra ninguém! 🔒 A área do criador é só dele, trancada com a senha dele. Se tu quer mandar um mod pra vitrine, aperta o botão <b>📤 ENVIAR MEU MOD</b> — não precisa de senha nenhuma pra isso.",
+  a:"Pra mandar um mod pra vitrine <b>não precisa de senha nenhuma</b>: aperta o botão <b>📤 ENVIAR MEU MOD</b>, preenche nome do mod, teu nome e descrição, escolhe o arquivo .lmmod e confirma o envio direto pelo site.",
   actions:[["📤 Enviar meu mod","enviar"],["Deixar feedback","sec:feedback"]]},
  {id:"doar",q:"Como faço pra apoiar / doar?",
   words:{doar:4,pix:4,criador:1,ajuda:1},
@@ -5924,9 +5949,9 @@ var INTENTS=[
  {id:"feedback",q:"Como deixo feedback?",
   words:{feedback:5,nota:2,criador:1},
   phrases:[["deixar feedback",6],["dar feedback",6],["quero opinar",5],["mandar feedback",6],["area de feedback",6]],
-  a:"Na parte <b>FEEDBACK</b> aqui do site: dá a nota de <b>1 a 5 corações</b>, escolhe o que tu achou (fácil de usar, travou, deu erro, quero uma coisa nova ou outro), escreve o comentário e aperta <b>ENVIAR FEEDBACK</b> — abre teu e-mail já endereçado pro criador, com tudo escrito. Se preferir, dá pra <b>baixar ou copiar</b> o feedback e mandar do teu jeito.",
+  a:"Na parte <b>FEEDBACK</b> aqui do site: dá a nota de <b>1 a 5 corações</b>, escolhe o que tu achou (fácil de usar, travou, deu erro, quero uma coisa nova ou outro), escreve o comentário e aperta <b>ENVIAR FEEDBACK</b> — vai <b>direto pro criador pelo próprio site</b>, sem precisar de e-mail.",
   actions:[["💬 Ir pra área de feedback","sec:feedback"]],
-  depois:{a:"Preencheu nota, opção e comentário? Aperta <b>ENVIAR FEEDBACK</b> que o e-mail abre prontinho pro criador — é só enviar. Ou baixa/copia o feedback e manda onde tu conversa com ele.",
+  depois:{a:"Preencheu nota, opção e comentário? Aperta <b>ENVIAR FEEDBACK</b> que chega direto pro criador pelo site. Se der erro, confere a internet e tenta de novo — teu texto continua lá.",
     actions:[["💬 Ir pra área de feedback","sec:feedback"]],next:"feedback"}},
  {id:"gratis",q:"É grátis?",
   words:{gratis:5,app:1},
@@ -5966,7 +5991,7 @@ var INTENTS=[
  {id:"robo",q:"O que tu sabe fazer?",
   words:{robo:4,internet:3,ajuda:3,voce:1},
   phrases:[["o que voce faz",6],["o que tu faz",6],["precisa de internet",5],["sem internet",5],["me ajuda",5],["preciso de ajuda",5]],
-  a:"Eu sou o <b>robozinho ajudante</b> do site 🤖 Respondo aqui mesmo, <b>sem internet</b>: entendo dúvida escrita do teu jeito, com abreviação e sem acento. Sei explicar baixar e abrir o app, criar mod, ateliê de animação, natureza, spawn, drop, instalar o .lmmod, erro e arquivo corrompido, enviar mod pra vitrine, feedback e apoiar o criador. O que eu não sei, eu admito — e te mostro onde contar pro criador.",
+  a:"Eu sou o <b>robozinho ajudante</b> do site 🤖 Respondo aqui mesmo, <b>sem internet</b>: entendo dúvida escrita do teu jeito, com abreviação e sem acento. Sei explicar baixar e abrir o app, criar mod, ateliê de animação, natureza, spawn, drop, instalar o .lmmod, erro e arquivo corrompido, enviar mod pra vitrine, limites de tamanho do mod, feedback e apoiar o criador. O que eu não sei, eu admito — e te mostro onde contar pro criador.",
   actions:[["Como baixo o app?","intent:baixar-app"],["Como crio um mod?","intent:criar-mod"],["Enviar meu mod","enviar"],["Deixar feedback","sec:feedback"]]},
  {id:"saudacao",q:"Oi, robozinho!",
   words:{oi:4},
@@ -6142,79 +6167,133 @@ $("copyPixBtn").addEventListener("click",function(){
   }else fail();
 });
 
-/* ================= VITRINE ================= */
-/* Mods publicados pra todo mundo entram nesta lista depois da aprovação.
-   Cada entrada: {nome, autor, descricao, arquivoNome, tamanho, imagem (data: ou assets/...), modBase64 ou url} */
-var MODS_PUBLICADOS=[];
-var LS_KEY="thimas_mods_aprovados_v1";
-function loadApproved(){
-  try{var raw=localStorage.getItem(LS_KEY);var arr=raw?JSON.parse(raw):[];
-    return Array.isArray(arr)?arr:[];}catch(e){return [];}
+/* ================= ARMÁRIO DE MODS (envio direto, sem e-mail) =================
+   Os mods enviados, a vitrine e os feedbacks ficam guardados num
+   serviço de armário online. A chave abaixo é a pública, feita pra
+   ficar no site: ela só deixa enviar mod pendente, ver a vitrine e
+   mandar feedback. Aprovar, excluir e ler feedback é só com o login
+   do criador. */
+var SB_URL="https://mwwyhbfqpwfxgswraolh.supabase.co";
+var SB_KEY="sb_publishable_g9uRxPhm8P5U68X36ti0LA_iFL5vqx6";
+var creatorToken=null; /* access_token da sessão do criador, só em memória/sessionStorage */
+
+function sbHeaders(auth,extra){
+  var h={"apikey":SB_KEY,"Authorization":"Bearer "+(auth&&creatorToken?creatorToken:SB_KEY)};
+  if(extra)for(var k in extra)h[k]=extra[k];
+  return h;
 }
-function saveApproved(arr){
-  try{localStorage.setItem(LS_KEY,JSON.stringify(arr));return true;}catch(e){return false;}
+function sbFetch(path,opts){
+  opts=opts||{};
+  return fetch(SB_URL+path,opts).then(function(r){
+    if(r.ok)return r;
+    return r.text().then(function(t){
+      var err=new Error("sb-"+r.status);err.status=r.status;err.body=t;throw err;
+    },function(){var err=new Error("sb-"+r.status);err.status=r.status;throw err;});
+  });
+}
+function sbJson(path,opts){
+  return sbFetch(path,opts).then(function(r){
+    return r.text().then(function(t){return t?JSON.parse(t):null;});
+  });
+}
+function publicFileUrl(path){
+  return SB_URL+"/storage/v1/object/public/mods/"
+    +String(path||"").split("/").map(encodeURIComponent).join("/");
+}
+function novoUuid(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){
+    var r=Math.random()*16|0,v=c==="x"?r:(r&0x3|0x8);return v.toString(16);});
+}
+function fmtData(iso){
+  if(!iso)return "";
+  var d=new Date(iso);
+  if(isNaN(d.getTime()))return "";
+  return d.toLocaleDateString("pt-BR")+" às "
+    +d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+}
+/* Baixa o arquivo do armário e salva com o nome original do mod. */
+function baixarArquivoDoArmario(path,nome,btn){
+  var rotulo=btn?btn.textContent:"";
+  if(btn){btn.disabled=true;btn.textContent="⏳ BAIXANDO…";}
+  return fetch(publicFileUrl(path)).then(function(r){
+    if(!r.ok)throw new Error("download-"+r.status);
+    return r.blob();
+  }).then(function(blob){
+    downloadBlob(blob,nome||"mod.lmmod");
+    if(btn){btn.disabled=false;btn.textContent=rotulo;}
+  },function(err){
+    if(btn){btn.disabled=false;btn.textContent=rotulo;}
+    window.open(publicFileUrl(path),"_blank");
+    throw err;
+  });
+}
+
+/* ================= VITRINE ================= */
+function vitrineVazia(grid){
+  grid.innerHTML='<div class="emptybox" style="grid-column:1/-1">'
+    +'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1UlEQVR42rWTsQnDMBBFv4yn0ABCaIMUR7KJS0M2SOdAZgikzB7GyKjwBsZ4AK3hNJGQbQkUTK4RfP5/nI471jQNjlSBg7UDGGMWY8ySqxdbE+ccnHOE5pS+AjiTK2dO6StAaFJSQEnhzSndQQoAICJmrfUGV9e62mlKClhrQURs9QUiYm2nAQDjNONaV9D9gMv5BCUFxmkGALSd9mEAKEP6F7I87jcfdm8snNyDbTiEZC1SLKz7IR/wSwdlTHQDC8PP1zsKYLFjiq2sG3JWBzHj367xA6Zrhc4PtCjRAAAAAElFTkSuQmCC" alt="">'
+    +'<div class="big">OS PRIMEIROS MODS DA GALERA<br>ESTÃO CHEGANDO</div>'
+    +'<p>A vitrine acabou de abrir. Faz teu mod no app, aperta o botão aqui embaixo '
+    +'e manda direto pelo site pro criador avaliar — o teu pode ser o primeiro '
+    +'a aparecer aqui pra todo mundo baixar.</p>'
+    +'<button class="cta gold openSendBtn" type="button" aria-expanded="false" '
+    +'aria-controls="sendBox">📤 ENVIAR MEU MOD</button></div>';
 }
 function renderVitrine(){
-  var grid=$("vitrineGrid");grid.innerHTML="";
-  var locais=loadApproved();
-  var todos=MODS_PUBLICADOS.map(function(m){return {m:m,local:false};})
-    .concat(locais.map(function(m){return {m:m,local:true};}));
-  if(!todos.length){
-    grid.innerHTML='<div class="emptybox" style="grid-column:1/-1">'
-      +'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1UlEQVR42rWTsQnDMBBFv4yn0ABCaIMUR7KJS0M2SOdAZgikzB7GyKjwBsZ4AK3hNJGQbQkUTK4RfP5/nI471jQNjlSBg7UDGGMWY8ySqxdbE+ccnHOE5pS+AjiTK2dO6StAaFJSQEnhzSndQQoAICJmrfUGV9e62mlKClhrQURs9QUiYm2nAQDjNONaV9D9gMv5BCUFxmkGALSd9mEAKEP6F7I87jcfdm8snNyDbTiEZC1SLKz7IR/wSwdlTHQDC8PP1zsKYLFjiq2sG3JWBzHj367xA6Zrhc4PtCjRAAAAAElFTkSuQmCC" alt="">'
-      +'<div class="big">OS PRIMEIROS MODS DA GALERA<br>ESTÃO CHEGANDO</div>'
-      +'<p>A vitrine acabou de abrir. Faz teu mod no app, aperta o botão aqui embaixo, '
-      +'prepara o pacote de envio e manda pro criador avaliar — o teu pode ser o primeiro '
-      +'a aparecer aqui pra todo mundo baixar.</p>'
-      +'<button class="cta gold openSendBtn" type="button" aria-expanded="false" '
-      +'aria-controls="sendBox">📤 ENVIAR MEU MOD</button></div>';
-    return;
-  }
-  todos.forEach(function(entry){
-    var m=entry.m;
-    var card=document.createElement("div");card.className="modcard";
-    var thumb=m.imagem?'<img src="'+esc(m.imagem)+'" alt="">'
-      :'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtElEQVR42s2SQQrCMBBFf2OKOxHEC3kB7+IBPUBFEdy4sAvBja3ghIqQBBNXlqSpoVIF/yr5GZKZ95NYay0ckVEAgKUsAQDCPNxjXEXl7TkArGVRG0ej8YkYeqr3BZyM8tqeDaf1OtcEsBSL+6X2JJUhg6bm4tB9hBftrzHINb0trnb7kEEzZ7A0+uKIDeIduMB+HuMp27SnEJs5YFCQ8Iybk3MyGQczc6X/7St3LTyvtq3+EzybQfreTqP/AAAAAElFTkSuQmCC" alt="">';
-    card.innerHTML='<div class="top"><div class="thumb">'+thumb+'</div><div>'
-      +'<h3>'+esc(m.nome||"Mod sem nome")+'</h3>'
-      +'<div class="autor">por '+esc(m.autor||"autor desconhecido")+'</div>'
-      +(entry.local?'<span class="badge">aprovado neste aparelho — falta publicar</span>':"")
-      +'</div></div>'
-      +'<p class="desc">'+esc(m.descricao||"")+'</p>'
-      +'<div class="meta">'+esc(m.arquivoNome||"mod.lmmod")
-      +(m.tamanho?" · "+fmtSize(m.tamanho):"")+'</div>';
-    var btn=document.createElement("button");btn.type="button";btn.className="cta small";
-    btn.textContent="⬇ BAIXAR O .LMMOD";
-    btn.addEventListener("click",function(){
-      if(m.modBase64){
-        downloadBlob(new Blob([bytesFromB64(m.modBase64)],{type:"application/octet-stream"}),
-          m.arquivoNome||"mod.lmmod");
-      }else if(m.url){window.open(m.url,"_blank");}
+  var grid=$("vitrineGrid");
+  grid.innerHTML='<div class="emptybox" style="grid-column:1/-1">'
+    +'<p style="margin:0">Carregando os mods da galera…</p></div>';
+  return sbJson("/rest/v1/mod_submissions?status=eq.approved&select=*"
+      +"&order=approved_at.desc.nullslast,created_at.desc",
+      {headers:sbHeaders(false)})
+    .then(function(mods){
+      grid.innerHTML="";
+      if(!mods||!mods.length){vitrineVazia(grid);return;}
+      mods.forEach(function(m){
+        var card=document.createElement("div");card.className="modcard";
+        var thumb=m.image_path
+          ?'<img src="'+esc(publicFileUrl(m.image_path))+'" alt="">'
+          :'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtElEQVR42s2SQQrCMBBFf2OKOxHEC3kB7+IBPUBFEdy4sAvBja3ghIqQBBNXlqSpoVIF/yr5GZKZ95NYay0ckVEAgKUsAQDCPNxjXEXl7TkArGVRG0ej8YkYeqr3BZyM8tqeDaf1OtcEsBSL+6X2JJUhg6bm4tB9hBftrzHINb0trnb7kEEzZ7A0+uKIDeIduMB+HuMp27SnEJs5YFCQ8Iybk3MyGQczc6X/7St3LTyvtq3+EzybQfreTqP/AAAAAElFTkSuQmCC" alt="">';
+        card.innerHTML='<div class="top"><div class="thumb">'+thumb+'</div><div>'
+          +'<h3>'+esc(m.name||"Mod sem nome")+'</h3>'
+          +'<div class="autor">por '+esc(m.author||"autor desconhecido")+'</div>'
+          +'</div></div>'
+          +'<p class="desc">'+esc(m.description||"")+'</p>'
+          +'<div class="meta">'+esc(m.file_name||"mod.lmmod")
+          +(m.file_size?" · "+fmtSize(m.file_size):"")
+          +((m.approved_at||m.created_at)?" · "+esc(fmtData(m.approved_at||m.created_at)):"")
+          +'</div>'
+          +'<div class="meta">⚠️ Testa primeiro num mundo de teste ou de backup.</div>';
+        var btn=document.createElement("button");btn.type="button";
+        btn.className="cta small";btn.textContent="⬇ BAIXAR O MOD";
+        btn.addEventListener("click",function(){
+          baixarArquivoDoArmario(m.file_path,m.file_name||"mod.lmmod",btn)
+            .catch(function(){});
+        });
+        card.appendChild(btn);grid.appendChild(card);
+      });
+    },function(){
+      grid.innerHTML='<div class="emptybox" style="grid-column:1/-1">'
+        +'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1UlEQVR42rWTsQnDMBBFv4yn0ABCaIMUR7KJS0M2SOdAZgikzB7GyKjwBsZ4AK3hNJGQbQkUTK4RfP5/nI471jQNjlSBg7UDGGMWY8ySqxdbE+ccnHOE5pS+AjiTK2dO6StAaFJSQEnhzSndQQoAICJmrfUGV9e62mlKClhrQURs9QUiYm2nAQDjNONaV9D9gMv5BCUFxmkGALSd9mEAKEP6F7I87jcfdm8snNyDbTiEZC1SLKz7IR/wSwdlTHQDC8PP1zsKYLFjiq2sG3JWBzHj367xA6Zrhc4PtCjRAAAAAElFTkSuQmCC" alt="">'
+        +'<div class="big">NÃO CONSEGUI CARREGAR A VITRINE</div>'
+        +'<p>Pode ser a internet oscilando. Confere a conexão e tenta de novo — '
+        +'o resto do site continua funcionando.</p>'
+        +'<button class="cta gold" type="button" id="vitrineRetryBtn">TENTAR DE NOVO</button></div>';
+      $("vitrineRetryBtn").addEventListener("click",renderVitrine);
     });
-    card.appendChild(btn);grid.appendChild(card);
-  });
 }
 renderVitrine();
 
-/* ================= ENVIAR MEU MOD ================= */
-/* ------------------------------------------------------------------
-   CONTATO DO CRIADOR — e-mail que ele mandou publicar no site.
-   O envio funciona assim: a pessoa aperta PREPARAR ENVIO, o site
-   monta o pacote de envio (.zip) e mostra o botão ENVIAR COM ANEXO
-   (sempre, e sempre respondendo ao toque), que tenta o
-   compartilhamento do aparelho (navigator.share com o arquivo) em
-   várias formas do pacote — ela escolhe o Gmail e o pacote já vai
-   anexado, com o e-mail do criador escrito no texto. Se o navegador
-   não deixar anexar direto, o site avisa na tela e destaca o
-   MANDAR PRO CRIADOR (mailto), anexando o pacote pelo clipe.
-   O criador recebe, importa o pacote na
-   área dele, avalia, baixa pra testar e decide se deixa entrar.
-   ------------------------------------------------------------------ */
-var CONTATO_CRIADOR={whatsapp:"",email:"thomasgocalves1@gmail.com"};
-
+/* ================= ENVIAR MEU MOD (direto pelo site) =================
+   A pessoa preenche, escolhe o .lmmod (e um print, se tiver) e o
+   arquivo sobe direto pro armário como pendente. Nada de e-mail:
+   o criador vê na área dele, baixa pra testar e aprova ou exclui. */
 var sendChecked=null;        /* {assinatura, motivos:[], bytes} da última conferência */
-var sendConfirmadoPara="";   /* assinatura do arquivo que a pessoa confirmou enviar mesmo com aviso */
+var sendConfirmadoPara="";   /* assinatura que a pessoa confirmou enviar mesmo com aviso */
 var sendPrintUrl=null;
+var LIMITE_INSTALAR=20*1024*1024;   /* 20 MB: maior que isso o LostMiner nem instala */
+var LIMITE_MULTIPLAYER=8*1024*1024; /* 8 MB: maior que isso não compartilha no multiplayer */
 
 function openSendForm(){
   var box=$("sendBox");
@@ -6247,14 +6326,9 @@ function fileSignature(file){
 function baseName(name){
   return String(name||"arquivo").split(/[\\/]/).pop()||"arquivo";
 }
-function slugify(s){
-  var out=normalize(String(s||"")).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
-  return out||"mod";
-}
 
 /* Confere se o arquivo parece um .lmmod válido: abre como ZIP e tem
-   mod.json dentro. Devolve os motivos de aviso (vazio = tá válido)
-   junto dos bytes exatos do arquivo escolhido. */
+   mod.json dentro. Devolve os motivos de aviso (vazio = tá válido). */
 function inspectModFile(file){
   var sig=fileSignature(file);
   if(sendChecked&&sendChecked.assinatura===sig)
@@ -6273,10 +6347,6 @@ function inspectModFile(file){
         return ["ele não abre como pacote .lmmod (ZIP) — pode estar corrompido ou ser outro tipo de arquivo"];
       })
       .then(function(motivos){
-        if(!/\.lmmod$/i.test(file.name))
-          motivos.push("o nome dele não termina em .lmmod");
-        if(file.size>20*1024*1024)
-          motivos.push("ele passa de 20 MB ("+fmtSize(file.size)+") e o LostMiner não aceita mod maior que isso");
         sendChecked={assinatura:sig,motivos:motivos,bytes:bytes};
         return sendChecked;
       });
@@ -6287,21 +6357,37 @@ $("sendModFile").addEventListener("change",function(){
   var file=this.files&&this.files[0];
   var chosen=$("sendModChosen");
   sendChecked=null;sendConfirmadoPara="";
-  $("sendPrepareBtn").textContent="📦 PREPARAR ENVIO";
+  $("sendPrepareBtn").textContent="📤 ENVIAR MEU MOD";
+  $("sendStatus").textContent="";
   if(!file){
     chosen.textContent="Nenhum arquivo escolhido ainda. É o .lmmod que tu baixou no app.";
+    return;
+  }
+  if(!/\.lmmod$/i.test(file.name)){
+    chosen.innerHTML="⛔ <b>"+esc(file.name)+"</b> ("+fmtSize(file.size)
+      +") — o nome não termina em <b>.lmmod</b>, então não é o arquivo do mod. "
+      +"Escolhe o .lmmod que tu baixou no app.";
+    return;
+  }
+  if(file.size>LIMITE_INSTALAR){
+    chosen.innerHTML="⛔ <b>"+esc(file.name)+"</b> ("+fmtSize(file.size)
+      +") — passa do limite de <b>20 MB</b>: maior que isso o LostMiner nem instala, "
+      +"então o envio é barrado. Diminui as texturas/código e gera de novo no app.";
     return;
   }
   chosen.innerHTML="Conferindo <b>"+esc(file.name)+"</b> ("+fmtSize(file.size)+")…";
   inspectModFile(file).then(function(res){
     if(fileSignature($("sendModFile").files[0])!==res.assinatura)return;
+    var multi=file.size>LIMITE_MULTIPLAYER
+      ?" Ele tem mais de <b>8 MB</b>, então instala no jogo, mas <b>não dá pra compartilhar no multiplayer</b>."
+      :"";
     if(!res.motivos.length){
       chosen.innerHTML="<b>"+esc(file.name)+"</b> ("+fmtSize(file.size)
-        +") — parece um .lmmod válido: abre e tem mod.json ✅";
+        +") — parece um .lmmod válido: abre e tem mod.json ✅"+multi;
     }else{
       chosen.innerHTML="⚠️ <b>"+esc(file.name)+"</b> ("+fmtSize(file.size)
         +") — esse arquivo não parece um .lmmod válido: "+esc(res.motivos.join("; "))
-        +". Confere antes de preparar o envio.";
+        +". Confere antes de enviar."+multi;
     }
   },function(){
     chosen.innerHTML="⚠️ Não consegui ler <b>"+esc(file.name)
@@ -6314,11 +6400,11 @@ $("sendPrintFile").addEventListener("change",function(){
   var chosen=$("sendPrintChosen"),prev=$("sendPrintPreview");
   if(sendPrintUrl){URL.revokeObjectURL(sendPrintUrl);sendPrintUrl=null;}
   if(!file){
-    chosen.textContent="Sem print por enquanto — se tiver um, ele vai junto no pacote.";
+    chosen.textContent="Sem print por enquanto — se tiver um, ele aparece no cartão da vitrine.";
     prev.classList.add("hidden");prev.removeAttribute("src");
     return;
   }
-  chosen.innerHTML="<b>"+esc(file.name)+"</b> ("+fmtSize(file.size)+") vai junto no pacote.";
+  chosen.innerHTML="<b>"+esc(file.name)+"</b> ("+fmtSize(file.size)+") vai junto no envio.";
   if(file.type&&file.type.indexOf("image/")===0){
     sendPrintUrl=URL.createObjectURL(file);
     prev.src=sendPrintUrl;prev.classList.remove("hidden");
@@ -6348,94 +6434,28 @@ function renderSendIssues(issues){
   });
 }
 
-/* ---------- montar o pacote de envio (ZIP sem compressão) ---------- */
-var CRC_TABLE=null;
-function crc32(bytes){
-  if(!CRC_TABLE){
-    CRC_TABLE=[];
-    for(var n=0;n<256;n++){
-      var c=n;
-      for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);
-      CRC_TABLE[n]=c>>>0;
-    }
-  }
-  var crc=0xFFFFFFFF;
-  for(var i=0;i<bytes.length;i++)
-    crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
-  return (crc^0xFFFFFFFF)>>>0;
-}
-function makeZipBlob(entries){
-  var enc=new TextEncoder(),parts=[],central=[],offset=0;
-  var now=new Date();
-  var dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)
-    |((Math.floor(now.getSeconds()/2))&31);
-  var dosDate=(((Math.max(1980,now.getFullYear())-1980)&127)<<9)
-    |(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
-  entries.forEach(function(en){
-    var nameBytes=enc.encode(en.name);
-    var crc=crc32(en.data),size=en.data.length;
-    var local=new DataView(new ArrayBuffer(30));
-    local.setUint32(0,0x04034b50,true);
-    local.setUint16(4,20,true);          /* versão necessária */
-    local.setUint16(6,0x0800,true);      /* nome em UTF-8 */
-    local.setUint16(8,0,true);           /* método: guardado, sem compressão */
-    local.setUint16(10,dosTime,true);
-    local.setUint16(12,dosDate,true);
-    local.setUint32(14,crc,true);
-    local.setUint32(18,size,true);
-    local.setUint32(22,size,true);
-    local.setUint16(26,nameBytes.length,true);
-    local.setUint16(28,0,true);
-    parts.push(new Uint8Array(local.buffer),nameBytes,en.data);
-
-    var cen=new DataView(new ArrayBuffer(46));
-    cen.setUint32(0,0x02014b50,true);
-    cen.setUint16(4,20,true);            /* versão de quem fez */
-    cen.setUint16(6,20,true);
-    cen.setUint16(8,0x0800,true);
-    cen.setUint16(10,0,true);
-    cen.setUint16(12,dosTime,true);
-    cen.setUint16(14,dosDate,true);
-    cen.setUint32(16,crc,true);
-    cen.setUint32(20,size,true);
-    cen.setUint32(24,size,true);
-    cen.setUint16(28,nameBytes.length,true);
-    cen.setUint32(42,offset,true);
-    central.push(new Uint8Array(cen.buffer),nameBytes);
-    offset+=30+nameBytes.length+size;
+function subirArquivo(path,file){
+  return sbFetch("/storage/v1/object/mods/"+path,{
+    method:"POST",
+    headers:sbHeaders(false,{
+      "Content-Type":file.type||"application/octet-stream",
+      "x-upsert":"false"}),
+    body:file
   });
-  var centralSize=central.reduce(function(s,p){return s+p.length;},0);
-  var end=new DataView(new ArrayBuffer(22));
-  end.setUint32(0,0x06054b50,true);
-  end.setUint16(8,entries.length,true);
-  end.setUint16(10,entries.length,true);
-  end.setUint32(12,centralSize,true);
-  end.setUint32(16,offset,true);
-  return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),
-    {type:"application/zip"});
-}
-function uniqueEntryName(name,used){
-  if(!used[name]){used[name]=true;return name;}
-  var dot=name.lastIndexOf(".");
-  var stem=dot>0?name.slice(0,dot):name,ext=dot>0?name.slice(dot):"";
-  for(var i=2;;i++){
-    var cand=stem+"-"+i+ext;
-    if(!used[cand]){used[cand]=true;return cand;}
-  }
 }
 
 $("sendForm").addEventListener("submit",function(ev){
   ev.preventDefault();
-  prepararEnvio();
+  enviarMod();
 });
 
-function prepararEnvio(){
+function enviarMod(){
   var nome=$("sendModName").value.trim();
   var autor=$("sendAuthor").value.trim();
   var desc=$("sendDesc").value.trim();
   var modFile=$("sendModFile").files[0]||null;
   var printFile=$("sendPrintFile").files[0]||null;
-  var btn=$("sendPrepareBtn");
+  var btn=$("sendPrepareBtn"),status=$("sendStatus");
   var issues=[];
   function erro(titulo,porque,resolver,campo){
     issues.push({nivel:"erro",titulo:titulo,porque:porque,resolver:resolver,campo:campo});}
@@ -6451,242 +6471,112 @@ function prepararEnvio(){
     "escreve teu nome ou apelido no campo do autor.",
     "sendAuthor");
   if(!modFile)erro("Falta o arquivo .lmmod",
-    "sem o arquivo não tem mod pra avaliar — o pacote de envio sairia vazio.",
+    "sem o arquivo não tem mod pra avaliar.",
     "toca no campo do arquivo e escolhe o .lmmod que tu baixou no app.",
+    "sendModFile");
+  else if(!/\.lmmod$/i.test(modFile.name))erro("O arquivo não termina em .lmmod",
+    "o arquivo do mod do LostMiner termina em .lmmod; outro tipo de arquivo o jogo não instala e o criador não consegue avaliar.",
+    "escolhe o .lmmod que tu baixou no app, na aba BAIXAR dele.",
+    "sendModFile");
+  else if(modFile.size>LIMITE_INSTALAR)erro(
+    "O mod passa de 20 MB ("+fmtSize(modFile.size)+")",
+    "20 MB é o limite pra instalar no LostMiner: maior que isso o jogo nem aceita o mod, então o envio é barrado aqui.",
+    "diminui as texturas e o código, gera o .lmmod de novo no app e manda a versão menor. Pra compartilhar no multiplayer, o limite é ainda menor: 8 MB por mod.",
     "sendModFile");
   if(printFile&&printFile.type&&printFile.type.indexOf("image/")!==0
       &&!/\.(png|jpe?g|gif|webp)$/i.test(printFile.name))
     erro("O print escolhido não é uma imagem",
-      "o print é a foto do teu mod no jogo; outro tipo de arquivo não abre como imagem na avaliação.",
+      "o print é a foto do teu mod no jogo; outro tipo de arquivo não abre como imagem na vitrine.",
       "escolhe uma imagem (print da tela do jogo) ou deixa o campo do print vazio.",
+      "sendPrintFile");
+  if(printFile&&printFile.size>LIMITE_INSTALAR)
+    erro("O print passa de 20 MB ("+fmtSize(printFile.size)+")",
+      "o armário de envios aceita até 20 MB por arquivo.",
+      "escolhe um print menor ou deixa o campo do print vazio.",
       "sendPrintFile");
   if(!desc)aviso("O mod tá sem descrição",
     "na vitrine, a descrição é o que faz a galera querer baixar teu mod.",
-    "se quiser, escreve uma frase curta contando o que o mod faz — ou prepara o envio assim mesmo.",
+    "se quiser, escreve uma frase curta contando o que o mod faz — ou envia assim mesmo.",
     "sendDesc");
+  if(modFile&&modFile.size>LIMITE_MULTIPLAYER&&modFile.size<=LIMITE_INSTALAR)
+    aviso("O mod tem mais de 8 MB ("+fmtSize(modFile.size)+")",
+      "ele instala no LostMiner (limite de 20 MB), mas passando de 8 MB não dá pra compartilhar no multiplayer.",
+      "se a ideia é jogar junto com amigos, gera uma versão de até 8 MB. Se não, envia assim mesmo.",
+      "sendModFile");
 
   if(issues.some(function(i){return i.nivel==="erro";})){
     renderSendIssues(issues);
+    status.textContent="";
     $("sendIssues").scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
 
-  btn.disabled=true;btn.textContent="⏳ CONFERINDO O MOD…";
+  btn.disabled=true;btn.textContent="⏳ CONFERINDO O MOD…";status.textContent="";
   inspectModFile(modFile).then(function(res){
     if(res.motivos.length&&sendConfirmadoPara!==res.assinatura){
-      /* avisa antes de enviar, mas quem decide corrigir é a pessoa */
       sendConfirmadoPara=res.assinatura;
-      btn.disabled=false;btn.textContent="⚠️ PREPARAR MESMO ASSIM";
+      btn.disabled=false;btn.textContent="⚠️ ENVIAR MESMO ASSIM";
       aviso("Esse arquivo não parece um .lmmod válido: "+res.motivos.join("; "),
         "se o pacote não abre aqui, no jogo também não vai abrir — o criador não consegue avaliar e o mod não entra na vitrine.",
-        "confere se escolheu o .lmmod certo, gerado no app. Se tiver certeza que é esse mesmo, aperta PREPARAR MESMO ASSIM que o pacote sai do jeitinho que tá.");
+        "confere se escolheu o .lmmod certo, gerado no app. Se tiver certeza que é esse mesmo, aperta ENVIAR MESMO ASSIM.");
       renderSendIssues(issues);
       $("sendIssues").scrollIntoView({behavior:"smooth",block:"center"});
       return null;
     }
-    btn.textContent="⏳ PREPARANDO O PACOTE…";
-    var printPromise=printFile
-      ?printFile.arrayBuffer().then(function(b){return new Uint8Array(b);})
-      :Promise.resolve(null);
-    return printPromise.then(function(printBytes){
-      var used={};
-      var modEntry=uniqueEntryName(baseName(modFile.name),used);
-      var printEntry=printFile
-        ?uniqueEntryName("print-"+baseName(printFile.name),used):null;
-      var info=[
-        "ENVIO DE MOD PRA VITRINE MODS DA GALERA",
-        "========================================",
-        "",
-        "Nome do mod: "+nome,
-        "Autor: "+autor,
-        "Descricao: "+(desc||"(sem descricao)"),
-        "Arquivo do mod: "+modEntry+" ("+fmtSize(modFile.size)+")",
-        "Print: "+(printEntry||"(sem print)"),
-        "Data do envio: "+new Date().toLocaleString("pt-BR"),
-        "",
-        "Para: CRIADOR: THIMAS",
-        "Avalia e testa o .lmmod antes de deixar entrar na vitrine.",
-        "So entra na vitrine o mod que o criador aprovar."
-      ].join("\n")+"\n";
-      var entries=[
-        {name:uniqueEntryName("informacoes.txt",used),
-         data:new TextEncoder().encode(info)},
-        {name:modEntry,data:res.bytes}
-      ];
-      if(printBytes)entries.push({name:printEntry,data:printBytes});
-      var pacoteNome="envio-"+slugify(nome)+"-"+slugify(autor)+".zip";
-      var pacoteBlob=makeZipBlob(entries);
-      downloadBlob(pacoteBlob,pacoteNome);
-      renderSendIssues(issues);
-      var emailMod=buildModEmail(nome,autor,desc);
-      /* Botão ENVIAR COM ANEXO: aparece SEMPRE depois do PREPARAR ENVIO
-         e sempre responde ao toque — nunca some, nunca fica mudo.
-         Ao tocar, tenta compartilhar o pacote em várias formas, nesta
-         ordem, conferindo cada uma com navigator.canShare: o .zip,
-         o mesmo conteúdo com nome .lmmod e application/octet-stream
-         (o Chrome do Android pode recusar .zip na folha de
-         compartilhamento). Se nenhuma forma for aceita, se o navegador
-         não tiver compartilhamento ou se ele falhar, avisa na tela na
-         hora e destaca o caminho pelo clipe. */
-      var pacoteBase=pacoteNome.replace(/\.zip$/i,"");
-      var formasPacote=[
-        {nome:pacoteNome,tipo:"application/zip"},
-        {nome:pacoteBase+".lmmod",tipo:"application/octet-stream"},
-        {nome:pacoteNome,tipo:"application/octet-stream"}
-      ];
-      var textoCompartilhar=emailMod.corpo
-        +"\n\nManda para: "+EMAIL_CRIADOR;
-      var blocoCompartilhar='<p class="sharehint">Toca em <b>ENVIAR COM ANEXO</b>: '
-        +'no Chrome do celular abre o compartilhamento com o pacote já anexado — '
-        +'escolhe o Gmail e manda para <b>'+esc(EMAIL_CRIADOR)+'</b>. '
-        +'Se não abrir aqui, o site avisa e tu usa o caminho pelo clipe logo abaixo.</p>'
-        +'<p style="margin:14px 0"><button class="cta big gold" type="button" '
-        +'id="shareSendBtn">📎 ENVIAR COM ANEXO</button></p>'
-        +'<p class="msg sharemsg" id="shareSendMsg" role="status"></p>'
-        +'<p class="altlabel">Caminho pelo clipe, se o anexo direto não abrir:</p>';
-      $("sendResult").innerHTML='<div class="sendok"><h4>✅ Pacote de envio pronto!</h4>'
-        +'<p>Montei o pacote <b>'+esc(pacoteNome)+'</b> com o teu '
-        +'<b>'+esc(modEntry)+'</b> do jeitinho que tu escolheu'
-        +(printEntry?', o print <b>'+esc(printEntry)+'</b>':"")
-        +' e as informações do mod — e já baixei uma cópia dele no teu aparelho.</p>'
-        +blocoCompartilhar
-        +'<p style="margin:14px 0"><a class="cta small" id="mailSendBtn"'
-        +' style="display:block;text-align:center;text-decoration:none" href="'
-        +esc(emailMod.href)+'">✉ MANDAR PRO CRIADOR</a></p>'
-        +'<p><b>⚠️ Nesse caminho, antes de enviar, anexa o pacote '+esc(pacoteNome)
-        +' que baixou, tocando no clipe de papel</b> '
-        +'— o e-mail abre escrito, mas o anexo é tu que coloca.</p>'
-        +'<p style="margin:14px 0"><button class="cta small purple" type="button" '
-        +'id="downloadPacoteBtn">⬇ BAIXAR O PACOTE DE NOVO</button></p>'
-        +'<p>Ele recebe, avalia e testa: <b>se aprovar, teu mod entra na vitrine MODS DA GALERA</b> '
-        +'pra todo mundo baixar. Boa sorte! 💚</p>'
-        +'<p style="margin-top:14px">Prefere mandar de outro jeito? O e-mail do criador é este:</p>'
-        +'<div class="emailbox"><span class="addr">'+esc(EMAIL_CRIADOR)+'</span>'
-        +'<button class="cta small gold" type="button" id="copyCreatorEmailBtn">COPIAR E-MAIL</button></div>'
-        +'<p class="msg" id="sendEmailMsg" role="status"></p></div>';
-      $("shareSendBtn").addEventListener("click",function(){
-        var sbtn=this,smsg=$("shareSendMsg"),mailBtn=$("mailSendBtn");
-        function naoDeu(){
-          /* resposta visível na hora + destaque no caminho pelo clipe */
-          sbtn.disabled=false;
-          smsg.textContent="Neste navegador não dá pra anexar direto. "
-            +"Usa o botão MANDAR PRO CRIADOR e anexa o pacote pelo clipe, "
-            +"ou abre o site no Chrome.";
-          if(mailBtn){
-            mailBtn.classList.remove("small");
-            mailBtn.classList.add("big","gold","destaque");
-            mailBtn.scrollIntoView({behavior:"smooth",block:"center"});
-          }
-        }
-        sbtn.disabled=true;
-        smsg.textContent="Abrindo o compartilhamento com o pacote anexado…";
-        if(!navigator.share||!navigator.canShare){naoDeu();return;}
-        var aceitas=[];
-        formasPacote.forEach(function(f){
-          var arquivo=null;
-          try{arquivo=new File([pacoteBlob],f.nome,{type:f.tipo});}
-          catch(e){arquivo=null;}
-          if(!arquivo)return;
-          var ok=false;
-          try{ok=!!navigator.canShare({files:[arquivo]});}
-          catch(e){ok=false;}
-          if(ok)aceitas.push(arquivo);
-        });
-        if(!aceitas.length){naoDeu();return;}
-        (function tentar(i){
-          function falhou(err){
-            if(err&&err.name==="AbortError"){
-              /* a pessoa fechou a folha de compartilhamento: sem erro */
-              sbtn.disabled=false;
-              smsg.textContent="Tudo bem, não enviou nada ainda. "
-                +"Quando quiser, toca em ENVIAR COM ANEXO de novo.";
-            }else if(i+1<aceitas.length){
-              tentar(i+1);
-            }else naoDeu();
-          }
-          try{
-            navigator.share({files:[aceitas[i]],title:emailMod.assunto,
-              text:textoCompartilhar}).then(function(){
-              sbtn.disabled=false;
-              smsg.textContent="Pronto! Confere se mandou pro "+EMAIL_CRIADOR
-                +" com o pacote anexado. Boa sorte! 💚";
-            },falhou);
-          }catch(err){falhou(err);}
-        })(0);
+    renderSendIssues(issues);
+    var modPath="pendentes/"+novoUuid()+".lmmod";
+    var imagePath=null;
+    if(printFile){
+      var ext=(baseName(printFile.name).split(".").pop()||"png").toLowerCase()
+        .replace(/[^a-z0-9]/g,"")||"png";
+      imagePath="imagens/"+novoUuid()+"."+ext;
+    }
+    btn.textContent="⏳ ENVIANDO O MOD…";
+    status.textContent="Enviando o arquivo do mod… não fecha a página.";
+    return subirArquivo(modPath,modFile).then(function(){
+      if(!imagePath)return null;
+      status.textContent="Mod enviado! Agora o print…";
+      return subirArquivo(imagePath,printFile);
+    }).then(function(){
+      status.textContent="Quase lá: registrando o envio…";
+      return sbFetch("/rest/v1/mod_submissions",{
+        method:"POST",
+        headers:sbHeaders(false,{"Content-Type":"application/json",
+          "Prefer":"return=minimal"}),
+        body:JSON.stringify({
+          name:nome,author:autor,description:desc||null,
+          file_path:modPath,file_name:baseName(modFile.name),
+          file_size:modFile.size,image_path:imagePath,status:"pending"})
       });
-      $("downloadPacoteBtn").addEventListener("click",function(){
-        downloadBlob(pacoteBlob,pacoteNome);
-      });
-      $("copyCreatorEmailBtn").addEventListener("click",function(){
-        var msg=$("sendEmailMsg");
-        function ok(){msg.textContent="E-mail do criador copiado: "+EMAIL_CRIADOR+" 💚";}
-        function fail(){
-          var ta=document.createElement("textarea");ta.value=EMAIL_CRIADOR;
-          ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
-          ta.select();try{document.execCommand("copy");ok();}
-          catch(e){msg.textContent="Não consegui copiar sozinho — segura o dedo no e-mail e copia na mão.";}
-          ta.remove();
-        }
-        if(navigator.clipboard&&navigator.clipboard.writeText){
-          navigator.clipboard.writeText(EMAIL_CRIADOR).then(ok,fail);
-        }else fail();
-      });
+    }).then(function(){
+      btn.disabled=false;btn.textContent="📤 ENVIAR MEU MOD";
+      status.textContent="";
+      sendConfirmadoPara="";
+      $("sendResult").innerHTML='<div class="sendok"><h4>✅ Mod enviado!</h4>'
+        +'<p><b>'+esc(nome)+'</b>, de <b>'+esc(autor)+'</b>, caiu na fila de avaliação do criador.</p>'
+        +'<p>Ele baixa, testa num mundo de teste e decide: <b>se aprovar, teu mod entra '
+        +'na vitrine MODS DA GALERA na hora</b>, pra todo mundo baixar. Boa sorte! 💚</p></div>';
       $("sendResult").scrollIntoView({behavior:"smooth",block:"center"});
-      btn.disabled=false;btn.textContent="📦 PREPARAR ENVIO";
     });
-  }).catch(function(){
-    btn.disabled=false;btn.textContent="📦 PREPARAR ENVIO";
+  }).catch(function(err){
+    btn.disabled=false;btn.textContent="📤 ENVIAR MEU MOD";
+    status.textContent="";
+    var grande=err&&err.status===413;
     renderSendIssues([{nivel:"erro",
-      titulo:"Não consegui montar o pacote de envio",
-      porque:"sem o pacote, o criador não recebe teu mod pra avaliar.",
-      resolver:"confere se o .lmmod escolhido abre no jogo e tenta de novo; se continuar, escolhe o arquivo outra vez.",
+      titulo:grande?"O arquivo é grande demais pro envio"
+        :"Não consegui enviar agora",
+      porque:grande
+        ?"o armário de envios aceita até 20 MB por arquivo — o mesmo limite do LostMiner pra instalar o mod."
+        :"sem o envio chegar, o criador não recebe teu mod pra avaliar. Pode ser a internet oscilando.",
+      resolver:grande
+        ?"gera uma versão menor do mod no app (até 20 MB; até 8 MB se for pro multiplayer) e tenta de novo."
+        :"confere a conexão e aperta ENVIAR MEU MOD de novo. Teus dados continuam preenchidos aqui.",
       campo:"sendModFile"}]);
     $("sendIssues").scrollIntoView({behavior:"smooth",block:"center"});
   });
 }
 
-/* ================= FEEDBACK ================= */
-/* ------------------------------------------------------------------
-   ENDERECO_FORMULARIO — LIGAR DEPOIS, SE O CRIADOR QUISER.
-   Hoje o feedback e o mod chegam pelo e-mail que o criador mandou
-   publicar (EMAIL_CRIADOR, aqui embaixo): o botão abre o e-mail da
-   pessoa já endereçado e escrito. Se um dia ele ligar um serviço de
-   formulário que encaminha sem mostrar o e-mail dele, o endereço
-   desse serviço entra aqui e o envio passa a ser por ele.
-   NÃO inventar endereço nenhum: vazio = só o e-mail publicado.
-   ------------------------------------------------------------------ */
-var ENDERECO_FORMULARIO="";
-var EMAIL_CRIADOR="thomasgocalves1@gmail.com";
-
-/*MAILTO-CORE-INICIO*/
-function buildModEmail(nome,autor,descricao){
-  var assunto="[MOD PRA VITRINE] "+nome+" — "+autor;
-  var corpo="Fala, Thimas! Quero mandar meu mod pra vitrine do Criador de Mods do LostMiner.\n\n"
-    +"Nome do mod: "+nome+"\n"
-    +"Autor: "+autor+"\n"
-    +"Descrição: "+(descricao||"(sem descrição)")+"\n\n"
-    +"Fiz o mod no teu aplicativo e anexei o pacote de envio neste e-mail. "
-    +"Avalia aí, e se tiver tudo certo, deixa entrar na vitrine. Valeu!";
-  return {assunto:assunto,corpo:corpo,
-    href:"mailto:"+EMAIL_CRIADOR+"?subject="+encodeURIComponent(assunto)
-      +"&body="+encodeURIComponent(corpo)};
-}
-function buildFeedbackEmail(nota,opcao,comentario,nome){
-  var assunto="[FEEDBACK] Criador de Mods do LostMiner — nota "+nota+"/5";
-  var corpo="Fala, Thimas! Vim deixar meu feedback do Criador de Mods do LostMiner.\n\n"
-    +"Nota: "+nota+"/5\n"
-    +"O que achei: "+opcao+"\n"
-    +"Comentário: "+comentario+"\n"
-    +"Nome: "+(nome||"não quis dizer")+"\n\n"
-    +"Valeu pelo aplicativo!";
-  return {assunto:assunto,corpo:corpo,
-    href:"mailto:"+EMAIL_CRIADOR+"?subject="+encodeURIComponent(assunto)
-      +"&body="+encodeURIComponent(corpo)};
-}
-function feedbackTexto(nota,opcao,comentario,nome){
-  var em=buildFeedbackEmail(nota,opcao,comentario,nome);
-  return em.assunto+"\n\n"+em.corpo+"\n";
-}
+/* ================= FEEDBACK (direto pelo site) ================= */
 function validateFeedback(nota,opcao,comentario){
   var erros=[];
   if(!nota||nota<1||nota>5)
@@ -6703,7 +6593,6 @@ function validateFeedback(nota,opcao,comentario){
       resolver:"escreve uma frase contando o que tu achou do app ou do site."});
   return erros;
 }
-/*MAILTO-CORE-FIM*/
 
 var fbNota=0,fbOpcao="";
 function fbAtualizaNota(){
@@ -6752,78 +6641,92 @@ function fbMostraErros(erros){
   });
   box.scrollIntoView({behavior:"smooth",block:"center"});
 }
-function fbValido(){
+$("feedbackForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
   var d=fbDados();
   var erros=validateFeedback(d.nota,d.opcao,d.comentario);
   fbMostraErros(erros);
-  return erros.length?null:d;
-}
-function fbMostraPronto(d){
-  var em=buildFeedbackEmail(d.nota,d.opcao,d.comentario,d.nome);
-  $("fbResult").innerHTML='<div class="sendok"><h4>✅ Feedback pronto!</h4>'
-    +'<p>Nota <b>'+d.nota+'/5</b> · <b>'+esc(d.opcao)+'</b></p>'
-    +'<p>Se o e-mail não abriu sozinho, toca no botão aqui embaixo — ele já vai '
-    +'endereçado pro criador, com tudo escrito. É só enviar.</p>'
-    +'<p style="margin-top:12px"><a class="cta gold" style="display:block;text-align:center;'
-    +'text-decoration:none" href="'+esc(em.href)+'">✉ ABRIR O E-MAIL PRONTO</a></p></div>';
-}
-$("fbSendBtn").addEventListener("click",function(ev){
-  var d=fbValido();
-  if(!d){ev.preventDefault();return;}
-  var em=buildFeedbackEmail(d.nota,d.opcao,d.comentario,d.nome);
-  this.href=em.href;
-  fbMostraPronto(d);
-  $("fbMsg").textContent="Abrindo teu e-mail já endereçado pro criador, com o feedback escrito. É só enviar! 💚";
-});
-$("feedbackForm").addEventListener("submit",function(ev){ev.preventDefault();});
-$("fbDownloadBtn").addEventListener("click",function(){
-  var d=fbValido();if(!d)return;
-  downloadBlob(new Blob([feedbackTexto(d.nota,d.opcao,d.comentario,d.nome)],
-    {type:"text/plain;charset=utf-8"}),"feedback-criador-de-mods.txt");
-  fbMostraPronto(d);
-  $("fbMsg").textContent="Feedback baixado em arquivinho de texto. Manda ele pro criador do teu jeito! 💚";
-});
-function copiarTexto(texto,okMsg){
-  var msg=$("fbMsg");
-  function ok(){msg.textContent=okMsg;}
-  function fail(){
-    var ta=document.createElement("textarea");ta.value=texto;
-    ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
-    ta.select();try{document.execCommand("copy");ok();}
-    catch(e){msg.textContent="Não consegui copiar sozinho — segura o dedo no texto e copia na mão.";}
-    ta.remove();
-  }
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(texto).then(ok,fail);
-  }else fail();
-}
-$("fbCopyBtn").addEventListener("click",function(){
-  var d=fbValido();if(!d)return;
-  copiarTexto(feedbackTexto(d.nota,d.opcao,d.comentario,d.nome),
-    "Feedback copiado! Cola onde tu conversa com o criador. 💚");
-  fbMostraPronto(d);
-});
-$("fbCopyEmailBtn").addEventListener("click",function(){
-  copiarTexto(EMAIL_CRIADOR,"E-mail do criador copiado: "+EMAIL_CRIADOR+" 💚");
+  if(erros.length)return;
+  var btn=$("fbSendBtn");
+  btn.disabled=true;btn.textContent="⏳ ENVIANDO…";
+  $("fbMsg").textContent="";$("fbResult").innerHTML="";
+  sbFetch("/rest/v1/feedback",{
+    method:"POST",
+    headers:sbHeaders(false,{"Content-Type":"application/json",
+      "Prefer":"return=minimal"}),
+    body:JSON.stringify({rating:d.nota,topic:d.opcao,comment:d.comentario,
+      name:d.nome||null,status:"new"})
+  }).then(function(){
+    btn.disabled=false;btn.textContent="💬 ENVIAR FEEDBACK";
+    $("fbResult").innerHTML='<div class="sendok"><h4>✅ Feedback enviado!</h4>'
+      +'<p>Nota <b>'+d.nota+'/5</b> · <b>'+esc(d.opcao)+'</b></p>'
+      +'<p>Chegou direto pro criador pelo site. Obrigado por contar! 💚</p></div>';
+    $("fbComment").value="";
+    $("fbResult").scrollIntoView({behavior:"smooth",block:"center"});
+  },function(){
+    btn.disabled=false;btn.textContent="💬 ENVIAR FEEDBACK";
+    $("fbMsg").textContent="Não consegui enviar agora — pode ser a internet oscilando. "
+      +"Confere a conexão e aperta ENVIAR FEEDBACK de novo; teu texto continua aqui.";
+  });
 });
 
 
-/* ================= ÁREA DO CRIADOR ================= */
-var PASS_SALT="thimas-criador-v1";
-var PASS_HASH="9d8704ca1e0f64d08d7019b6ae101c4e41c3b3f95f8f6f651c3c24e12515b36c";
+/* ================= ÁREA DO CRIADOR (escondida) =================
+   Não tem botão nem aba visível: a entrada é um gesto discreto no
+   crédito do topo. A tela pede e-mail e senha do criador — nenhum
+   dos dois fica escrito no código da página. A sessão fica só em
+   memória/sessionStorage. */
 var creatorUnlocked=false,creatorAttempts=0,creatorWaitUntil=0,creatorTimer=null;
-var currentEval=null; /* {fileName, bytes, mod, issues, files, imagem} */
+var currentEval=null;
 
+function salvarSessao(token,expiresIn){
+  creatorToken=token;
+  try{sessionStorage.setItem("thimas_criador_sessao",JSON.stringify({
+    token:token,expira:Date.now()+((expiresIn||3600)*1000)}));}catch(e){}
+}
+function restaurarSessao(){
+  try{
+    var raw=sessionStorage.getItem("thimas_criador_sessao");
+    if(!raw)return false;
+    var sess=JSON.parse(raw);
+    if(sess&&sess.token&&sess.expira>Date.now()){
+      creatorToken=sess.token;return true;
+    }
+  }catch(e){}
+  return false;
+}
+function limparSessao(){
+  creatorToken=null;
+  try{sessionStorage.removeItem("thimas_criador_sessao");}catch(e){}
+}
+function abrirAreaCriador(){
+  $("criador").classList.remove("hidden");
+  if(creatorToken){
+    creatorUnlocked=true;
+    $("creatorLock").classList.add("hidden");
+    $("creatorArea").classList.remove("hidden");
+    carregarListasCriador();
+  }else{
+    $("creatorArea").classList.add("hidden");
+    $("creatorLock").classList.remove("hidden");
+  }
+  $("criador").scrollIntoView({behavior:"smooth",block:"start"});
+  if(!creatorToken)setTimeout(function(){
+    try{$("creatorEmail").focus({preventScroll:true});}catch(e){}
+  },450);
+}
 function lockCreator(){
   creatorUnlocked=false;currentEval=null;
+  limparSessao();
   $("creatorArea").classList.add("hidden");
   $("creatorLock").classList.remove("hidden");
+  $("criador").classList.add("hidden");
   $("creatorPass").value="";$("evalBox").innerHTML="";
-  $("importModFile").value="";
+  $("creatorMsg").textContent="";$("creatorLockMsg").textContent="";
 }
 $("creatorExit").addEventListener("click",lockCreator);
-document.addEventListener("visibilitychange",function(){
-  if(document.hidden&&creatorUnlocked)lockCreator();
+$("creatorRefresh").addEventListener("click",function(){
+  if(creatorUnlocked)carregarListasCriador();
 });
 $("creatorForm").addEventListener("submit",function(ev){
   ev.preventDefault();
@@ -6833,25 +6736,238 @@ $("creatorForm").addEventListener("submit",function(ev){
     msg.textContent="Espera "+Math.ceil((creatorWaitUntil-now)/1000)+"s pra tentar de novo.";
     return;
   }
+  var email=$("creatorEmail").value.trim().toLowerCase();
   var pass=$("creatorPass").value;
-  if(sha256hex(PASS_SALT+":"+pass)===PASS_HASH){
-    creatorUnlocked=true;creatorAttempts=0;msg.textContent="";
-    $("creatorLock").classList.add("hidden");
-    $("creatorArea").classList.remove("hidden");
-    renderApprovedList();
-  }else{
-    creatorAttempts++;
-    var wait=Math.min(60,Math.pow(2,creatorAttempts));
-    creatorWaitUntil=Date.now()+wait*1000;
+  if(!email||!pass){msg.textContent="Digita teu e-mail e a senha.";return;}
+  btn.disabled=true;btn.textContent="⏳ ENTRANDO…";msg.textContent="";
+  sbJson("/auth/v1/token?grant_type=password",{
+    method:"POST",
+    headers:{"apikey":SB_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify({email:email,password:pass})
+  }).then(function(sess){
+    btn.disabled=false;btn.textContent="ENTRAR";
+    if(!sess||!sess.access_token)throw new Error("sem-sessao");
+    creatorAttempts=0;$("creatorPass").value="";
+    salvarSessao(sess.access_token,sess.expires_in);
+    abrirAreaCriador();
+  },function(err){
+    btn.disabled=false;btn.textContent="ENTRAR";
     $("creatorPass").value="";
-    btn.disabled=true;
-    msg.textContent="Senha errada. Espera "+wait+"s pra tentar de novo.";
-    clearTimeout(creatorTimer);
-    creatorTimer=setTimeout(function(){
-      msg.textContent="Pode tentar de novo.";btn.disabled=false;
-    },wait*1000);
-  }
+    if(err&&err.status===400){
+      creatorAttempts++;
+      var wait=Math.min(60,Math.pow(2,creatorAttempts));
+      creatorWaitUntil=Date.now()+wait*1000;
+      msg.textContent="E-mail ou senha errados. Espera "+wait+"s pra tentar de novo.";
+      clearTimeout(creatorTimer);
+      creatorTimer=setTimeout(function(){
+        msg.textContent="Pode tentar de novo.";
+      },wait*1000);
+    }else{
+      msg.textContent="Não consegui entrar agora — pode ser a internet. Tenta de novo.";
+    }
+  });
 });
+
+/* Gesto discreto de entrada: toques seguidos no crédito do topo.
+   Não é mencionado em nenhum texto do site. */
+var credToques=0,credUltimoToque=0;
+$("credTop").addEventListener("click",function(){
+  var agora=Date.now();
+  if(agora-credUltimoToque>2500)credToques=0;
+  credUltimoToque=agora;credToques++;
+  if(credToques>=5){credToques=0;abrirAreaCriador();}
+});
+restaurarSessao();
+
+function creatorAviso(texto){
+  $("creatorMsg").textContent=texto;
+}
+/* Confirmação em dois toques, sem janela do navegador. */
+function armarConfirmacao(btn,rotulo,acao){
+  if(btn.getAttribute("data-armado")==="1"){acao();return;}
+  btn.setAttribute("data-armado","1");
+  var original=btn.textContent;
+  btn.textContent="⚠️ TEM CERTEZA? TOCA DE NOVO";
+  setTimeout(function(){
+    if(btn.getAttribute("data-armado")==="1"){
+      btn.removeAttribute("data-armado");btn.textContent=original;
+    }
+  },5000);
+}
+function cartaoModCriador(m,acoes){
+  var card=document.createElement("div");card.className="modcard";
+  var thumb=m.image_path
+    ?'<img src="'+esc(publicFileUrl(m.image_path))+'" alt="">'
+    :'<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtElEQVR42s2SQQrCMBBFf2OKOxHEC3kB7+IBPUBFEdy4sAvBja3ghIqQBBNXlqSpoVIF/yr5GZKZ95NYay0ckVEAgKUsAQDCPNxjXEXl7TkArGVRG0ej8YkYeqr3BZyM8tqeDaf1OtcEsBSL+6X2JJUhg6bm4tB9hBftrzHINb0trnb7kEEzZ7A0+uKIDeIduMB+HuMp27SnEJs5YFCQ8Iybk3MyGQczc6X/7St3LTyvtq3+EzybQfreTqP/AAAAAElFTkSuQmCC" alt="">';
+  card.innerHTML='<div class="top"><div class="thumb">'+thumb+'</div><div>'
+    +'<h3>'+esc(m.name||"Mod sem nome")+'</h3>'
+    +'<div class="autor">por '+esc(m.author||"autor desconhecido")+'</div>'
+    +'</div></div>'
+    +'<p class="desc">'+esc(m.description||"(sem descrição)")+'</p>'
+    +'<div class="meta">'+esc(m.file_name||"mod.lmmod")
+    +(m.file_size?" · "+fmtSize(m.file_size):"")
+    +(m.created_at?" · enviado em "+esc(fmtData(m.created_at)):"")
+    +(m.approved_at?" · no ar desde "+esc(fmtData(m.approved_at)):"")
+    +'</div>';
+  var row=document.createElement("div");row.className="btnrow";
+  acoes.forEach(function(a){
+    var b=document.createElement("button");b.type="button";
+    b.className="cta small "+(a.classe||"");b.textContent=a.rotulo;
+    b.addEventListener("click",function(){a.aoTocar(b);});
+    row.appendChild(b);
+  });
+  card.appendChild(row);
+  return card;
+}
+function apagarArquivosDoMod(m){
+  var paths=[m.file_path,m.image_path].filter(Boolean);
+  if(!paths.length)return Promise.resolve();
+  return sbFetch("/storage/v1/object/mods",{
+    method:"DELETE",
+    headers:sbHeaders(true,{"Content-Type":"application/json"}),
+    body:JSON.stringify({prefixes:paths})
+  });
+}
+function excluirMod(m,btn,rotuloPronto){
+  btn.disabled=true;btn.textContent="⏳ EXCLUINDO…";
+  return sbFetch("/rest/v1/mod_submissions?id=eq."+encodeURIComponent(m.id),{
+    method:"DELETE",headers:sbHeaders(true)
+  }).then(function(){
+    return apagarArquivosDoMod(m).catch(function(){});
+  }).then(function(){
+    creatorAviso(rotuloPronto);
+    carregarListasCriador();renderVitrine();
+  },function(err){
+    btn.disabled=false;btn.textContent="EXCLUIR";
+    if(err&&err.status===401){sessaoExpirou();return;}
+    creatorAviso("Não consegui excluir agora — confere a internet e tenta de novo.");
+  });
+}
+function sessaoExpirou(){
+  limparSessao();creatorUnlocked=false;
+  $("creatorArea").classList.add("hidden");
+  $("creatorLock").classList.remove("hidden");
+  $("creatorLockMsg").textContent="A sessão venceu. Digita teu e-mail e a senha pra entrar de novo.";
+}
+function aprovarMod(m,btn){
+  btn.disabled=true;btn.textContent="⏳ PUBLICANDO…";
+  sbFetch("/rest/v1/mod_submissions?id=eq."+encodeURIComponent(m.id),{
+    method:"PATCH",
+    headers:sbHeaders(true,{"Content-Type":"application/json",
+      "Prefer":"return=minimal"}),
+    body:JSON.stringify({status:"approved",
+      approved_at:new Date().toISOString()})
+  }).then(function(){
+    creatorAviso("✅ “"+(m.name||"Mod")+"” entrou na vitrine!");
+    carregarListasCriador();renderVitrine();
+  },function(err){
+    btn.disabled=false;btn.textContent="✅ DEIXAR ENTRAR";
+    if(err&&err.status===401){sessaoExpirou();return;}
+    creatorAviso("Não consegui aprovar agora — confere a internet e tenta de novo.");
+  });
+}
+function carregarListasCriador(){
+  var pend=$("pendingList"),live=$("liveList"),fb=$("feedbackList");
+  pend.innerHTML='<p class="none">Carregando os pendentes…</p>';
+  live.innerHTML='<p class="none">Carregando os mods no ar…</p>';
+  fb.innerHTML='<p class="none">Carregando os feedbacks…</p>';
+  sbJson("/rest/v1/mod_submissions?select=*&order=created_at.desc",
+      {headers:sbHeaders(true)})
+    .then(function(mods){
+      mods=mods||[];
+      var pendentes=mods.filter(function(m){return m.status==="pending";});
+      var noAr=mods.filter(function(m){return m.status==="approved";})
+        .sort(function(a,b){
+          return String(b.approved_at||b.created_at||"")
+            .localeCompare(String(a.approved_at||a.created_at||""));});
+      pend.innerHTML="";
+      if(!pendentes.length)
+        pend.innerHTML='<p class="none">Nenhum mod esperando avaliação. 🎉</p>';
+      pendentes.forEach(function(m){
+        pend.appendChild(cartaoModCriador(m,[
+          {rotulo:"⬇ BAIXAR PRA TESTAR",classe:"gold",aoTocar:function(b){
+            baixarArquivoDoArmario(m.file_path,m.file_name||"mod.lmmod",b)
+              .then(function(){
+                creatorAviso("Baixado pra testar: instala num mundo de teste/backup e confere antes de aprovar.");
+              },function(){});
+          }},
+          {rotulo:"🔍 CONFERIR O ARQUIVO",classe:"purple",aoTocar:function(b){
+            conferirArquivoPendente(m,b);
+          }},
+          {rotulo:"✅ DEIXAR ENTRAR",classe:"",aoTocar:function(b){
+            aprovarMod(m,b);
+          }},
+          {rotulo:"🗑 EXCLUIR",classe:"red",aoTocar:function(b){
+            armarConfirmacao(b,"EXCLUIR",function(){
+              excluirMod(m,b,"🗑 Mod excluído. Ele não entrou na vitrine.");
+            });
+          }}
+        ]));
+      });
+      live.innerHTML="";
+      if(!noAr.length)
+        live.innerHTML='<p class="none">Nenhum mod no ar ainda.</p>';
+      noAr.forEach(function(m){
+        live.appendChild(cartaoModCriador(m,[
+          {rotulo:"⬇ BAIXAR O MOD",classe:"gold",aoTocar:function(b){
+            baixarArquivoDoArmario(m.file_path,m.file_name||"mod.lmmod",b)
+              .catch(function(){});
+          }},
+          {rotulo:"🗑 APAGAR DO AR",classe:"red",aoTocar:function(b){
+            armarConfirmacao(b,"APAGAR DO AR",function(){
+              excluirMod(m,b,"🗑 Mod apagado do ar. Ele já saiu da vitrine.");
+            });
+          }}
+        ]));
+      });
+    },function(err){
+      if(err&&err.status===401){sessaoExpirou();return;}
+      pend.innerHTML='<p class="none">Não consegui carregar os mods — confere a internet e toca em Atualizar listas.</p>';
+      live.innerHTML="";
+    });
+  sbJson("/rest/v1/feedback?select=*&order=created_at.desc",
+      {headers:sbHeaders(true)})
+    .then(function(itens){
+      itens=itens||[];
+      fb.innerHTML="";
+      if(!itens.length){
+        fb.innerHTML='<p class="none">Nenhum feedback ainda.</p>';return;
+      }
+      itens.forEach(function(f){
+        var card=document.createElement("div");card.className="fbcard";
+        card.innerHTML='<div class="fbmeta">'
+          +"❤️".repeat(Math.max(0,Math.min(5,f.rating||0)))
+          +" "+esc(f.rating||"?")+"/5 · "+esc(f.topic||"")
+          +(f.status==="new"?' <span class="badge">novo</span>':"")
+          +'</div>'
+          +'<p>'+esc(f.comment||"")+'</p>'
+          +'<div class="fbdate">'+esc(f.name||"não quis dizer o nome")
+          +(f.created_at?" · "+esc(fmtData(f.created_at)):"")+'</div>';
+        var row=document.createElement("div");row.className="btnrow";
+        var del=document.createElement("button");del.type="button";
+        del.className="cta small red";del.textContent="🗑 APAGAR FEEDBACK";
+        del.addEventListener("click",function(){
+          armarConfirmacao(del,"APAGAR",function(){
+            del.disabled=true;del.textContent="⏳ APAGANDO…";
+            sbFetch("/rest/v1/feedback?id=eq."+encodeURIComponent(f.id),{
+              method:"DELETE",headers:sbHeaders(true)
+            }).then(function(){
+              creatorAviso("🗑 Feedback apagado.");
+              carregarListasCriador();
+            },function(err){
+              del.disabled=false;del.textContent="🗑 APAGAR FEEDBACK";
+              if(err&&err.status===401){sessaoExpirou();return;}
+              creatorAviso("Não consegui apagar o feedback agora — tenta de novo.");
+            });
+          });
+        });
+        row.appendChild(del);card.appendChild(row);fb.appendChild(card);
+      });
+    },function(err){
+      if(err&&err.status===401){sessaoExpirou();return;}
+      fb.innerHTML='<p class="none">Não consegui carregar os feedbacks — confere a internet e toca em Atualizar listas.</p>';
+    });
+}
 
 /* ---------- leitura do pacote .lmmod (ZIP) no navegador ---------- */
 function readZip(buf){
@@ -7071,87 +7187,46 @@ function pickThumb(files,mod){
   return null;
 }
 
-$("importModBtn").addEventListener("click",function(){$("importModFile").click();});
-$("importModFile").addEventListener("change",function(){
-  var file=this.files&&this.files[0];this.value="";
-  if(!file||!creatorUnlocked)return;
+/* Conferência local do arquivo pendente: baixa do armário e avalia
+   aqui mesmo (abre o pacote, lê o mod.json, aponta erro/aviso).
+   Quem decide continua sendo o criador, depois de testar no jogo. */
+function conferirArquivoPendente(m,btn){
   var box=$("evalBox");
-  box.innerHTML='<div class="testnote">Lendo o pacote <b>'+esc(file.name)+'</b>…</div>';
-  file.arrayBuffer().then(function(buf){
+  btn.disabled=true;
+  box.innerHTML='<div class="testnote">Baixando e conferindo <b>'
+    +esc(m.file_name||"mod.lmmod")+'</b>…</div>';
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+  fetch(publicFileUrl(m.file_path)).then(function(r){
+    if(!r.ok)throw new Error("download-"+r.status);
+    return r.arrayBuffer();
+  }).then(function(buf){
     var bytes=new Uint8Array(buf);
     return readZip(buf).then(function(files){
-      var names=Object.keys(files);
-      var temModJson=names.some(function(n){
-        return n==="mod.json"||n.endsWith("/mod.json");});
-      var lmmodName=names.filter(function(n){return /\.lmmod$/i.test(n);})[0];
-      if(lmmodName&&!temModJson){
-        /* pacote de envio que a pessoa mandou: avalia o .lmmod de dentro,
-           mostrando as informações e o print que vieram junto */
-        var innerBytes=files[lmmodName].data;
-        var innerName=baseName(lmmodName);
-        var infoName=names.filter(function(n){
-          return baseName(n)==="informacoes.txt";})[0];
-        var infoText=infoName
-          ?new TextDecoder("utf-8").decode(files[infoName].data):null;
-        var printName=names.filter(function(n){
-          return /^print-/i.test(baseName(n))
-            &&/\.(png|jpe?g|gif|webp)$/i.test(n);})[0];
-        var printUrl=null;
-        if(printName&&files[printName].data.length<3000000){
-          var ext=printName.split(".").pop().toLowerCase();
-          var mime=ext==="jpg"||ext==="jpeg"?"image/jpeg":"image/"+ext;
-          printUrl="data:"+mime+";base64,"+b64FromBytes(files[printName].data);
-        }
-        var extra={pacote:file.name,info:infoText,print:printUrl};
-        return readZip(innerBytes.slice().buffer).then(function(innerFiles){
-          showEval(innerName,innerBytes,innerFiles,null,extra);
-        },function(err){
-          showEval(innerName,innerBytes,null,
-            err&&err.message?err.message:"erro",extra);
-        });
-      }
-      showEval(file.name,bytes,files,null,null);
+      mostrarConferencia(m,bytes,files,null);
     },function(err){
-      showEval(file.name,bytes,null,err&&err.message?err.message:"erro",null);
+      mostrarConferencia(m,bytes,null,err&&err.message?err.message:"erro");
     });
-  },function(){
-    box.innerHTML='<div class="issue erro"><h4>⛔ Não consegui ler esse arquivo</h4>'
-      +'<p><b>Por que prejudica:</b> se nem aqui abre, no jogo também não vai.</p>'
-      +'<p><b>Como resolver:</b> pede pra pessoa mandar o arquivo de novo.</p></div>';
+  }).then(function(){btn.disabled=false;},function(){
+    btn.disabled=false;
+    box.innerHTML='<div class="issue erro"><h4>⛔ Não consegui baixar esse arquivo pra conferir</h4>'
+      +'<p><b>Por que prejudica:</b> sem conferir e testar, não dá pra saber se o mod tá corrompido.</p>'
+      +'<p><b>Como resolver:</b> confere a internet e tenta de novo, ou usa o BAIXAR PRA TESTAR.</p></div>';
   });
-});
-
-function showEval(fileName,bytes,files,zipError,extra){
-  var result=evaluateMod(fileName,bytes,files,zipError);
+}
+function mostrarConferencia(m,bytes,files,zipError){
+  var result=evaluateMod(m.file_name||"mod.lmmod",bytes,files,zipError);
   var mod=result.mod,issues=result.issues;
-  var imagem=pickThumb(files,mod);
-  currentEval={fileName:fileName,bytes:bytes,mod:mod,issues:issues,files:files,imagem:imagem,confirmApprove:false};
   var erros=issues.filter(function(i){return i.nivel==="erro";}).length;
   var avisos=issues.length-erros;
-  var html="";
-  html+='<h3>AVALIAÇÃO DE '+esc(fileName.toUpperCase())+'</h3>';
-  if(extra){
-    html+='<div class="testnote">📦 <b>Pacote de envio recebido:</b> '+esc(extra.pacote)
-      +'<br>Avaliei o <b>'+esc(fileName)+'</b> que veio dentro dele. '
-      +'O botão de baixar pra testar baixa esse .lmmod exato, do jeitinho que a pessoa mandou.</div>';
-    if(extra.info)html+='<h3>INFORMAÇÕES QUE VIERAM NO PACOTE</h3>'
-      +'<pre class="infotxt">'+esc(extra.info)+'</pre>';
-    if(extra.print)html+='<h3>PRINT QUE VEIO NO PACOTE</h3>'
-      +'<img class="printimg" src="'+extra.print+'" alt="Print do mod enviado pela pessoa">';
-  }
-  html+='<div class="testnote">🧪 <b>Antes de decidir, baixa o mod e testa</b> num mundo de teste ou de backup: '
-    +'instala, abre o jogo e vê se tá corrompido ou se quebra alguma coisa. '
-    +'A avaliação aqui embaixo aponta os sinais, mas <b>o teste no jogo é a prova final</b> antes de aprovar.</div>';
-  html+='<div class="btnrow"><button class="cta gold" type="button" id="testDownloadBtn">⬇ BAIXAR O MOD PRA TESTAR</button></div>';
-  html+='<p style="color:var(--mut);margin:8px 0 0">Baixa o arquivo exatamente como veio ('+fmtSize(bytes.length)+'), '
-    +'mesmo se a avaliação mostrar erro — é justamente pra tu conferir no jogo.</p>';
-
+  var html='<h3>CONFERÊNCIA DE '+esc((m.name||m.file_name||"MOD").toUpperCase())+'</h3>';
+  html+='<div class="testnote">🧪 A conferência aponta os sinais, mas <b>o teste no jogo é a prova final</b>: '
+    +'baixa pra testar num mundo de teste/backup antes de deixar entrar.</div>';
   if(mod){
     function kv(label,val){return '<div><span>'+label+'</span>'+esc(val==null||val===""?"—":val)+'</div>';}
     var dexName=files?Object.keys(files).filter(function(n){return n.endsWith(".dex");})[0]:null;
     html+='<h3>DADOS DO MOD</h3><div class="kv">'
       +kv("Nome",mod.name)+kv("Id",mod.id)+kv("Versão",mod.version)+kv("Autor",mod.author)
-      +kv("Arquivo",fileName+" · "+fmtSize(bytes.length))
+      +kv("Arquivo",(m.file_name||"mod.lmmod")+" · "+fmtSize(bytes.length))
       +kv("Código (classes.dex)",dexName?("tem, "+fmtSize(files[dexName].data.length)):"não tem")
       +'</div>';
     if(mod.description)html+='<p style="color:var(--mut)"><b style="color:#fff">Descrição:</b> '+esc(mod.description)+'</p>';
@@ -7167,18 +7242,15 @@ function showEval(fileName,bytes,files,zipError,extra){
       var ings=(r.ingredients||[]).map(function(i){return Array.isArray(i)?i[1]+"× "+i[0]:i;}).join(" + ");
       return ings+" → "+(r.count||1)+"× "+r.result;});
     if(files){
-      var texNames=Object.keys(files).filter(function(n){return /\.png$/i.test(n);});
-      html+=chipList("TEXTURAS DENTRO DO PACOTE",texNames,function(n){return n;});
       html+=chipList("TODOS OS ARQUIVOS DO PACOTE",Object.keys(files),function(n){
         return n+" · "+fmtSize(files[n].data.length);});
     }
   }
-
   html+='<h3>PROBLEMAS ENCONTRADOS</h3>';
   if(!issues.length){
-    html+='<div class="issue ok"><h4>✅ Nenhum erro encontrado na avaliação</h4>'
+    html+='<div class="issue ok"><h4>✅ Nenhum erro encontrado na conferência</h4>'
       +'<p>O pacote abre, o mod.json lê, as texturas tão dentro e não achei nada que prejudique o mod. '
-      +'Mesmo assim, <b>testa no jogo</b> antes de deixar entrar — a prova final é lá.</p></div>';
+      +'Mesmo assim, <b>testa no jogo</b> antes de deixar entrar.</p></div>';
   }else{
     html+='<p style="color:var(--mut)">'+erros+' erro(s) que prejudicam o mod · '+avisos+' aviso(s) pra conferir no teste.</p>';
     issues.forEach(function(i){
@@ -7187,89 +7259,8 @@ function showEval(fileName,bytes,files,zipError,extra){
         +'<p><b>Como resolver:</b> '+esc(i.resolver)+'</p></div>';
     });
   }
-
-  html+='<div class="btnrow">'
-    +'<button class="cta" type="button" id="approveBtn">✅ DEIXAR ENTRAR</button>'
-    +'<button class="cta red" type="button" id="excludeBtn">🗑 EXCLUIR</button></div>'
-    +'<p class="msg" id="evalMsg" role="status"></p>';
   $("evalBox").innerHTML=html;
-
-  $("testDownloadBtn").addEventListener("click",function(){
-    if(!currentEval)return;
-    downloadBlob(new Blob([currentEval.bytes],{type:"application/octet-stream"}),currentEval.fileName);
-    $("evalMsg").textContent="Mod baixado pra testar. Instala num mundo de teste/backup e confere se tá corrompido antes de aprovar.";
-  });
-  $("excludeBtn").addEventListener("click",function(){
-    currentEval=null;$("evalBox").innerHTML=
-      '<div class="testnote">🗑 Avaliação excluída. Esse mod <b>não</b> entrou na vitrine.</div>';
-  });
-  $("approveBtn").addEventListener("click",function(){
-    if(!currentEval)return;
-    var msg=$("evalMsg");
-    var temErro=currentEval.issues.some(function(i){return i.nivel==="erro";});
-    if(temErro&&!currentEval.confirmApprove){
-      currentEval.confirmApprove=true;
-      msg.textContent="⚠️ Esse mod tem erro na avaliação. Tu já baixou e testou no jogo? Se testou e tá bom, toca em DEIXAR ENTRAR de novo pra confirmar.";
-      return;
-    }
-    approveCurrent();
-  });
   $("evalBox").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-function approveCurrent(){
-  var ev=currentEval,mod=ev.mod||{};
-  var entry={
-    nome:mod.name||ev.fileName.replace(/\.lmmod$/i,""),
-    autor:mod.author||"autor desconhecido",
-    descricao:mod.description||"",
-    arquivoNome:ev.fileName,
-    tamanho:ev.bytes.length,
-    imagem:ev.imagem||null,
-    modBase64:b64FromBytes(ev.bytes),
-    aprovadoEm:new Date().toISOString()
-  };
-  var arr=loadApproved();
-  arr=arr.filter(function(m){return !(m.arquivoNome===entry.arquivoNome&&m.nome===entry.nome);});
-  arr.push(entry);
-  var saved=saveApproved(arr);
-  renderVitrine();renderApprovedList();
-  downloadEntry(entry);
-  $("evalMsg").textContent="✅ Mod aprovado! Ele já aparece na vitrine neste aparelho"
-    +(saved?" (guardado no teu navegador)":" (não coube guardar no navegador, guarda o arquivo da entrada)")
-    +". Baixei também o arquivo da entrada aprovada: manda ele pra publicar no site e todo mundo ver.";
-  currentEval=null;
-}
-function downloadEntry(entry){
-  var safe=String(entry.nome||"mod").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"mod";
-  downloadBlob(new Blob([JSON.stringify(entry,null,2)],{type:"application/json"}),
-    "entrada-aprovada-"+safe+".json");
-}
-function renderApprovedList(){
-  var box=$("approvedList");if(!box)return;
-  var arr=loadApproved();
-  if(!arr.length){
-    box.innerHTML='<p style="color:var(--mut);margin:0">Nenhum mod aprovado neste aparelho ainda.</p>';
-    return;
-  }
-  box.innerHTML="";
-  arr.forEach(function(m,idx){
-    var row=document.createElement("div");row.className="row";
-    row.innerHTML='<div><b>'+esc(m.nome)+'</b> <span style="color:var(--mut)">por '+esc(m.autor)
-      +' · '+esc(m.arquivoNome)+' · '+fmtSize(m.tamanho||0)+'</span></div>';
-    var actions=document.createElement("div");
-    var b1=document.createElement("button");b1.type="button";b1.className="linkbtn";
-    b1.textContent="Baixar entrada pra publicar";
-    b1.addEventListener("click",function(){downloadEntry(m);});
-    var b2=document.createElement("button");b2.type="button";b2.className="linkbtn";
-    b2.textContent="Tirar da vitrine deste aparelho";
-    b2.addEventListener("click",function(){
-      var a=loadApproved();a.splice(idx,1);saveApproved(a);
-      renderVitrine();renderApprovedList();
-    });
-    actions.appendChild(b1);actions.appendChild(b2);
-    row.appendChild(actions);box.appendChild(row);
-  });
 }
 })();
 </script>
