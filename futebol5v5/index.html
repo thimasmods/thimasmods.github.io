@@ -128,46 +128,29 @@
   .half{position:absolute;left:0;right:0;height:50%}
   .half.top{top:0}.half.bottom{bottom:0}
   .rot{transform:rotate(180deg)}
-  .panel{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 8px;position:relative;z-index:2}
+  .panel{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 10px;position:relative;z-index:2}
   #selectScreen .half{overflow:hidden}
   .half.bottom .panel{padding-bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .panel-inner{width:min(98vw,620px);height:100%;display:flex;flex-direction:column;gap:5px}
+  .panel-inner{width:min(98vw,640px);height:100%;display:flex;flex-direction:column;gap:7px}
   .sel-tabs{display:flex;gap:6px;align-items:stretch;flex:none}
   .sel-tabs button{
-    flex:1;min-height:36px;border:3px solid rgba(255,255,255,.85);border-radius:12px;padding:2px 4px;
-    background:rgba(6,30,12,.74);color:#fff;font-size:clamp(16px,4.6vw,21px);font-weight:800;letter-spacing:1px;
+    flex:1;min-height:44px;border:3px solid rgba(255,255,255,.85);border-radius:13px;padding:2px 4px;
+    background:rgba(6,30,12,.74);color:#fff;font-size:clamp(18px,5.2vw,23px);font-weight:800;letter-spacing:1px;
     box-shadow:0 4px 0 rgba(0,0,0,.3);transition:transform .1s;
   }
   .sel-tabs button:active{transform:translateY(2px)}
   .sel-tabs button.sel{background:linear-gradient(180deg,#ffd23e,#ff9d0a);color:#4a2400;border-color:#fff}
-  .preview-tag{
-    align-self:center;font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap;
-    background:rgba(0,0,0,.45);border:2px dashed rgba(255,255,255,.75);padding:3px 8px;border-radius:999px;
-  }
-  .sel-search{
-    display:flex;align-items:center;gap:6px;flex:none;min-height:36px;padding:0 6px 0 10px;
-    background:rgba(6,30,12,.74);border:2.5px solid rgba(255,255,255,.7);border-radius:12px;
-  }
-  .sel-search input{
-    flex:1;min-width:0;background:none;border:none;outline:none;color:#fff;
-    font-family:inherit;font-size:16px;font-weight:700;padding:4px 0;
-  }
-  .sel-search input::placeholder{color:rgba(255,255,255,.55)}
-  .sel-clear{
-    flex:none;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.8);
-    background:rgba(255,255,255,.15);color:#fff;font-size:16px;font-weight:800;line-height:1;padding:0;
-  }
   .sel-browser{
     flex:1;min-height:0;display:flex;gap:6px;padding:6px;
     background:rgba(6,30,12,.55);border:2.5px solid rgba(255,255,255,.55);border-radius:14px;
   }
   .group-list{
-    width:37%;max-width:196px;flex:none;overflow-y:auto;display:flex;flex-direction:column;gap:5px;
+    width:34%;max-width:178px;flex:none;overflow-y:auto;display:flex;flex-direction:column;gap:5px;
     padding-right:2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;
   }
   .group-btn{
     text-align:left;border:2.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.10);color:#fff;
-    border-radius:10px;padding:6px 8px;font-size:14.5px;font-weight:800;line-height:1.15;flex:none;
+    border-radius:11px;padding:7px 9px;font-size:15.5px;font-weight:800;line-height:1.15;flex:none;min-height:47px;
   }
   .group-btn small{display:block;font-size:11px;font-weight:700;opacity:.88}
   .p0 .group-btn.sel{background:linear-gradient(90deg,#c81e14,#f03a2a);border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.3)}
@@ -180,18 +163,16 @@
     flex:1;min-width:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;
     align-content:start;padding-right:2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;
   }
-  .sel-browser.searching .group-list{display:none}
-  .sel-browser.searching .team-grid{grid-template-columns:repeat(3,1fr)}
   .team-cell{
     border:3px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);border-radius:12px;color:#fff;
-    padding:4px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:70px;
+    padding:5px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:74px;
     transition:transform .1s,background .12s;
   }
   .team-cell:active{transform:scale(.96)}
-  .team-cell .emblem{height:30px;display:flex;align-items:center;justify-content:center}
+  .team-cell .emblem{height:32px;display:flex;align-items:center;justify-content:center}
   .team-cell .emblem svg{height:100%;width:auto;max-width:58px}
   .team-cell .tname{
-    font-size:13px;font-weight:800;line-height:1.08;text-align:center;
+    font-size:13.5px;font-weight:800;line-height:1.08;text-align:center;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   }
   .team-cell .tgroup{font-size:10.5px;font-weight:700;opacity:.9;text-align:center;line-height:1.1}
@@ -201,32 +182,34 @@
   .p1 .team-cell.sel{box-shadow:0 0 0 2px #2196ff,0 0 14px rgba(33,150,255,.75)}
   .grid-empty{grid-column:1/-1;text-align:center;font-weight:800;font-size:15px;padding:20px 10px;line-height:1.35}
   .card{
-    display:flex;gap:8px;align-items:stretch;flex:none;border:4px solid #fff;border-radius:14px;padding:4px 12px 4px 4px;
+    display:flex;gap:6px;align-items:center;flex:none;border:3.5px solid #fff;border-radius:14px;padding:4px 12px 4px 2px;
     box-shadow:0 5px 0 rgba(0,0,0,.3);position:relative;overflow:hidden;
   }
   .p0 .card{background:linear-gradient(135deg,#ff8a7a,#f4533f 55%,#d63a28)}
   .p1 .card{background:linear-gradient(135deg,#7db9f2,#3d8fe8 55%,#1f6fd0)}
   .card::before{content:"";position:absolute;inset:0;background:
     repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 14px,transparent 14px 28px);pointer-events:none}
-  .card canvas{width:auto;aspect-ratio:220/250;height:clamp(62px,9.5dvh,96px);flex:none;position:relative}
-  .stats{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;position:relative;min-width:0}
+  .card canvas{width:auto;aspect-ratio:220/250;height:80px;flex:none;position:relative}
+  .stats{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1px;position:relative;min-width:0}
+  .stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:2px}
   .card-head{display:flex;align-items:center;gap:8px;min-width:0}
-  .mini-emblem{width:44px;height:33px;flex:none;display:flex;align-items:center;justify-content:center}
+  .mini-emblem{width:40px;height:30px;flex:none;display:flex;align-items:center;justify-content:center}
   .mini-emblem svg{height:100%;width:auto;max-width:48px}
   .team-name{
-    font-size:clamp(17px,4.8vw,26px);font-weight:800;letter-spacing:0;line-height:1.05;flex:1;min-width:0;
+    font-size:clamp(18px,5vw,24px);font-weight:800;letter-spacing:0;line-height:1.05;flex:1;min-width:0;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 rgba(0,0,0,.35);
   }
   .who{font-size:11px;font-weight:800;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:999px;letter-spacing:.5px;white-space:nowrap;flex:none}
   .team-sub{font-size:12px;font-weight:800;line-height:1.15;opacity:.96;text-shadow:0 1px 0 rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .team-sub b{color:#3dff8e}
-  .stat label{font-size:clamp(12px,3.2vw,15px);font-weight:800;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.3);display:flex;justify-content:space-between}
+  .stat label{font-size:11.5px;white-space:nowrap;font-weight:800;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.3);display:flex;justify-content:space-between}
   .stat label b{font-size:.92em;opacity:.95}
-  .bar{height:6.5px;background:rgba(0,0,0,.45);border-radius:6px;overflow:hidden;margin-top:1px}
+  .bar{height:6px;background:rgba(0,0,0,.45);border-radius:6px;overflow:hidden;margin-top:1px}
   .bar i{display:block;height:100%;background:linear-gradient(90deg,#37e05a,#8dff57);border-radius:6px;transition:width .35s cubic-bezier(.2,1.4,.4,1)}
-  .panel-btns{display:flex;gap:10px;flex:none}
+  .panel-btns{display:flex;gap:8px;flex:none}
+  .panel-btns .big-btn{font-size:17px;white-space:nowrap;padding:4px 2px}
   .big-btn{
-    flex:1;min-height:clamp(42px,6dvh,52px);border:3px solid #fff;border-radius:13px;font-size:clamp(17px,4.6vw,22px);font-weight:800;
+    flex:1;min-height:48px;border:3px solid #fff;border-radius:13px;font-size:clamp(17px,4.6vw,22px);font-weight:800;
     color:#fff;letter-spacing:.5px;box-shadow:0 5px 0 rgba(0,0,0,.35);text-shadow:0 2px 0 rgba(0,0,0,.25);
     transition:transform .1s,filter .15s;padding:4px 6px;
   }
@@ -234,20 +217,18 @@
   .btn-random{background:linear-gradient(180deg,#42b6ff,#1976e8)}
   .btn-ready{background:linear-gradient(180deg,#ffd23e,#ff9d0a);color:#fff}
   .btn-ready.is-ready{background:linear-gradient(180deg,#4be36a,#1da83f)}
-  .panel.locked .sel-tabs,.panel.locked .sel-search,.panel.locked .sel-browser,.panel.locked .btn-random{opacity:.55;pointer-events:none}
+  .panel.locked .sel-tabs,.panel.locked .sel-browser,.panel.locked .btn-random{opacity:.55;pointer-events:none}
   .divider{position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);z-index:5;
     background:linear-gradient(180deg,#2196ff 0 50%,#ff3b30 50% 100%);box-shadow:0 0 10px rgba(0,0,0,.4);pointer-events:none}
-  .card canvas{width:auto;aspect-ratio:220/250;height:clamp(74px,12dvh,118px);flex:none;position:relative}
-  .stats{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;position:relative;min-width:0}
-  .stat label{font-size:clamp(12px,3.2vw,15px);font-weight:800;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.3);display:flex;justify-content:space-between}
+  .card canvas{width:auto;aspect-ratio:220/250;height:80px;flex:none;position:relative}
+  .stat label{font-size:11.5px;white-space:nowrap;font-weight:800;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.3);display:flex;justify-content:space-between}
   .stat label b{font-size:.92em;opacity:.95}
-  .bar{height:7.5px;background:rgba(0,0,0,.45);border-radius:6px;overflow:hidden;margin-top:1px}
+  .bar{height:6px;background:rgba(0,0,0,.45);border-radius:6px;overflow:hidden;margin-top:1px}
   .bar i{display:block;height:100%;background:linear-gradient(90deg,#37e05a,#8dff57);border-radius:6px;transition:width .35s cubic-bezier(.2,1.4,.4,1)}
   .respawn{font-size:clamp(12px,3.2vw,15px);line-height:1.1;font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.3)}
   .respawn b{color:#3dff8e}
-  .panel-btns{display:flex;gap:10px}
   .big-btn{
-    flex:1;min-height:clamp(40px,5.8dvh,50px);border:3px solid #fff;border-radius:13px;font-size:clamp(17px,4.6vw,22px);font-weight:800;
+    flex:1;min-height:48px;border:3px solid #fff;border-radius:13px;font-size:clamp(17px,4.6vw,22px);font-weight:800;
     color:#fff;letter-spacing:.5px;box-shadow:0 5px 0 rgba(0,0,0,.35);text-shadow:0 2px 0 rgba(0,0,0,.25);
     transition:transform .1s,filter .15s;padding:4px 6px;
   }
@@ -345,9 +326,10 @@
   .keys-hint{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:4;text-align:center;pointer-events:none}
   @media (max-height:640px){
     .card canvas{height:64px;width:56px}
-    .sel-tabs button,.sel-search{min-height:32px}
+    .sel-tabs button{min-height:38px}
+    .group-btn{min-height:42px;font-size:14.5px}
     .team-cell{min-height:66px}.team-cell .emblem{height:28px}
-    .big-btn{min-height:42px}
+    .big-btn{min-height:44px}
     .joy{width:104px;height:104px}.btn-shoot{width:80px;height:80px}
     .btn-pass,.btn-switch{width:60px;height:60px}
     .btn-pass{right:104px}.btn-switch{bottom:104px}
@@ -437,20 +419,18 @@
   #app.online #panel1{transform:none}
   #app.online #selectScreen .panel{padding-top:58px}
   #app.online .panel-inner{width:min(96vw,700px);gap:8px}
-  #app.online .sel-tabs button{min-height:48px;font-size:clamp(19px,5.4vw,24px)}
-  #app.online .sel-search{min-height:44px}
-  #app.online .group-btn{font-size:16px;padding:9px 10px}
+  #app.online .sel-tabs button{min-height:54px;font-size:clamp(20px,5.6vw,26px)}
+  #app.online .group-btn{font-size:17px;padding:10px 11px;min-height:56px}
   #app.online .team-grid{grid-template-columns:repeat(3,1fr)}
-  #app.online .sel-browser.searching .team-grid{grid-template-columns:repeat(4,1fr)}
-  #app.online .team-cell{min-height:106px}
+  #app.online .team-cell{min-height:100px}
   #app.online .team-cell .emblem{height:52px}
   #app.online .team-cell .tname{font-size:15px}
-  #app.online .card canvas{height:clamp(110px,20dvh,168px)}
-  #app.online .big-btn{min-height:clamp(52px,8dvh,64px)}
+  #app.online .card canvas{height:118px}
+  #app.online .big-btn{min-height:58px}
   .overlay [data-action="leave"]{display:none}
   #app.online .overlay [data-action="leave"]{display:block}
   @media (max-height:640px){
-    #app.online .card canvas{height:96px}
+    #app.online .card canvas{height:92px}
     #app.online .team-cell{min-height:84px}
     #app.online .team-cell .emblem{height:40px}
     .home-ball{width:64px}
@@ -494,7 +474,7 @@
         <h3>Online (2 celulares)</h3>
         <p>Um jogador toca em <b>Jogar online</b> e <b>Criar sala</b>, e manda o código para o outro. O outro toca em <b>Entrar com código</b>, digita o código e vocês jogam de longe, cada um na tela inteira do seu celular, sem precisar do mesmo Wi-Fi.</p>
         <h3>Modos</h3>
-        <p>Na escolha de times, a aba <b>CLUBES</b> separa os clubes por liga (Brasileirão, Premier League, La Liga e outras) e a aba <b>SELEÇÕES</b> separa as seleções por continente. Dá para buscar pelo nome, tocar em <b>Aleatório</b> e apertar <b>Pronto</b>. Essa tela ainda é uma prévia, com alguns times de cada liga e continente; a lista completa vem depois. O botão <b>Contra o PC</b> troca o Jogador 2 pelo computador, para jogar sozinho.</p>
+        <p>Na escolha de times, a aba <b>CLUBES</b> separa os clubes por liga (Brasileirão, Premier League, La Liga e outras) e a aba <b>SELEÇÕES</b> separa as seleções por continente. A liga ou o continente fica na lateral, os times ao lado; é só tocar num time, ou em <b>Aleatório</b>, e apertar <b>Pronto</b>. Essa tela ainda é uma prévia, com alguns times de cada liga e continente; a lista completa vem depois. O botão <b>Contra o PC</b> troca o Jogador 2 pelo computador, para jogar sozinho.</p>
         <h3>No teclado</h3>
         <p>Jogador 1: <b>W A S D</b> move, <b>F</b> chuta, <b>G</b> passa, <b>R</b> troca.<br>
         Jogador 2: <b>setas</b> movem, <b>.</b> chuta, <b>,</b> passa, <b>/</b> troca.</p>
@@ -1107,10 +1087,10 @@ function setSwitchMode(p,mode,opts){
 }
 const $=id=>document.getElementById(id);
 /* estado da navegação da prévia, um para cada jogador:
-   aba (clubes/seleções), grupo aberto em cada aba e busca */
+   aba (clubes/seleções) e grupo aberto em cada aba */
 const selUI=[0,1].map(p=>{
   const t=TEAMS[sel.team[p]];
-  return {tab:t.kind,group:{club:SEL_GROUPS.club[0],sel:SEL_GROUPS.sel[0]},query:""};
+  return {tab:t.kind,group:{club:SEL_GROUPS.club[0],sel:SEL_GROUPS.sel[0]}};
 });
 selUI.forEach((ui,p)=>{ui.group[TEAMS[sel.team[p]].kind]=TEAMS[sel.team[p]].group;});
 const normName=str=>str.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -1125,11 +1105,6 @@ function buildPanel(p){
       '<button role="tab" data-tab="club">CLUBES</button>'+
       '<button role="tab" data-tab="sel">SELEÇÕES</button>'+
     '</div>'+
-    '<div class="sel-search"><span aria-hidden="true">🔎</span>'+
-      '<input type="search" placeholder="Buscar time..." aria-label="Buscar time pelo nome" autocomplete="off">'+
-      '<button class="sel-clear hidden" aria-label="Limpar busca">×</button>'+
-      '<span class="preview-tag" title="Prévia da nova tela: alguns times por liga e continente; a lista completa vem depois">PRÉVIA</span>'+
-    '</div>'+
     '<div class="sel-browser">'+
       '<div class="group-list" role="listbox" aria-label="Ligas e continentes"></div>'+
       '<div class="team-grid" role="group" aria-label="Times do jogador '+(p+1)+'"></div>'+
@@ -1137,10 +1112,10 @@ function buildPanel(p){
     '<div class="card"><canvas width="220" height="250"></canvas><div class="stats">'+
       '<div class="card-head"><div class="mini-emblem"></div><div class="team-name"></div><div class="who">JOGADOR '+(p+1)+'</div></div>'+
       '<div class="team-sub"></div>'+
-      ["Força|power","Velocidade|speed","Resistência|strong"].map(x=>{
+      '<div class="stats-row">'+["Força|power","Velocidade|speed","Resistência|strong"].map(x=>{
         const a=x.split("|");
         return '<div class="stat"><label>'+a[0]+' <b data-v="'+a[1]+'"></b></label><div class="bar"><i data-bar="'+a[1]+'"></i></div></div>';
-      }).join("")+
+      }).join("")+'</div>'+
     '</div></div>'+
     '<div class="panel-btns">'+
       '<button class="big-btn btn-random">🎲 Aleatório</button>'+
@@ -1149,8 +1124,7 @@ function buildPanel(p){
    '</div>';
   el.querySelector(".sel-tabs").addEventListener("click",e=>{
     const b=e.target.closest("[data-tab]");if(!b)return;
-    audio();selUI[p].tab=b.dataset.tab;selUI[p].query="";
-    el.querySelector(".sel-search input").value="";
+    audio();selUI[p].tab=b.dataset.tab;
     renderBrowser(p);sfx.click();
   });
   el.querySelector(".group-list").addEventListener("click",e=>{
@@ -1162,20 +1136,10 @@ function buildPanel(p){
     const b=e.target.closest("[data-team]");if(!b)return;
     audio();pickTeam(p,+b.dataset.team);sfx.click();
   });
-  const search=el.querySelector(".sel-search input");
-  search.addEventListener("input",()=>{
-    selUI[p].query=search.value.trim();
-    renderBrowser(p);
-  });
-  search.addEventListener("keydown",e=>{if(e.key==="Enter")search.blur();});
-  el.querySelector(".sel-clear").addEventListener("click",()=>{
-    audio();search.value="";selUI[p].query="";renderBrowser(p);sfx.click();
-  });
   el.querySelector(".btn-random").addEventListener("click",()=>{
     audio();let n;do{n=Math.floor(Math.random()*TEAMS.length);}while(n===sel.team[p]);
     const t=TEAMS[n];
-    selUI[p].tab=t.kind;selUI[p].group[t.kind]=t.group;selUI[p].query="";
-    el.querySelector(".sel-search input").value="";
+    selUI[p].tab=t.kind;selUI[p].group[t.kind]=t.group;
     renderBrowser(p);pickTeam(p,n);sfx.click();
   });
   el.querySelector(".btn-ready").addEventListener("click",()=>{
@@ -1199,9 +1163,6 @@ function renderBrowser(p){
     b.classList.toggle("sel",b.dataset.tab===ui.tab);
     b.setAttribute("aria-selected",b.dataset.tab===ui.tab?"true":"false");
   });
-  el.querySelector(".sel-clear").classList.toggle("hidden",!ui.query);
-  const browser=el.querySelector(".sel-browser");
-  browser.classList.toggle("searching",!!ui.query);
   el.querySelector(".group-list").innerHTML=
     SEL_GROUPS[ui.tab].map(g=>{
       const n=teamsOfGroup(ui.tab,g).length;
@@ -1209,24 +1170,14 @@ function renderBrowser(p){
         g+'<small>'+n+(n===1?" time":" times")+'</small></button>';
     }).join("")+
     '<div class="group-note">Prévia: alguns times por '+(ui.tab==="club"?"liga":"continente")+'. A lista completa vem depois.</div>';
-  let list;
-  if(ui.query){
-    const q=normName(ui.query);
-    list=TEAMS.map((t,i)=>({t:t,i:i}))
-      .filter(x=>normName(x.t.name).includes(q))
-      .sort((a,b)=>(normName(b.t.name).startsWith(q)-normName(a.t.name).startsWith(q))||(b.t.power-a.t.power))
-      .slice(0,30);
-  }else{
-    list=teamsOfGroup(ui.tab,ui.group[ui.tab]);
-  }
+  const list=teamsOfGroup(ui.tab,ui.group[ui.tab]);
   el.querySelector(".team-grid").innerHTML=list.length?list.map(x=>
     '<button class="team-cell'+(x.i===sel.team[p]?" sel":"")+'" data-team="'+x.i+'" aria-label="'+x.t.name+', força '+x.t.power+'">'+
       '<span class="emblem">'+emblemSVG(x.t)+'</span>'+
       '<span class="tname">'+x.t.name+'</span>'+
-      (ui.query?'<span class="tgroup">'+x.t.group+'</span>':"")+
       '<span class="tpow">Força '+x.t.power+'</span>'+
     '</button>').join("")
-    :'<div class="grid-empty">Nenhum time com esse nome na prévia.<br>Limpa a busca para ver as '+(ui.tab==="club"?"ligas":"seleções")+'.</div>';
+    :'<div class="grid-empty">Nenhum time aqui ainda.</div>';
 }
 function setReady(p,v){
   sel.ready[p]=v;
