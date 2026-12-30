@@ -123,7 +123,7 @@
     box-shadow:0 5px 16px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:0 6px 0 0;
   }
 
-  /* ---------- seleção de times (prévia: clubes por liga, seleções por continente) ---------- */
+  /* ---------- seleção de times (clubes por liga, seleções por continente) ---------- */
   #selectScreen{position:absolute;inset:0}
   .half{position:absolute;left:0;right:0;height:50%}
   .half.top{top:0}.half.bottom{bottom:0}
@@ -177,6 +177,13 @@
   }
   .team-cell .tgroup{font-size:10.5px;font-weight:700;opacity:.9;text-align:center;line-height:1.1}
   .team-cell .tpow{font-size:11.5px;font-weight:800;background:rgba(0,0,0,.42);color:#ffe93e;padding:1px 8px;border-radius:999px}
+  .emblem-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;height:100%;max-width:100%}
+  .emblem-wrap .emblem-img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;pointer-events:none}
+  .emblem-wrap.flag{width:100%}
+  .emblem-wrap.flag .emblem-img{width:100%;height:100%;object-fit:cover}
+  .team-cell .emblem .emblem-wrap svg{height:100%}
+  .mini-emblem .emblem-wrap svg{height:100%}
+  .sb-flag .emblem-wrap{width:100%;height:100%}
   .team-cell.sel{border-color:#fff;background:rgba(255,233,62,.30)}
   .p0 .team-cell.sel{box-shadow:0 0 0 2px #ff3b30,0 0 14px rgba(255,59,48,.7)}
   .p1 .team-cell.sel{box-shadow:0 0 0 2px #2196ff,0 0 14px rgba(33,150,255,.75)}
@@ -474,7 +481,7 @@
         <h3>Online (2 celulares)</h3>
         <p>Um jogador toca em <b>Jogar online</b> e <b>Criar sala</b>, e manda o código para o outro. O outro toca em <b>Entrar com código</b>, digita o código e vocês jogam de longe, cada um na tela inteira do seu celular, sem precisar do mesmo Wi-Fi.</p>
         <h3>Modos</h3>
-        <p>Na escolha de times, a aba <b>CLUBES</b> separa os clubes por liga (Brasileirão, Premier League, La Liga e outras) e a aba <b>SELEÇÕES</b> separa as seleções por continente. A liga ou o continente fica na lateral, os times ao lado; é só tocar num time, ou em <b>Aleatório</b>, e apertar <b>Pronto</b>. Essa tela ainda é uma prévia, com alguns times de cada liga e continente; a lista completa vem depois. O botão <b>Contra o PC</b> troca o Jogador 2 pelo computador, para jogar sozinho.</p>
+        <p>Na escolha de times, a aba <b>CLUBES</b> separa os clubes por liga (Brasileirão, Premier League, La Liga e mais 16 ligas) e a aba <b>SELEÇÕES</b> separa as seleções por continente. A liga ou o continente fica na lateral, os times ao lado; é só tocar num time, ou em <b>Aleatório</b>, e apertar <b>Pronto</b>. São 19 ligas com todos os times (incluindo ligas B, como o Brasileirão Série B e o Championship) e as seleções com força acima de 70, com escudo e bandeira de verdade. O botão <b>Contra o PC</b> troca o Jogador 2 pelo computador, para jogar sozinho.</p>
         <h3>No teclado</h3>
         <p>Jogador 1: <b>W A S D</b> move, <b>F</b> chuta, <b>G</b> passa, <b>R</b> troca.<br>
         Jogador 2: <b>setas</b> movem, <b>.</b> chuta, <b>,</b> passa, <b>/</b> troca.</p>
@@ -595,159 +602,588 @@
 "use strict";
 /* ================= Times (fácil de expandir depois) ================= */
 const TEAMS=[
- {id:"arg",name:"ARGENTINA",power:78,speed:82,strong:74,respawn:5,skin:"#f2c49b",hair:"#4a2f1d",hairStyle:0,
+ {id:"arg",name:"ARGENTINA",power:87,speed:82,strong:74,respawn:5,skin:"#f2c49b",hair:"#4a2f1d",hairStyle:0,
   kit:{shirt:"#7ec8f2",shirt2:"#ffffff",shorts:"#1b2a4a",socks:"#ffffff",pattern:"stripes"},
   alt:{shirt:"#1b2a6b",shirt2:"#7ec8f2",shorts:"#ffffff",socks:"#1b2a6b",pattern:"stripes"}},
- {id:"ger",name:"ALEMANHA",power:80,speed:76,strong:84,respawn:6,skin:"#f6cf9f",hair:"#8a5a24",hairStyle:3,
+ {id:"ger",name:"ALEMANHA",power:85,speed:76,strong:84,respawn:6,skin:"#f6cf9f",hair:"#8a5a24",hairStyle:3,
   kit:{shirt:"#ffffff",shirt2:"#151515",shorts:"#151515",socks:"#ffffff",pattern:"sash"},
   alt:{shirt:"#151515",shirt2:"#ffd23e",shorts:"#ffffff",socks:"#151515",pattern:"sash"}},
- {id:"por",name:"PORTUGAL",power:84,speed:80,strong:72,respawn:5,skin:"#e8b083",hair:"#241a12",hairStyle:1,
+ {id:"por",name:"PORTUGAL",power:86,speed:80,strong:72,respawn:5,skin:"#e8b083",hair:"#241a12",hairStyle:1,
   kit:{shirt:"#c1272d",shirt2:"#0a7a3d",shorts:"#0a7a3d",socks:"#c1272d",pattern:"sleeves"},
   alt:{shirt:"#0a7a3d",shirt2:"#ffd23e",shorts:"#c1272d",socks:"#ffffff",pattern:"sleeves"}},
- {id:"usa",name:"EUA",power:72,speed:84,strong:78,respawn:4,skin:"#c98a5e",hair:"#191410",hairStyle:5,
+ {id:"usa",name:"EUA",power:78,speed:84,strong:78,respawn:4,skin:"#c98a5e",hair:"#191410",hairStyle:5,
   kit:{shirt:"#1d3f9e",shirt2:"#e33b3b",shorts:"#ffffff",socks:"#1d3f9e",pattern:"hoops"},
   alt:{shirt:"#ffffff",shirt2:"#1d3f9e",shorts:"#c1272d",socks:"#ffffff",pattern:"hoops"}},
- {id:"bra",name:"BRASIL",power:82,speed:88,strong:70,respawn:5,skin:"#a96b3f",hair:"#14100c",hairStyle:2,
+ {id:"bra",name:"BRASIL",power:86,speed:88,strong:70,respawn:5,skin:"#a96b3f",hair:"#14100c",hairStyle:2,
   kit:{shirt:"#ffd91e",shirt2:"#0a9a3d",shorts:"#1d3f9e",socks:"#ffffff",pattern:"sleeves"},
   alt:{shirt:"#1d3f9e",shirt2:"#ffd91e",shorts:"#ffffff",socks:"#1d3f9e",pattern:"sleeves"}},
- {id:"ind",name:"ÍNDIA",power:68,speed:78,strong:86,respawn:3,skin:"#8a5a33",hair:"#100c08",hairStyle:4,
-  kit:{shirt:"#ff8c1a",shirt2:"#ffffff",shorts:"#0a7a3d",socks:"#ffffff",pattern:"hoops"},
-  alt:{shirt:"#0a7a3d",shirt2:"#ff8c1a",shorts:"#ffffff",socks:"#0a7a3d",pattern:"hoops"}},
- {id:"esp",name:"ESPANHA",power:76,speed:83,strong:80,respawn:5,skin:"#eec39a",hair:"#2e1c10",hairStyle:6,
+ {id:"esp",name:"ESPANHA",power:88,speed:83,strong:80,respawn:5,skin:"#eec39a",hair:"#2e1c10",hairStyle:6,
   kit:{shirt:"#d81f2a",shirt2:"#ffd23e",shorts:"#1b2a6b",socks:"#d81f2a",pattern:"sleeves"},
   alt:{shirt:"#ffd23e",shirt2:"#d81f2a",shorts:"#d81f2a",socks:"#1b2a6b",pattern:"sleeves"}},
- {id:"star",name:"ESTRELA",power:90,speed:86,strong:82,respawn:7,skin:"#d99a68",hair:"#101010",hairStyle:7,
-  kit:{shirt:"#d81f2a",shirt2:"#ffd23e",shorts:"#7a0d14",socks:"#ffd23e",pattern:"star"},
-  alt:{shirt:"#2b2b3a",shirt2:"#ffd23e",shorts:"#d81f2a",socks:"#2b2b3a",pattern:"star"}},
 ];
-/* Organização da prévia da tela de seleção:
-   CLUBES separados por liga, SELEÇÕES separadas por continente.
-   Por enquanto são alguns times de exemplo por grupo; a lista completa
-   entra depois, é só acrescentar linhas nas tabelas abaixo.
-   Clube:   [nome, sigla do escudo, cor1, cor2, calção, desenho da camisa, força]
-   Seleção: [nome, bandeira, cor1, cor2, calção, desenho da camisa, força]
-   O escudo é desenhado simples com as cores do clube, sem copiar escudo oficial. */
+/* Catálogo completo (ordem fixa: o online manda só o índice do time,
+   então os dois celulares precisam desta mesma ordem).
+   Clubes: 15 ligas principais + 4 ligas B, todos os times da temporada
+   vigente (2026 / 2026-27), conferidos em fontes públicas.
+   Clube:   [nome, sigla, cor1, cor2, calção, desenho, força, escudo real]
+   Seleção: [nome, código da bandeira, cor1, cor2, calção, desenho, força]
+   Só seleções com força acima de 70. Escudo/bandeira reais vêm de
+   endereço estável (Wikimedia/flagcdn), miniatura, carregamento preguiçoso;
+   sem internet, cai para o escudo/bandeira desenhados nas cores. */
 const CLUB_LEAGUES=[
  ["Brasileirão",[
-  ["FLAMENGO","FLA","#d81f2a","#151515","#ffffff","hoops",85],
-  ["PALMEIRAS","PAL","#0a7a3d","#ffffff","#ffffff","sleeves",84],
-  ["CORINTHIANS","COR","#ffffff","#151515","#151515","band",82],
-  ["SÃO PAULO","SP","#ffffff","#d81f2a","#ffffff","band",82],
-  ["GRÊMIO","GRE","#2a9df4","#151515","#151515","stripes",81],
-  ["BAHIA","BAH","#2a9df4","#d81f2a","#ffffff","stripes",80],
+  ["FLAMENGO","FLA","#d81f2a","#151515","#ffffff","hoops",86,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Clube_de_Regatas_do_Flamengo_logo.svg/120px-Clube_de_Regatas_do_Flamengo_logo.svg.png"],
+  ["PALMEIRAS","PAL","#0a7a3d","#ffffff","#ffffff","sleeves",85,"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Sociedade_Esportiva_Palmeiras_logo_%281_red_star%29.svg/120px-Sociedade_Esportiva_Palmeiras_logo_%281_red_star%29.svg.png"],
+  ["CRUZEIRO","CRU","#0057b8","#ffffff","#ffffff","sleeves",83,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Cruzeiro_Esporte_Clube_%28logo%29.svg/120px-Cruzeiro_Esporte_Clube_%28logo%29.svg.png"],
+  ["FLUMINENSE","FLU","#7a1226","#0a7a3d","#ffffff","stripes",82,"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Fluminense_Football_Club.svg/120px-Fluminense_Football_Club.svg.png"],
+  ["BAHIA","BAH","#2a9df4","#d81f2a","#ffffff","stripes",81,"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Esporte_Clube_Bahia_logo.svg/120px-Esporte_Clube_Bahia_logo.svg.png"],
+  ["BOTAFOGO","BOT","#151515","#ffffff","#151515","stripes",82,"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Botafogo_de_Futebol_e_Regatas_logo.svg/120px-Botafogo_de_Futebol_e_Regatas_logo.svg.png"],
+  ["ATLÉTICO-MG","CAM","#151515","#ffffff","#151515","stripes",82,"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Clube_Atl%C3%A9tico_Mineiro_logo.svg/120px-Clube_Atl%C3%A9tico_Mineiro_logo.svg.png"],
+  ["CORINTHIANS","COR","#ffffff","#151515","#151515","sleeves",81,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/5a/Sport_Club_Corinthians_Paulista_crest.svg/120px-Sport_Club_Corinthians_Paulista_crest.svg.png"],
+  ["SÃO PAULO","SPF","#ffffff","#d81f2a","#ffffff","band",81,"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/S%C3%A3o_Paulo_Futebol_Clube_logo_%282022%29.svg/120px-S%C3%A3o_Paulo_Futebol_Clube_logo_%282022%29.svg.png"],
+  ["GRÊMIO","GRE","#2a9df4","#151515","#151515","stripes",80,"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Gremio_logo.svg/120px-Gremio_logo.svg.png"],
+  ["INTERNACIONAL","INT","#d81f2a","#ffffff","#ffffff","sleeves",80,"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sport_Club_Internacional_logo.svg/120px-Sport_Club_Internacional_logo.svg.png"],
+  ["VASCO DA GAMA","VAS","#151515","#ffffff","#151515","sash",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a5/Club_de_Regatas_Vasco_da_Gama_logo_%282021%29.svg/120px-Club_de_Regatas_Vasco_da_Gama_logo_%282021%29.svg.png"],
+  ["SANTOS","SAN","#ffffff","#151515","#ffffff","sleeves",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Santos_Futebol_Clube_logo_%28with_two_stars_and_a_golden_crown%29.svg/120px-Santos_Futebol_Clube_logo_%28with_two_stars_and_a_golden_crown%29.svg.png"],
+  ["ATHLETICO-PR","CAP","#d81f2a","#151515","#151515","stripes",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Club_Athletico_Paranaense_logo.svg/120px-Club_Athletico_Paranaense_logo.svg.png"],
+  ["RED BULL BRAGANTINO","RBB","#ffffff","#d81f2a","#ffffff","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/Red_Bull_Bragantino_logo.svg/120px-Red_Bull_Bragantino_logo.svg.png"],
+  ["VITÓRIA","VIT","#d81f2a","#151515","#ffffff","stripes",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Esporte_Clube_Vit%C3%B3ria_%282024%29.svg/120px-Esporte_Clube_Vit%C3%B3ria_%282024%29.svg.png"],
+  ["CORITIBA","CFC","#0a7a3d","#ffffff","#ffffff","stripes",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Coritiba_Foot_Ball_Club_logo.svg/120px-Coritiba_Foot_Ball_Club_logo.svg.png"],
+  ["MIRASSOL","MIR","#f6d743","#0a7a3d","#0a7a3d","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6d/Mirassol_Futebol_Clube.svg/120px-Mirassol_Futebol_Clube.svg.png"],
+  ["REMO","REM","#12284b","#ffffff","#ffffff","sleeves",74,"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Clube_do_Remo.svg/120px-Clube_do_Remo.svg.png"],
+  ["CHAPECOENSE","CHA","#0a7a3d","#ffffff","#ffffff","sleeves",73,"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Logo_Associa%C3%A7%C3%A3o_Chapecoense_de_Futebol.svg/120px-Logo_Associa%C3%A7%C3%A3o_Chapecoense_de_Futebol.svg.png"],
+ ]],
+ ["Brasileirão Série B",[
+  ["FORTALEZA","FOR","#0057b8","#d81f2a","#ffffff","stripes",78,"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Fortaleza_Esporte_Clube_logo.svg/120px-Fortaleza_Esporte_Clube_logo.svg.png"],
+  ["SPORT","SPO","#d81f2a","#151515","#151515","hoops",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Sport_Club_Recife.svg/120px-Sport_Club_Recife.svg.png"],
+  ["CEARÁ","CEA","#151515","#ffffff","#151515","stripes",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Cear%C3%A1_Sporting_Club_logo.svg/120px-Cear%C3%A1_Sporting_Club_logo.svg.png"],
+  ["JUVENTUDE","JUV","#0a7a3d","#ffffff","#ffffff","stripes",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Esporte_Clube_Juventude_logo.svg/120px-Esporte_Clube_Juventude_logo.svg.png"],
+  ["GOIÁS","GOI","#0a7a3d","#ffffff","#ffffff","sleeves",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Goi%C3%A1s_Esporte_Clube_logo.svg/120px-Goi%C3%A1s_Esporte_Clube_logo.svg.png"],
+  ["ATLÉTICO-GO","ACG","#d81f2a","#151515","#151515","stripes",74,"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Atl%C3%A9tico_Clube_Goianiense_logo.svg/120px-Atl%C3%A9tico_Clube_Goianiense_logo.svg.png"],
+  ["CRICIÚMA","CRI","#f6d743","#151515","#ffffff","stripes",74,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Crici%C3%BAma_EC_2025_crest.svg/120px-Crici%C3%BAma_EC_2025_crest.svg.png"],
+  ["NOVORIZONTINO","NOV","#f6d743","#151515","#151515","sleeves",74,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/FURIA_Novorizontino.svg/120px-FURIA_Novorizontino.svg.png"],
+  ["VILA NOVA","VIL","#d81f2a","#ffffff","#ffffff","sleeves",73,"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Vila_Nova_Logo_Oficial.svg/120px-Vila_Nova_Logo_Oficial.svg.png"],
+  ["CRB","CRB","#d81f2a","#ffffff","#ffffff","stripes",73,"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Clube_de_Regatas_Brasil_logo.svg/120px-Clube_de_Regatas_Brasil_logo.svg.png"],
+  ["CUIABÁ","CUI","#0a7a3d","#f6d743","#0a7a3d","sleeves",73,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Cuiab%C3%A1_Esporte_Clube.svg/120px-Cuiab%C3%A1_Esporte_Clube.svg.png"],
+  ["AVAÍ","AVA","#0057b8","#ffffff","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Ava%C3%AD_Futebol_Clube_logo.svg/120px-Ava%C3%AD_Futebol_Clube_logo.svg.png"],
+  ["AMÉRICA-MG","AME","#0a7a3d","#151515","#151515","sleeves",72,"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Am%C3%A9rica_Futebol_Clube_%28Belo_Horizonte%2C_Minas_Gerais%29_logo.svg/120px-Am%C3%A9rica_Futebol_Clube_%28Belo_Horizonte%2C_Minas_Gerais%29_logo.svg.png"],
+  ["OPERÁRIO-PR","OPE","#151515","#ffffff","#151515","stripes",72,"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Oper%C3%A1rio_Ferrovi%C3%A1rio_Esporte_Clube_logo.svg/120px-Oper%C3%A1rio_Ferrovi%C3%A1rio_Esporte_Clube_logo.svg.png"],
+  ["BOTAFOGO-SP","BOT","#d81f2a","#151515","#ffffff","stripes",71,"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Botafogo_Futebol_Clube.svg/120px-Botafogo_Futebol_Clube.svg.png"],
+  ["NÁUTICO","NAU","#d81f2a","#ffffff","#ffffff","stripes",71,"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Clube_N%C3%A1utico_Capibaribe_%282010%29.svg/120px-Clube_N%C3%A1utico_Capibaribe_%282010%29.svg.png"],
+  ["ATHLETIC","ATH","#151515","#ffffff","#151515","stripes",71,"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Athletic_Club_%28Minas_Gerais%29.svg/120px-Athletic_Club_%28Minas_Gerais%29.svg.png"],
+  ["SÃO BERNARDO","SBE","#f6d743","#151515","#151515","sleeves",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/8a/S%C3%A3o_Bernardo_Futebol_Clube_logo.svg/120px-S%C3%A3o_Bernardo_Futebol_Clube_logo.svg.png"],
+  ["LONDRINA","LON","#5aa9e6","#ffffff","#ffffff","sleeves",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2b/Londrina_Esporte_Clube_logo.svg/120px-Londrina_Esporte_Clube_logo.svg.png"],
+  ["PONTE PRETA","PON","#ffffff","#151515","#ffffff","sash",69,"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Logo_AA_Ponte_Preta.svg/120px-Logo_AA_Ponte_Preta.svg.png"],
  ]],
  ["Premier League",[
-  ["MANCHESTER CITY","MCI","#6cabdd","#ffffff","#ffffff","sleeves",90],
-  ["LIVERPOOL","LIV","#c8102e","#ffffff","#c8102e","sleeves",89],
-  ["ARSENAL","ARS","#ef0107","#ffffff","#ffffff","sleeves",88],
-  ["MANCHESTER UNITED","MUN","#da291c","#151515","#ffffff","sleeves",85],
-  ["CHELSEA","CHE","#034694","#ffffff","#034694","sleeves",85],
-  ["TOTTENHAM","TOT","#ffffff","#132257","#132257","sleeves",84],
+  ["ARSENAL","ARS","#ef0107","#ffffff","#ffffff","sleeves",89,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/53/Arsenal_FC.svg/120px-Arsenal_FC.svg.png"],
+  ["MANCHESTER CITY","MCI","#6cabdd","#ffffff","#ffffff","sleeves",89,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Manchester_City_FC_badge.svg/120px-Manchester_City_FC_badge.svg.png"],
+  ["LIVERPOOL","LIV","#c8102e","#ffffff","#c8102e","sleeves",88,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/0c/Liverpool_FC.svg/120px-Liverpool_FC.svg.png"],
+  ["CHELSEA","CHE","#034694","#ffffff","#034694","sleeves",86,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/cc/Chelsea_FC.svg/120px-Chelsea_FC.svg.png"],
+  ["MANCHESTER UNITED","MUN","#da291c","#151515","#ffffff","sleeves",85,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Manchester_United_FC_crest.svg/120px-Manchester_United_FC_crest.svg.png"],
+  ["NEWCASTLE UNITED","NEW","#151515","#ffffff","#151515","stripes",84,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/120px-Newcastle_United_FC_2026_crest.svg.png"],
+  ["ASTON VILLA","AVL","#670e36","#95bfe5","#ffffff","sleeves",84,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/Aston_Villa_FC_new_crest.svg/120px-Aston_Villa_FC_new_crest.svg.png"],
+  ["TOTTENHAM","TOT","#ffffff","#132257","#132257","sleeves",83,"https://thumb.wikimedia.org/wikipedia/en/thumb/b/b4/Tottenham_Hotspur.svg/120px-Tottenham_Hotspur.svg.png"],
+  ["BRIGHTON","BHA","#0057b8","#ffffff","#0057b8","stripes",82,"https://thumb.wikimedia.org/wikipedia/en/thumb/d/d0/Brighton_and_Hove_Albion_FC_crest.svg/120px-Brighton_and_Hove_Albion_FC_crest.svg.png"],
+  ["BOURNEMOUTH","BOU","#da291c","#151515","#151515","stripes",80,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e5/AFC_Bournemouth_%282013%29.svg/120px-AFC_Bournemouth_%282013%29.svg.png"],
+  ["BRENTFORD","BRE","#e30613","#ffffff","#151515","stripes",80,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2a/Brentford_FC_crest.svg/120px-Brentford_FC_crest.svg.png"],
+  ["FULHAM","FUL","#ffffff","#151515","#151515","sleeves",80,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Fulham_FC_%28shield%29.svg/120px-Fulham_FC_%28shield%29.svg.png"],
+  ["CRYSTAL PALACE","CRY","#1b458f","#c4122e","#1b458f","stripes",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/Crystal_Palace_FC_logo_%282022%29.svg/120px-Crystal_Palace_FC_logo_%282022%29.svg.png"],
+  ["EVERTON","EVE","#003399","#ffffff","#ffffff","sleeves",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7c/Everton_FC_logo.svg/120px-Everton_FC_logo.svg.png"],
+  ["NOTTINGHAM FOREST","NFO","#dd0000","#ffffff","#ffffff","sleeves",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e5/Nottingham_Forest_F.C._logo.svg/120px-Nottingham_Forest_F.C._logo.svg.png"],
+  ["LEEDS UNITED","LEE","#ffffff","#ffcd00","#ffffff","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/54/Leeds_United_F.C._logo.svg/120px-Leeds_United_F.C._logo.svg.png"],
+  ["SUNDERLAND","SUN","#eb172b","#ffffff","#151515","stripes",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/Logo_Sunderland.svg/120px-Logo_Sunderland.svg.png"],
+  ["COVENTRY CITY","COV","#59cbe8","#ffffff","#59cbe8","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7b/Coventry_City_FC_crest.svg/120px-Coventry_City_FC_crest.svg.png"],
+  ["IPSWICH TOWN","IPS","#3a64a3","#ffffff","#ffffff","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/43/Ipswich_Town.svg/120px-Ipswich_Town.svg.png"],
+  ["HULL CITY","HUL","#f5a800","#151515","#151515","stripes",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/54/Hull_City_A.F.C._logo.svg/120px-Hull_City_A.F.C._logo.svg.png"],
+ ]],
+ ["Championship (Inglaterra)",[
+  ["WEST HAM","WHU","#7a263a","#5aa9e6","#ffffff","sleeves",81,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/c2/West_Ham_United_FC_logo.svg/120px-West_Ham_United_FC_logo.svg.png"],
+  ["WOLVERHAMPTON","WOL","#f6a800","#151515","#151515","sleeves",80,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/c9/Wolverhampton_Wanderers_FC_crest.svg/120px-Wolverhampton_Wanderers_FC_crest.svg.png"],
+  ["SOUTHAMPTON","SOU","#d81f2a","#ffffff","#151515","stripes",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/c9/FC_Southampton.svg/120px-FC_Southampton.svg.png"],
+  ["BURNLEY","BUR","#6d1f3c","#5aa9e6","#ffffff","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6d/Burnley_FC_Logo.svg/120px-Burnley_FC_Logo.svg.png"],
+  ["MIDDLESBROUGH","MID","#d81f2a","#ffffff","#d81f2a","band",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2c/Middlesbrough_FC_crest.svg/120px-Middlesbrough_FC_crest.svg.png"],
+  ["SHEFFIELD UNITED","SHU","#d81f2a","#ffffff","#151515","stripes",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9c/Sheffield_United_FC_logo.svg/120px-Sheffield_United_FC_logo.svg.png"],
+  ["WEST BROMWICH","WBA","#12284b","#ffffff","#ffffff","stripes",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/8b/West_Bromwich_Albion.svg/120px-West_Bromwich_Albion.svg.png"],
+  ["NORWICH CITY","NOR","#f6d743","#0a7a3d","#0a7a3d","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/1/17/Norwich_City_FC_logo.svg/120px-Norwich_City_FC_logo.svg.png"],
+  ["BIRMINGHAM CITY","BIR","#0057b8","#ffffff","#ffffff","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/68/Birmingham_City_FC_logo.svg/120px-Birmingham_City_FC_logo.svg.png"],
+  ["WATFORD","WAT","#f6d743","#151515","#151515","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e2/Watford.svg/120px-Watford.svg.png"],
+  ["STOKE CITY","STO","#d81f2a","#ffffff","#ffffff","stripes",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/b/bf/Stoke_City_FC_crest_2026.svg/120px-Stoke_City_FC_crest_2026.svg.png"],
+  ["BLACKBURN","BLA","#0057b8","#ffffff","#ffffff","halves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/0f/Blackburn_Rovers.svg/120px-Blackburn_Rovers.svg.png"],
+  ["BRISTOL CITY","BRI","#d81f2a","#ffffff","#ffffff","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f5/Bristol_City_crest.svg/120px-Bristol_City_crest.svg.png"],
+  ["DERBY COUNTY","DER","#ffffff","#151515","#ffffff","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/Derby_County_crest.svg/120px-Derby_County_crest.svg.png"],
+  ["MILLWALL","MIL","#12284b","#ffffff","#ffffff","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/98/Millwall_FC_crest.svg/120px-Millwall_FC_crest.svg.png"],
+  ["SWANSEA CITY","SWA","#ffffff","#151515","#ffffff","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f9/Swansea_City_AFC_logo.svg/120px-Swansea_City_AFC_logo.svg.png"],
+  ["QPR","QPR","#0057b8","#ffffff","#ffffff","hoops",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/31/Queens_Park_Rangers_crest.svg/120px-Queens_Park_Rangers_crest.svg.png"],
+  ["CARDIFF CITY","CAR","#0057b8","#ffffff","#0057b8","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/3c/Cardiff_City_crest.svg/120px-Cardiff_City_crest.svg.png"],
+  ["WREXHAM","WRE","#d81f2a","#ffffff","#d81f2a","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/0d/Wrexham_A.F.C._Logo.svg/120px-Wrexham_A.F.C._Logo.svg.png"],
+  ["CHARLTON","CHA","#d81f2a","#ffffff","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f5/Charlton_Athletic_FC_crest.svg/120px-Charlton_Athletic_FC_crest.svg.png"],
+  ["PORTSMOUTH","POR","#0057b8","#ffffff","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/38/Portsmouth_FC_logo.svg/120px-Portsmouth_FC_logo.svg.png"],
+  ["PRESTON","PNE","#ffffff","#12284b","#12284b","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/82/Preston_North_End_FC.svg/120px-Preston_North_End_FC.svg.png"],
+  ["BOLTON","BOL","#ffffff","#12284b","#12284b","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/82/Bolton_Wanderers_FC_logo.svg/120px-Bolton_Wanderers_FC_logo.svg.png"],
+  ["LINCOLN CITY","LIN","#d81f2a","#ffffff","#151515","stripes",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/39/Lincoln_City_FC_2024_crest.svg/120px-Lincoln_City_FC_2024_crest.svg.png"],
  ]],
  ["La Liga",[
-  ["REAL MADRID","RMA","#ffffff","#febe10","#ffffff","sleeves",90],
-  ["BARCELONA","BAR","#a50044","#004d98","#a50044","stripes",89],
-  ["ATLÉTICO DE MADRID","ATM","#cb3524","#ffffff","#27408b","stripes",86],
-  ["SEVILLA","SEV","#ffffff","#d81f2a","#ffffff","sleeves",82],
-  ["VALENCIA","VAL","#ffffff","#151515","#151515","sleeves",80],
+  ["BARCELONA","BAR","#a50044","#004d98","#a50044","stripes",90,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/FC_Barcelona_%28crest%29.svg/120px-FC_Barcelona_%28crest%29.svg.png"],
+  ["REAL MADRID","RMA","#ffffff","#febe10","#ffffff","sleeves",90,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/120px-Real_Madrid_CF.svg.png"],
+  ["ATLÉTICO DE MADRID","ATM","#cb3524","#ffffff","#27408b","stripes",87,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f9/Atletico_Madrid_Logo_2024.svg/120px-Atletico_Madrid_Logo_2024.svg.png"],
+  ["VILLARREAL","VIL","#ffe667","#005187","#ffe667","sleeves",83,"https://thumb.wikimedia.org/wikipedia/en/thumb/b/b9/Villarreal_CF_logo-en.svg/120px-Villarreal_CF_logo-en.svg.png"],
+  ["REAL BETIS","BET","#00954c","#ffffff","#ffffff","stripes",82,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2f/Real_Betis_2022_logo.svg/120px-Real_Betis_2022_logo.svg.png"],
+  ["SEVILLA","SEV","#ffffff","#d81f2a","#ffffff","sleeves",81,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/3b/Sevilla_FC_logo.svg/120px-Sevilla_FC_logo.svg.png"],
+  ["ATHLETIC CLUB","ATH","#ee2523","#ffffff","#151515","stripes",82,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/98/Club_Athletic_Bilbao_logo.svg/120px-Club_Athletic_Bilbao_logo.svg.png"],
+  ["REAL SOCIEDAD","RSO","#0067b1","#ffffff","#ffffff","stripes",81,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/Real_Sociedad_logo.svg/120px-Real_Sociedad_logo.svg.png"],
+  ["VALENCIA","VAL","#ffffff","#151515","#151515","sleeves",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/ce/Valenciacf.svg/120px-Valenciacf.svg.png"],
+  ["CELTA DE VIGO","CEL","#8ac3ee","#ffffff","#ffffff","sleeves",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/1/12/RC_Celta_de_Vigo_logo.svg/120px-RC_Celta_de_Vigo_logo.svg.png"],
+  ["GETAFE","GET","#005999","#ffffff","#005999","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/46/Getafe_logo.svg/120px-Getafe_logo.svg.png"],
+  ["OSASUNA","OSA","#d00027","#0a1e46","#0a1e46","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/38/CA_Osasuna_2024_crest.svg/120px-CA_Osasuna_2024_crest.svg.png"],
+  ["RAYO VALLECANO","RAY","#ffffff","#e53027","#ffffff","sash",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/d/d8/Rayo_Vallecano_logo.svg/120px-Rayo_Vallecano_logo.svg.png"],
+  ["ESPANYOL","ESP","#007fc8","#ffffff","#007fc8","stripes",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/92/RCD_Espanyol_crest.svg/120px-RCD_Espanyol_crest.svg.png"],
+  ["LEVANTE","LEV","#005ca9","#b50044","#005ca9","stripes",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7b/Levante_Uni%C3%B3n_Deportiva%2C_S.A.D._logo.svg/120px-Levante_Uni%C3%B3n_Deportiva%2C_S.A.D._logo.svg.png"],
+  ["ELCHE","ELC","#ffffff","#007a33","#ffffff","band",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/Elche_CF_logo.svg/120px-Elche_CF_logo.svg.png"],
+  ["ALAVÉS","ALA","#0761af","#ffffff","#0761af","stripes",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f8/Deportivo_Alaves_logo_%282020%29.svg/120px-Deportivo_Alaves_logo_%282020%29.svg.png"],
+  ["RACING SANTANDER","RAC","#00954c","#ffffff","#151515","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f5/Racing_de_Santander_logo.svg/120px-Racing_de_Santander_logo.svg.png"],
+  ["DEPORTIVO LA CORUÑA","DEP","#0057b8","#ffffff","#0057b8","stripes",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/RC_Deportivo_A_Coru%C3%B1a_logo_2026.svg/120px-RC_Deportivo_A_Coru%C3%B1a_logo_2026.svg.png"],
+  ["MÁLAGA","MAL","#009fe3","#ffffff","#ffffff","stripes",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6d/M%C3%A1laga_CF.svg/120px-M%C3%A1laga_CF.svg.png"],
+ ]],
+ ["LaLiga 2 (Espanha)",[
+  ["GIRONA","GIR","#d81f2a","#ffffff","#d81f2a","stripes",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f7/Girona_FC_Logo.svg/120px-Girona_FC_Logo.svg.png"],
+  ["MALLORCA","MAL","#d81f2a","#151515","#151515","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e0/Rcd_mallorca.svg/120px-Rcd_mallorca.svg.png"],
+  ["REAL OVIEDO","OVI","#0057b8","#ffffff","#ffffff","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6e/Real_Oviedo_logo.svg/120px-Real_Oviedo_logo.svg.png"],
+  ["ALMERÍA","ALM","#d81f2a","#ffffff","#d81f2a","stripes",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/UD_Almeria_logo.svg/120px-UD_Almeria_logo.svg.png"],
+  ["LAS PALMAS","LPA","#f6d743","#0057b8","#0057b8","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/20/UD_Las_Palmas_logo.svg/120px-UD_Las_Palmas_logo.svg.png"],
+  ["GRANADA","GRA","#d81f2a","#ffffff","#0057b8","hoops",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/d/d5/Logo_of_Granada_Club_de_F%C3%BAtbol.svg/120px-Logo_of_Granada_Club_de_F%C3%BAtbol.svg.png"],
+  ["LEGANÉS","LEG","#0057b8","#ffffff","#ffffff","stripes",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/b/b8/Club_Deportivo_Legan%C3%A9s_logo.svg/120px-Club_Deportivo_Legan%C3%A9s_logo.svg.png"],
+  ["VALLADOLID","VAL","#6f2c91","#ffffff","#ffffff","stripes",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a9/Real_Valladolid_CF_crest.svg/120px-Real_Valladolid_CF_crest.svg.png"],
+  ["SPORTING GIJÓN","SPO","#d81f2a","#ffffff","#0057b8","stripes",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/48/Real_Sporting_de_Gijon.svg/120px-Real_Sporting_de_Gijon.svg.png"],
+  ["CASTELLÓN","CAS","#151515","#ffffff","#151515","stripes",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f5/Logo_of_CD_Castell%C3%B3n.svg/120px-Logo_of_CD_Castell%C3%B3n.svg.png"],
+  ["EIBAR","EIB","#6d1f3c","#0057b8","#0057b8","stripes",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/3b/SD_Eibar_logo_2016.svg/120px-SD_Eibar_logo_2016.svg.png"],
+  ["CÁDIZ","CAD","#f6d743","#0057b8","#0057b8","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/58/C%C3%A1diz_CF_logo.svg/120px-C%C3%A1diz_CF_logo.svg.png"],
+  ["TENERIFE","TEN","#0057b8","#ffffff","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/3a/CD_Tenerife_emblem.svg/120px-CD_Tenerife_emblem.svg.png"],
+  ["ALBACETE","ALB","#ffffff","#151515","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/Albacete_balompie.svg/120px-Albacete_balompie.svg.png"],
+  ["BURGOS","BUR","#151515","#ffffff","#151515","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/d/d6/Burgos_CF_logo.svg/120px-Burgos_CF_logo.svg.png"],
+  ["CÓRDOBA","COR","#0a7a3d","#ffffff","#ffffff","stripes",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/96/C%C3%B3rdoba_CF_logo.svg/120px-C%C3%B3rdoba_CF_logo.svg.png"],
+  ["ANDORRA","AND","#0057b8","#f6d743","#d81f2a","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e9/FC_Andorra_logo.svg/120px-FC_Andorra_logo.svg.png"],
+  ["SABADELL","SAB","#0057b8","#ffffff","#0057b8","halves",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/CE_Sabadell_FC_logo.svg/120px-CE_Sabadell_FC_logo.svg.png"],
+  ["ELDENSE","ELD","#0057b8","#d81f2a","#0057b8","stripes",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/CD_Eldense_logo.svg/120px-CD_Eldense_logo.svg.png"],
+  ["CELTA FORTUNA","CEL","#8ac3ee","#ffffff","#ffffff","sleeves",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/1/12/RC_Celta_de_Vigo_logo.svg/120px-RC_Celta_de_Vigo_logo.svg.png"],
+  ["REAL SOCIEDAD B","RSB","#0067b1","#ffffff","#ffffff","stripes",70,""],
+  ["CEUTA","CEU","#151515","#ffffff","#151515","sleeves",68,"https://thumb.wikimedia.org/wikipedia/en/thumb/b/b3/AD_Ceuta_FC_logo.svg/120px-AD_Ceuta_FC_logo.svg.png"],
  ]],
  ["Serie A",[
-  ["INTER","INT","#0068a8","#151515","#151515","stripes",87],
-  ["MILAN","MIL","#fb090b","#151515","#ffffff","stripes",86],
-  ["JUVENTUS","JUV","#ffffff","#151515","#ffffff","stripes",85],
-  ["NAPOLI","NAP","#12a0d7","#ffffff","#ffffff","sleeves",85],
-  ["ROMA","ROM","#8e1f2f","#f0bc42","#8e1f2f","sleeves",83],
+  ["INTER","INT","#0068a8","#151515","#151515","stripes",88,"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/FC_Internazionale_Milano_2021.svg/120px-FC_Internazionale_Milano_2021.svg.png"],
+  ["MILAN","MIL","#fb090b","#151515","#ffffff","stripes",86,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Logo_of_AC_Milan.svg/120px-Logo_of_AC_Milan.svg.png"],
+  ["NAPOLI","NAP","#12a0d7","#ffffff","#ffffff","sleeves",86,"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/SSC_Napoli_2025_%28white_and_azure%29.svg/120px-SSC_Napoli_2025_%28white_and_azure%29.svg.png"],
+  ["JUVENTUS","JUV","#ffffff","#151515","#ffffff","stripes",85,"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg/120px-Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg.png"],
+  ["ROMA","ROM","#8e1f2f","#f0bc42","#8e1f2f","sleeves",84,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f7/AS_Roma_logo_%282017%29.svg/120px-AS_Roma_logo_%282017%29.svg.png"],
+  ["LAZIO","LAZ","#87d8f7","#ffffff","#ffffff","sleeves",83,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/ce/S.S._Lazio_badge.svg/120px-S.S._Lazio_badge.svg.png"],
+  ["ATALANTA","ATA","#1e71b8","#151515","#151515","stripes",83,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f2/Atalanta_BC_new_logo.svg/120px-Atalanta_BC_new_logo.svg.png"],
+  ["BOLOGNA","BOL","#a21c26","#1a2f48","#ffffff","stripes",81,"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Bologna_F.C._1909_logo.svg/120px-Bologna_F.C._1909_logo.svg.png"],
+  ["COMO","COM","#0057b8","#ffffff","#0057b8","sleeves",80,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Calcio_Como_-_logo_%28Italy%2C_2019-%29.svg/120px-Calcio_Como_-_logo_%28Italy%2C_2019-%29.svg.png"],
+  ["FIORENTINA","FIO","#582c83","#ffffff","#582c83","sleeves",80,"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/ACF_Fiorentina_-_logo_%28Italy%2C_2022%29.svg/120px-ACF_Fiorentina_-_logo_%28Italy%2C_2022%29.svg.png"],
+  ["TORINO","TOR","#8a1538","#ffffff","#ffffff","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/Torino_FC_Logo.svg/120px-Torino_FC_Logo.svg.png"],
+  ["UDINESE","UDI","#151515","#ffffff","#151515","stripes",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/ce/Udinese_Calcio_logo.svg/120px-Udinese_Calcio_logo.svg.png"],
+  ["GENOA","GEN","#c8102e","#002d62","#002d62","halves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2c/Genoa_CFC_crest.svg/120px-Genoa_CFC_crest.svg.png"],
+  ["CAGLIARI","CAG","#a50034","#002d62","#ffffff","halves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/61/Cagliari_Calcio_1920.svg/120px-Cagliari_Calcio_1920.svg.png"],
+  ["PARMA","PAR","#ffffff","#0057b8","#ffffff","band",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Logo_Parma_Calcio_1913_%28adozione_2016%29.svg/120px-Logo_Parma_Calcio_1913_%28adozione_2016%29.svg.png"],
+  ["SASSUOLO","SAS","#00a651","#151515","#151515","stripes",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/1/1c/US_Sassuolo_Calcio_logo.svg/120px-US_Sassuolo_Calcio_logo.svg.png"],
+  ["LECCE","LEC","#f6d743","#d81f2a","#151515","stripes",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/23/US_Lecce_crest.svg/120px-US_Lecce_crest.svg.png"],
+  ["MONZA","MON","#e30613","#ffffff","#ffffff","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/AC_Monza_logo_%282021%29.svg/120px-AC_Monza_logo_%282021%29.svg.png"],
+  ["VENEZIA","VEN","#151515","#f26522","#151515","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/39/Venezia_FC_crest.svg/120px-Venezia_FC_crest.svg.png"],
+  ["FROSINONE","FRO","#f6d743","#0057b8","#0057b8","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/0b/Frosinone_Calcio_logo.svg/120px-Frosinone_Calcio_logo.svg.png"],
+ ]],
+ ["Serie B (Itália)",[
+  ["PISA","PIS","#12284b","#151515","#12284b","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6b/Pisa_SC_crest.svg/120px-Pisa_SC_crest.svg.png"],
+  ["HELLAS VERONA","VER","#0057b8","#f6d743","#0057b8","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/92/Hellas_Verona_FC_logo_%282020%29.svg/120px-Hellas_Verona_FC_logo_%282020%29.svg.png"],
+  ["CREMONESE","CRE","#8a1538","#b8b8b8","#ffffff","stripes",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e1/US_Cremonese_logo.svg/120px-US_Cremonese_logo.svg.png"],
+  ["PALERMO","PAL","#f5b6cd","#151515","#151515","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/d/df/Palermo_Calcio_logo_%282019%29.svg/120px-Palermo_Calcio_logo_%282019%29.svg.png"],
+  ["SAMPDORIA","SAM","#0057b8","#ffffff","#ffffff","band",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/d/d2/U.C._Sampdoria_logo.svg/120px-U.C._Sampdoria_logo.svg.png"],
+  ["EMPOLI","EMP","#0057b8","#ffffff","#0057b8","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/fb/Empoli_FC_crest.svg/120px-Empoli_FC_crest.svg.png"],
+  ["MODENA","MOD","#f6d743","#0057b8","#0057b8","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/d/d8/Modena_FC_2018_crest.svg/120px-Modena_FC_2018_crest.svg.png"],
+  ["CESENA","CES","#ffffff","#151515","#151515","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/5a/Cesena_FC_crest.svg/120px-Cesena_FC_crest.svg.png"],
+  ["CATANZARO","CAT","#f6d743","#d81f2a","#151515","stripes",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/40/US_Catanzaro_1929_crest.svg/120px-US_Catanzaro_1929_crest.svg.png"],
+  ["PADOVA","PAD","#ffffff","#d81f2a","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Calcio_Padova_logo.svg/120px-Calcio_Padova_logo.svg.png"],
+  ["SÜDTIROL","SUD","#d81f2a","#ffffff","#ffffff","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/FC_Sudtirol_crest.svg/120px-FC_Sudtirol_crest.svg.png"],
+  ["MANTOVA","MAN","#ffffff","#d81f2a","#ffffff","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Mantova_1911_crest.svg/120px-Mantova_1911_crest.svg.png"],
+  ["AVELLINO","AVE","#0a7a3d","#ffffff","#ffffff","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/86/US_Avellino.svg/120px-US_Avellino.svg.png"],
+  ["BENEVENTO","BEN","#f6d743","#d81f2a","#151515","stripes",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/61/Benevento_Calcio_logo.svg/120px-Benevento_Calcio_logo.svg.png"],
+  ["ASCOLI","ASC","#ffffff","#151515","#ffffff","stripes",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/23/Ascoli_Calcio_1898_logo.svg/120px-Ascoli_Calcio_1898_logo.svg.png"],
+  ["JUVE STABIA","JUV","#f6d743","#0057b8","#0057b8","stripes",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a4/SS_Juve_Stabia_crest.svg/120px-SS_Juve_Stabia_crest.svg.png"],
+  ["CARRARESE","CAR","#5aa9e6","#f6d743","#ffffff","sleeves",69,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/28/Carrarese_Calcio_1908_crest.svg/120px-Carrarese_Calcio_1908_crest.svg.png"],
+  ["VICENZA","VIC","#ffffff","#d81f2a","#ffffff","sleeves",69,"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/LR_Vicenza_Virtus_%28logo%29.svg/120px-LR_Vicenza_Virtus_%28logo%29.svg.png"],
+  ["AREZZO","ARE","#6d1f3c","#ffffff","#ffffff","sleeves",68,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/SS_Arezzo_crest.svg/120px-SS_Arezzo_crest.svg.png"],
+  ["VIRTUS ENTELLA","ENT","#5aa9e6","#ffffff","#ffffff","sleeves",68,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a8/Virtus_Entella_logo.svg/120px-Virtus_Entella_logo.svg.png"],
  ]],
  ["Bundesliga",[
-  ["BAYERN DE MUNIQUE","BAY","#dc052d","#ffffff","#dc052d","sleeves",89],
-  ["BORUSSIA DORTMUND","BVB","#fde100","#151515","#151515","sleeves",86],
-  ["BAYER LEVERKUSEN","B04","#e32221","#151515","#151515","band",85],
-  ["RB LEIPZIG","RBL","#ffffff","#dd001f","#ffffff","sleeves",83],
-  ["SCHALKE 04","S04","#004d9d","#ffffff","#ffffff","sleeves",78],
+  ["BAYERN DE MUNIQUE","BAY","#dc052d","#ffffff","#dc052d","sleeves",89,"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg/120px-FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg.png"],
+  ["BORUSSIA DORTMUND","BVB","#fde100","#151515","#151515","sleeves",86,"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Borussia_Dortmund_logo.svg/120px-Borussia_Dortmund_logo.svg.png"],
+  ["BAYER LEVERKUSEN","B04","#e32221","#151515","#151515","band",86,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/59/Bayer_04_Leverkusen_logo.svg/120px-Bayer_04_Leverkusen_logo.svg.png"],
+  ["RB LEIPZIG","RBL","#ffffff","#dd001f","#ffffff","sleeves",83,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/04/RB_Leipzig_2014_logo.svg/120px-RB_Leipzig_2014_logo.svg.png"],
+  ["STUTTGART","VFB","#ffffff","#e2001a","#ffffff","band",82,"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/VfB_Stuttgart_1893_Logo.svg/120px-VfB_Stuttgart_1893_Logo.svg.png"],
+  ["EINTRACHT FRANKFURT","SGE","#151515","#e2001a","#151515","stripes",81,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7e/Eintracht_Frankfurt_crest.svg/120px-Eintracht_Frankfurt_crest.svg.png"],
+  ["FREIBURG","SCF","#e2001a","#ffffff","#ffffff","sleeves",80,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6d/SC_Freiburg_logo.svg/120px-SC_Freiburg_logo.svg.png"],
+  ["HOFFENHEIM","TSG","#1961b5","#ffffff","#1961b5","sleeves",78,"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Logo_TSG_Hoffenheim.svg/120px-Logo_TSG_Hoffenheim.svg.png"],
+  ["WERDER BREMEN","SVW","#1d9053","#ffffff","#ffffff","sleeves",78,"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/SV-Werder-Bremen-Logo.svg/120px-SV-Werder-Bremen-Logo.svg.png"],
+  ["MAINZ 05","M05","#ed1c24","#ffffff","#ffffff","sleeves",77,"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/1._FSV_Mainz_05_logo.svg/120px-1._FSV_Mainz_05_logo.svg.png"],
+  ["AUGSBURG","FCA","#ffffff","#ba3733","#ffffff","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/c5/FC_Augsburg_logo.svg/120px-FC_Augsburg_logo.svg.png"],
+  ["HAMBURGO","HSV","#ffffff","#005ca9","#005ca9","sleeves",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Hamburger_SV_logo.svg/120px-Hamburger_SV_logo.svg.png"],
+  ["COLÔNIA","KOE","#ffffff","#ed1c24","#ffffff","sleeves",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/1._FC_Koeln_Logo_2014%E2%80%93.svg/120px-1._FC_Koeln_Logo_2014%E2%80%93.svg.png"],
+  ["BORUSSIA MÖNCHENGLADBACH","BMG","#ffffff","#151515","#ffffff","sleeves",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Borussia_M%C3%B6nchengladbach_logo.svg/120px-Borussia_M%C3%B6nchengladbach_logo.svg.png"],
+  ["UNION BERLIN","FCU","#eb1923","#f6d743","#ffffff","sleeves",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/1._FC_Union_Berlin_Logo.svg/120px-1._FC_Union_Berlin_Logo.svg.png"],
+  ["SCHALKE 04","S04","#004d9d","#ffffff","#ffffff","sleeves",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/FC_Schalke_04_Logo.svg/120px-FC_Schalke_04_Logo.svg.png"],
+  ["PADERBORN","SCP","#005ca9","#151515","#151515","sleeves",73,"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/SC_Paderborn_07_Logo_new.svg/120px-SC_Paderborn_07_Logo_new.svg.png"],
+  ["ELVERSBERG","SVE","#151515","#ffffff","#151515","sleeves",72,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/SV_Elversberg_Logo_2021.svg/120px-SV_Elversberg_Logo_2021.svg.png"],
  ]],
  ["Ligue 1",[
-  ["PSG","PSG","#004170","#da291c","#004170","vband",89],
-  ["MARSEILLE","OM","#ffffff","#2faee0","#ffffff","sleeves",82],
-  ["MONACO","MON","#e63312","#ffffff","#ffffff","sash",82],
-  ["LYON","OL","#ffffff","#da0012","#ffffff","band",81],
+  ["PSG","PSG","#004170","#da291c","#004170","vband",90,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/Paris_Saint-Germain_F.C..svg/120px-Paris_Saint-Germain_F.C..svg.png"],
+  ["MARSEILLE","OM","#ffffff","#2faee0","#ffffff","sleeves",83,"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Olympique_de_Marseille_2026_logo.svg/120px-Olympique_de_Marseille_2026_logo.svg.png"],
+  ["MONACO","MON","#e63312","#ffffff","#ffffff","sash",83,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/cf/LogoASMonacoFC2021.svg/120px-LogoASMonacoFC2021.svg.png"],
+  ["LILLE","LOSC","#e01e13","#1b2a4a","#1b2a4a","sleeves",82,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/3f/Lille_OSC_2018_logo.svg/120px-Lille_OSC_2018_logo.svg.png"],
+  ["LYON","OL","#ffffff","#da0012","#ffffff","band",81,"https://thumb.wikimedia.org/wikipedia/en/thumb/1/1c/Olympique_Lyonnais_logo.svg/120px-Olympique_Lyonnais_logo.svg.png"],
+  ["LENS","RCL","#f6d743","#d81f2a","#151515","stripes",81,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/cc/RC_Lens_logo.svg/120px-RC_Lens_logo.svg.png"],
+  ["NICE","OGC","#d81f2a","#151515","#151515","stripes",80,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/OGC_Nice_logo.svg/120px-OGC_Nice_logo.svg.png"],
+  ["RENNES","REN","#d81f2a","#151515","#151515","sleeves",80,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/Stade_Rennais_FC.svg/120px-Stade_Rennais_FC.svg.png"],
+  ["STRASBOURG","RCS","#009fe3","#ffffff","#ffffff","sleeves",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/80/Racing_Club_de_Strasbourg_logo.svg/120px-Racing_Club_de_Strasbourg_logo.svg.png"],
+  ["TOULOUSE","TFC","#6f2c91","#ffffff","#ffffff","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/63/Toulouse_FC_2018_logo.svg/120px-Toulouse_FC_2018_logo.svg.png"],
+  ["BREST","SB29","#d81f2a","#ffffff","#ffffff","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/05/Stade_Brestois_29_logo.svg/120px-Stade_Brestois_29_logo.svg.png"],
+  ["LORIENT","FCL","#f26522","#151515","#151515","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/4c/FC_Lorient_logo.svg/120px-FC_Lorient_logo.svg.png"],
+  ["PARIS FC","PFC","#12284b","#ffffff","#12284b","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7c/Paris_Football_Club_logo_%282024%29.svg/120px-Paris_Football_Club_logo_%282024%29.svg.png"],
+  ["ANGERS","SCO","#151515","#ffffff","#151515","stripes",74,"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Angers_Sporting_Club_de_l%27Ouest_logo.svg/120px-Angers_Sporting_Club_de_l%27Ouest_logo.svg.png"],
+  ["AUXERRE","AJA","#ffffff","#0057b8","#ffffff","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/51/AJAuxerreLogo.svg/120px-AJAuxerreLogo.svg.png"],
+  ["LE HAVRE","HAC","#5aa9e6","#12284b","#12284b","halves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/fc/Le_Havre_AC_logo.svg/120px-Le_Havre_AC_logo.svg.png"],
+  ["TROYES","EST","#0057b8","#ffffff","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/ESTAC_Troyes_Logo.svg/120px-ESTAC_Troyes_Logo.svg.png"],
+  ["LE MANS","LEM","#d81f2a","#f6d743","#151515","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/57/Le_Mans_FC_logo.svg/120px-Le_Mans_FC_logo.svg.png"],
  ]],
  ["Liga Portugal",[
-  ["BENFICA","SLB","#e30613","#ffffff","#ffffff","sleeves",84],
-  ["PORTO","FCP","#003da5","#ffffff","#ffffff","stripes",84],
-  ["SPORTING","SCP","#008057","#ffffff","#151515","hoops",83],
-  ["BRAGA","SCB","#d81f2a","#ffffff","#ffffff","sleeves",80],
+  ["PORTO","FCP","#003da5","#ffffff","#ffffff","stripes",85,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/FC_Porto.svg/120px-FC_Porto.svg.png"],
+  ["BENFICA","SLB","#e30613","#ffffff","#ffffff","sleeves",85,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/SL_Benfica_logo.svg/120px-SL_Benfica_logo.svg.png"],
+  ["SPORTING","SCP","#008057","#ffffff","#151515","hoops",84,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/97/Sporting_Clube_de_Portugal_logo_%282026%29.svg/120px-Sporting_Clube_de_Portugal_logo_%282026%29.svg.png"],
+  ["BRAGA","SCB","#d81f2a","#ffffff","#ffffff","sleeves",80,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/79/S.C._Braga_logo.svg/120px-S.C._Braga_logo.svg.png"],
+  ["VITÓRIA GUIMARÃES","VSC","#ffffff","#151515","#ffffff","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/d/d5/Vit%C3%B3ria_Guimar%C3%A3es.svg/120px-Vit%C3%B3ria_Guimar%C3%A3es.svg.png"],
+  ["FAMALICÃO","FAM","#12284b","#ffffff","#ffffff","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/0e/F.C._Famalic%C3%A3o_logo.svg/120px-F.C._Famalic%C3%A3o_logo.svg.png"],
+  ["SANTA CLARA","CDS","#d81f2a","#ffffff","#ffffff","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/C.D._Santa_Clara_logo.svg/120px-C.D._Santa_Clara_logo.svg.png"],
+  ["GIL VICENTE","GIL","#d81f2a","#0057b8","#0057b8","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/60/Gil_Vicente_F.C._logo.svg/120px-Gil_Vicente_F.C._logo.svg.png"],
+  ["RIO AVE","RIO","#0a7a3d","#ffffff","#ffffff","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/0c/Rio_Ave_FC_logo.svg/120px-Rio_Ave_FC_logo.svg.png"],
+  ["ALVERCA","ALV","#d81f2a","#0057b8","#ffffff","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f5/F.C._Alverca_logo.svg/120px-F.C._Alverca_logo.svg.png"],
+  ["AROUCA","ARO","#f6d743","#0057b8","#0057b8","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9a/F.C._Arouca_logo.svg/120px-F.C._Arouca_logo.svg.png"],
+  ["ACADÉMICO DE VISEU","ACV","#151515","#ffffff","#151515","sleeves",73,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/A.C._Viseu.svg/120px-A.C._Viseu.svg.png"],
+  ["MOREIRENSE","MOR","#0a7a3d","#ffffff","#0a7a3d","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/1/1b/Moreirense_Futebol_Clube_logo.svg/120px-Moreirense_Futebol_Clube_logo.svg.png"],
+  ["NACIONAL","CDN","#151515","#ffffff","#151515","stripes",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/90/C.D._Nacional_logo.svg/120px-C.D._Nacional_logo.svg.png"],
+  ["ESTRELA DA AMADORA","EST","#d81f2a","#0a7a3d","#ffffff","stripes",73,"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/S%C3%ADmbolo_Estrela_da_Amadora.svg/120px-S%C3%ADmbolo_Estrela_da_Amadora.svg.png"],
+  ["CASA PIA","CASA","#151515","#ffffff","#151515","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/68/Casa_Pia_A.C._logo.svg/120px-Casa_Pia_A.C._logo.svg.png"],
+  ["MARÍTIMO","MAR","#0a7a3d","#d81f2a","#ffffff","stripes",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/30/C.S._Mar%C3%ADtimo_logo.svg/120px-C.S._Mar%C3%ADtimo_logo.svg.png"],
+  ["ESTORIL","EST","#f6d743","#0057b8","#0057b8","stripes",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/94/GD_Estoril_Praia_logo.svg/120px-GD_Estoril_Praia_logo.svg.png"],
+ ]],
+ ["Eredivisie",[
+  ["PSV","PSV","#d81f2a","#ffffff","#ffffff","stripes",82,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/05/PSV_Eindhoven.svg/120px-PSV_Eindhoven.svg.png"],
+  ["AJAX","AJA","#ffffff","#d2122e","#ffffff","vband",81,"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Logo_AFC_Ajax_%281928-1991%2C_2025-%29.png/120px-Logo_AFC_Ajax_%281928-1991%2C_2025-%29.png"],
+  ["FEYENOORD","FEY","#d81f2a","#ffffff","#151515","halves",81,"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Feyenoord_logo_since_2024.svg/120px-Feyenoord_logo_since_2024.svg.png"],
+  ["AZ ALKMAAR","AZ","#d81f2a","#ffffff","#ffffff","sleeves",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/AZ_Alkmaar.svg/120px-AZ_Alkmaar.svg.png"],
+  ["FC TWENTE","TWE","#d81f2a","#ffffff","#d81f2a","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e3/FC_Twente.svg/120px-FC_Twente.svg.png"],
+  ["FC UTRECHT","UTR","#d81f2a","#ffffff","#ffffff","sash",77,"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Logo_FC_Utrecht.svg/120px-Logo_FC_Utrecht.svg.png"],
+  ["HEERENVEEN","HEE","#0057b8","#ffffff","#0057b8","stripes",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e1/SC_Heerenveen_logo.svg/120px-SC_Heerenveen_logo.svg.png"],
+  ["NEC NIJMEGEN","NEC","#d81f2a","#0a7a3d","#151515","band",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/38/NEC_Nijmegen_logo.svg/120px-NEC_Nijmegen_logo.svg.png"],
+  ["GO AHEAD EAGLES","GAE","#d81f2a","#f6d743","#151515","sleeves",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Go_Ahead_Eagles_logo.svg/120px-Go_Ahead_Eagles_logo.svg.png"],
+  ["FC GRONINGEN","GRO","#0a7a3d","#ffffff","#ffffff","sleeves",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/FC_Groningen_logo.svg/120px-FC_Groningen_logo.svg.png"],
+  ["SPARTA ROTTERDAM","SPA","#d81f2a","#ffffff","#151515","stripes",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9f/Sparta_Rotterdam_logo.svg/120px-Sparta_Rotterdam_logo.svg.png"],
+  ["FORTUNA SITTARD","FOR","#f6d743","#0a7a3d","#0a7a3d","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/ef/Fortuna_Sittard_Logo.svg/120px-Fortuna_Sittard_Logo.svg.png"],
+  ["PEC ZWOLLE","PEC","#0057b8","#ffffff","#0057b8","stripes",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f3/PEC_Zwolle_logo.svg/120px-PEC_Zwolle_logo.svg.png"],
+  ["EXCELSIOR","EXC","#151515","#d81f2a","#151515","sleeves",72,"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Excelsior_Rotterdam_logo_2021.svg/120px-Excelsior_Rotterdam_logo_2021.svg.png"],
+  ["TELSTAR","TEL","#ffffff","#0057b8","#ffffff","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/4d/SC_Telstar_logo.svg/120px-SC_Telstar_logo.svg.png"],
+  ["ADO DEN HAAG","ADO","#f6d743","#0a7a3d","#0a7a3d","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/ad/ADO_Den_Haag_logo.svg/120px-ADO_Den_Haag_logo.svg.png"],
+  ["CAMBUUR","CAM","#f6d743","#0057b8","#0057b8","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/SC_Cambuur_logo.svg/120px-SC_Cambuur_logo.svg.png"],
+  ["WILLEM II","WIL","#d81f2a","#ffffff","#0057b8","stripes",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/77/Willem_II_logo.svg/120px-Willem_II_logo.svg.png"],
+ ]],
+ ["Liga Turca",[
+  ["GALATASARAY","GAL","#fdb912","#a90432","#ffffff","halves",81,"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Galatasaray_Sports_Club_Logo.svg/120px-Galatasaray_Sports_Club_Logo.svg.png"],
+  ["FENERBAHÇE","FEN","#f6d743","#12284b","#ffffff","stripes",81,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/39/Fenerbah%C3%A7e.svg/120px-Fenerbah%C3%A7e.svg.png"],
+  ["BEŞIKTAŞ","BES","#151515","#ffffff","#151515","stripes",80,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/BesiktasJK-Logo.svg/120px-BesiktasJK-Logo.svg.png"],
+  ["TRABZONSPOR","TRA","#6d1f3c","#5aa9e6","#ffffff","stripes",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/d/de/Trabzonspor_Amblem.svg/120px-Trabzonspor_Amblem.svg.png"],
+  ["BAŞAKŞEHIR","IBFK","#f26522","#12284b","#12284b","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e1/%C4%B0stanbul_Ba%C5%9Fak%C5%9Fehir_logo.svg/120px-%C4%B0stanbul_Ba%C5%9Fak%C5%9Fehir_logo.svg.png"],
+  ["SAMSUNSPOR","SAM","#d81f2a","#ffffff","#ffffff","stripes",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/83/Samsunspor_crest.svg/120px-Samsunspor_crest.svg.png"],
+  ["GÖZTEPE","GOZ","#d81f2a","#f6d743","#d81f2a","stripes",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/07/G%C3%B6ztepe_S.K._logo.svg/120px-G%C3%B6ztepe_S.K._logo.svg.png"],
+  ["KOCAELISPOR","KOC","#0a7a3d","#151515","#151515","stripes",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/8e/Kocaelispor_logo.svg/120px-Kocaelispor_logo.svg.png"],
+  ["KONYASPOR","KON","#0a7a3d","#ffffff","#ffffff","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/d/d1/Konyaspor_logo.svg/120px-Konyaspor_logo.svg.png"],
+  ["RIZESPOR","RIZ","#0a7a3d","#5aa9e6","#ffffff","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9c/%C3%87aykur_Rizespor_logo.svg/120px-%C3%87aykur_Rizespor_logo.svg.png"],
+  ["ALANYASPOR","ALA","#f26522","#0a7a3d","#ffffff","stripes",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/40/Alanyaspor_logo.svg/120px-Alanyaspor_logo.svg.png"],
+  ["GAZIANTEP","GAZ","#d81f2a","#151515","#151515","stripes",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/c6/Gazi%C5%9Fehir_Gaziantep_logo.svg/120px-Gazi%C5%9Fehir_Gaziantep_logo.svg.png"],
+  ["KASIMPAŞA","KAS","#0057b8","#ffffff","#0057b8","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/1/18/Kasimpasa_logo.svg/120px-Kasimpasa_logo.svg.png"],
+  ["GENÇLERBIRLIĞI","GEN","#d81f2a","#151515","#151515","stripes",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/1/13/Gen%C3%A7lerbirli%C4%9Fi_S.K._crest.svg/120px-Gen%C3%A7lerbirli%C4%9Fi_S.K._crest.svg.png"],
+  ["EYÜPSPOR","EYU","#6f2c91","#f6d743","#6f2c91","sleeves",72,"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Ey%C3%BCpspor_Logosu.png/120px-Ey%C3%BCpspor_Logosu.png"],
+  ["AMEDSPOR","AME","#0a7a3d","#d81f2a","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/73/Amed_S.F.K._logo.svg/120px-Amed_S.F.K._logo.svg.png"],
+  ["ERZURUMSPOR","ERZ","#5aa9e6","#ffffff","#ffffff","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6e/Erzurumspor_F.K._logo.svg/120px-Erzurumspor_F.K._logo.svg.png"],
+  ["ÇORUM","COR","#d81f2a","#151515","#151515","sleeves",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/ab/%C3%87orum_F.K._crest.svg/120px-%C3%87orum_F.K._crest.svg.png"],
  ]],
  ["MLS",[
-  ["INTER MIAMI","MIA","#f5b6cd","#151515","#151515","sleeves",82],
-  ["LA GALAXY","LAG","#ffffff","#00245d","#00245d","sash",79],
-  ["LAFC","LAFC","#151515","#c39e6d","#151515","sleeves",79],
-  ["NEW YORK CITY","NYC","#6cabdd","#ffffff","#ffffff","sleeves",78],
+  ["INTER MIAMI","MIA","#f5b6cd","#151515","#151515","sleeves",82,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/5c/Inter_Miami_CF_logo.svg/120px-Inter_Miami_CF_logo.svg.png"],
+  ["LAFC","LAFC","#151515","#c39e6d","#151515","sleeves",80,"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Los_Angeles_Football_Club.svg/120px-Los_Angeles_Football_Club.svg.png"],
+  ["LA GALAXY","LAG","#ffffff","#00245d","#00245d","sash",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/LA_Galaxy_logo_%282026%29.svg/120px-LA_Galaxy_logo_%282026%29.svg.png"],
+  ["COLUMBUS CREW","CLB","#f6d743","#151515","#151515","sleeves",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Columbus_Crew_logo_2021.svg/120px-Columbus_Crew_logo_2021.svg.png"],
+  ["FC CINCINNATI","CIN","#fe5000","#263b80","#263b80","sleeves",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/78/FC_Cincinnati_primary_logo_2018.svg/120px-FC_Cincinnati_primary_logo_2018.svg.png"],
+  ["SEATTLE SOUNDERS","SEA","#5d9732","#005695","#005695","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/84/Seattle_Sounders_logo.svg/120px-Seattle_Sounders_logo.svg.png"],
+  ["NEW YORK CITY","NYC","#6cabdd","#ffffff","#ffffff","sleeves",78,"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Logo_New_York_City_FC_2025.svg/120px-Logo_New_York_City_FC_2025.svg.png"],
+  ["ORLANDO CITY","ORL","#61259e","#f6d743","#ffffff","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6a/Orlando_City_2014.svg/120px-Orlando_City_2014.svg.png"],
+  ["ATLANTA UNITED","ATL","#80000a","#151515","#151515","stripes",77,"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Atlanta_MLS.svg/120px-Atlanta_MLS.svg.png"],
+  ["PORTLAND TIMBERS","POR","#004812","#d69a00","#004812","sleeves",77,"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Portland_Timbers_logo.svg/120px-Portland_Timbers_logo.svg.png"],
+  ["VANCOUVER WHITECAPS","VAN","#ffffff","#00245e","#00245e","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/5d/Vancouver_Whitecaps_FC_logo.svg/120px-Vancouver_Whitecaps_FC_logo.svg.png"],
+  ["NASHVILLE","NSH","#f6d743","#1f1646","#1f1646","sleeves",77,"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Nashville_SC_logo%2C_2020.svg/120px-Nashville_SC_logo%2C_2020.svg.png"],
+  ["PHILADELPHIA UNION","PHI","#12284b","#b4975a","#12284b","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/46/Philadelphia_Union_2018_logo.svg/120px-Philadelphia_Union_2018_logo.svg.png"],
+  ["MINNESOTA UNITED","MIN","#8cd2f4","#231f20","#231f20","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e8/Minnesota_United_FC_%28MLS%29_Primary_logo.svg/120px-Minnesota_United_FC_%28MLS%29_Primary_logo.svg.png"],
+  ["CHARLOTTE","CLT","#1a85c8","#151515","#151515","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/91/Charlotte_FC_logo.svg/120px-Charlotte_FC_logo.svg.png"],
+  ["HOUSTON DYNAMO","HOU","#f6871f","#151515","#151515","sleeves",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Houston_Dynamo_FC_logo.svg/120px-Houston_Dynamo_FC_logo.svg.png"],
+  ["AUSTIN","AFC","#00b140","#151515","#151515","stripes",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/Austin_FC_logo.svg/120px-Austin_FC_logo.svg.png"],
+  ["REAL SALT LAKE","RSL","#b30838","#013a81","#013a81","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/54/Real_Salt_Lake_2010.svg/120px-Real_Salt_Lake_2010.svg.png"],
+  ["RED BULL NEW YORK","RBNY","#ffffff","#d81f2a","#ffffff","sleeves",76,"https://upload.wikimedia.org/wikipedia/en/d/df/New_York_Red_Bulls_logo.png"],
+  ["FC DALLAS","DAL","#bf0d3e","#002d62","#ffffff","hoops",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/c9/FC_Dallas_logo.svg/120px-FC_Dallas_logo.svg.png"],
+  ["COLORADO RAPIDS","COL","#862633","#8bb8e8","#ffffff","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2b/Colorado_Rapids_logo.svg/120px-Colorado_Rapids_logo.svg.png"],
+  ["ST. LOUIS CITY","STL","#d81f2a","#12284b","#12284b","sleeves",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Logo_of_St._Louis_City_SC.svg/120px-Logo_of_St._Louis_City_SC.svg.png"],
+  ["SAN DIEGO","SDFC","#12284b","#f26522","#12284b","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6f/San_Diego_FC_logo.svg/120px-San_Diego_FC_logo.svg.png"],
+  ["CHICAGO FIRE","CHI","#d81f2a","#12284b","#ffffff","band",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Chicago_Fire_logo%2C_2021.svg/120px-Chicago_Fire_logo%2C_2021.svg.png"],
+  ["NEW ENGLAND REVOLUTION","NE","#002b5c","#c8102e","#002b5c","sleeves",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Logo_of_New_England_Revolution_%282021%29.svg/120px-Logo_of_New_England_Revolution_%282021%29.svg.png"],
+  ["TORONTO","TOR","#d81f2a","#151515","#151515","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/7c/Toronto_FC_Logo.svg/120px-Toronto_FC_Logo.svg.png"],
+  ["D.C. UNITED","DCU","#151515","#d81f2a","#151515","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/D.C._United_logo_%282016%29.svg/120px-D.C._United_logo_%282016%29.svg.png"],
+  ["SAN JOSE EARTHQUAKES","SJ","#0067b1","#151515","#151515","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/98/San_Jose_Earthquakes_2014.svg/120px-San_Jose_Earthquakes_2014.svg.png"],
+  ["SPORTING KANSAS CITY","SKC","#93b1d7","#002d62","#002d62","hoops",74,"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Sporting_Kansas_City_logo.svg/120px-Sporting_Kansas_City_logo.svg.png"],
+  ["CF MONTRÉAL","MTL","#0057b8","#151515","#151515","sleeves",73,"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Logo_of_CF_Montreal_2023.svg/120px-Logo_of_CF_Montreal_2023.svg.png"],
  ]],
  ["Liga Argentina",[
-  ["BOCA JUNIORS","BOC","#003da5","#f6b73c","#003da5","band",83],
-  ["RIVER PLATE","RIV","#ffffff","#d81f2a","#151515","sash",83],
-  ["RACING","RAC","#6cabdd","#ffffff","#151515","stripes",80],
-  ["INDEPENDIENTE","CAI","#d81f2a","#ffffff","#ffffff","sleeves",79],
+  ["BOCA JUNIORS","BOC","#003da5","#f6b73c","#003da5","band",83,"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Boca_Juniors_logo18.svg/120px-Boca_Juniors_logo18.svg.png"],
+  ["RIVER PLATE","RIV","#ffffff","#d81f2a","#151515","sash",83,"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Club_Atl%C3%A9tico_River_Plate_logo.svg/120px-Club_Atl%C3%A9tico_River_Plate_logo.svg.png"],
+  ["RACING","RAC","#6cabdd","#ffffff","#151515","stripes",80,"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Escudo_de_Racing_Club_%282014%29.svg/120px-Escudo_de_Racing_Club_%282014%29.svg.png"],
+  ["ESTUDIANTES LA PLATA","EST","#d81f2a","#ffffff","#151515","stripes",80,"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Estudiantes_de_la_Plata_crest_%282025%29_cropped.svg/120px-Estudiantes_de_la_Plata_crest_%282025%29_cropped.svg.png"],
+  ["VÉLEZ SARSFIELD","VEL","#ffffff","#0057b8","#ffffff","vband",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield.svg/120px-Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield.svg.png"],
+  ["INDEPENDIENTE","CAI","#d81f2a","#ffffff","#ffffff","sleeves",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Escudo_del_Club_Atl%C3%A9tico_Independiente.svg/120px-Escudo_del_Club_Atl%C3%A9tico_Independiente.svg.png"],
+  ["SAN LORENZO","CAS","#12284b","#d81f2a","#ffffff","stripes",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Escudo_San_Lorenzo_2026.svg/120px-Escudo_San_Lorenzo_2026.svg.png"],
+  ["ROSARIO CENTRAL","CARC","#0057b8","#f6d743","#0057b8","stripes",79,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/ce/Rosario_Central_logo.svg/120px-Rosario_Central_logo.svg.png"],
+  ["TALLERES","TAL","#0057b8","#ffffff","#0057b8","stripes",78,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Escudo_Talleres_2015.svg/120px-Escudo_Talleres_2015.svg.png"],
+  ["LANÚS","LAN","#6d1f3c","#ffffff","#ffffff","sleeves",78,"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Escudo_de_Lan%C3%BAs_%28sin_estrellas%29.svg/120px-Escudo_de_Lan%C3%BAs_%28sin_estrellas%29.svg.png"],
+  ["ARGENTINOS JUNIORS","ARG","#d81f2a","#ffffff","#ffffff","sleeves",78,"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors_logo.svg/120px-Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors_logo.svg.png"],
+  ["BELGRANO","BEL","#6cabdd","#ffffff","#151515","sleeves",77,"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Club_Atl%C3%A9tico_Belgrano_2026.svg/120px-Club_Atl%C3%A9tico_Belgrano_2026.svg.png"],
+  ["HURACÁN","HUR","#ffffff","#d81f2a","#ffffff","sleeves",77,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Emblema_oficial_del_Club_Atl%C3%A9tico_Hurac%C3%A1n.svg/120px-Emblema_oficial_del_Club_Atl%C3%A9tico_Hurac%C3%A1n.svg.png"],
+  ["DEFENSA Y JUSTICIA","DYJ","#0a7a3d","#f6d743","#0a7a3d","sleeves",77,"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Escudo_del_Club_Social_y_Deportivo_Defensa_y_Justicia.svg/120px-Escudo_del_Club_Social_y_Deportivo_Defensa_y_Justicia.svg.png"],
+  ["NEWELL'S OLD BOYS","NOB","#d81f2a","#151515","#151515","halves",77,"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Escudo_del_Club_Atl%C3%A9tico_Newell%27s_Old_Boys_de_Rosario.svg/120px-Escudo_del_Club_Atl%C3%A9tico_Newell%27s_Old_Boys_de_Rosario.svg.png"],
+  ["GIMNASIA LA PLATA","GIM","#ffffff","#0057b8","#ffffff","band",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6d/Gimnasia_Esgrima_LP_logo.svg/120px-Gimnasia_Esgrima_LP_logo.svg.png"],
+  ["INSTITUTO","INS","#d81f2a","#ffffff","#ffffff","stripes",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Instituto_acc_cordoba_logo.svg/120px-Instituto_acc_cordoba_logo.svg.png"],
+  ["INDEPENDIENTE RIVADAVIA","IRV","#0057b8","#ffffff","#0057b8","sleeves",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Escudo_del_Club_Independiente_Rivadavia.svg/120px-Escudo_del_Club_Independiente_Rivadavia.svg.png"],
+  ["CENTRAL CÓRDOBA","CCO","#151515","#ffffff","#151515","stripes",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Central_Cordoba_SdE_crest_%282025%29.svg/120px-Central_Cordoba_SdE_crest_%282025%29.svg.png"],
+  ["PLATENSE","PLA","#6d4c2f","#ffffff","#ffffff","sleeves",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Club_Alt%C3%A9tico_Platense_crest_%282025%29.svg/120px-Club_Alt%C3%A9tico_Platense_crest_%282025%29.svg.png"],
+  ["UNIÓN","UNI","#d81f2a","#ffffff","#ffffff","stripes",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Escudo_club_Atl%C3%A9tico_Uni%C3%B3n_de_santa_fe.svg/120px-Escudo_club_Atl%C3%A9tico_Uni%C3%B3n_de_santa_fe.svg.png"],
+  ["TIGRE","TIG","#0057b8","#d81f2a","#0057b8","band",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Escudo_del_Club_Atl%C3%A9tico_Tigre_-_2019.svg/120px-Escudo_del_Club_Atl%C3%A9tico_Tigre_-_2019.svg.png"],
+  ["BANFIELD","BAN","#0a7a3d","#ffffff","#ffffff","sash",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/CA_Banfield_%282014%29.svg/120px-CA_Banfield_%282014%29.svg.png"],
+  ["ATLÉTICO TUCUMÁN","ATU","#6cabdd","#ffffff","#ffffff","stripes",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Atletico_tucuman_nuevo2.svg/120px-Atletico_tucuman_nuevo2.svg.png"],
+  ["BARRACAS CENTRAL","BAR","#d81f2a","#ffffff","#ffffff","sleeves",74,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Barracas_central_logo.svg/120px-Barracas_central_logo.svg.png"],
+  ["SARMIENTO","SAR","#0a7a3d","#ffffff","#ffffff","sleeves",73,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Escudo_del_Club_Atl%C3%A9tico_Sarmiento_de_Jun%C3%ADn.svg/120px-Escudo_del_Club_Atl%C3%A9tico_Sarmiento_de_Jun%C3%ADn.svg.png"],
+  ["DEPORTIVO RIESTRA","RIE","#151515","#ffffff","#151515","stripes",73,"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Escudo_del_Club_Deportivo_Riestra.svg/120px-Escudo_del_Club_Deportivo_Riestra.svg.png"],
+  ["ALDOSIVI","ALD","#0a7a3d","#f6d743","#0a7a3d","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2a/Aldosivi_logo.svg/120px-Aldosivi_logo.svg.png"],
+  ["GIMNASIA MENDOZA","GIM","#ffffff","#151515","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Escudo_Club_Atl%C3%A9tico_Gimnasia_y_Esgrima_Mendoza.png/120px-Escudo_Club_Atl%C3%A9tico_Gimnasia_y_Esgrima_Mendoza.png"],
+  ["ESTUDIANTES RÍO CUARTO","ERC","#6cabdd","#ffffff","#ffffff","sleeves",71,"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Escudo_Asociacion_Atl%C3%A9tica_Estudiantes_de_R%C3%ADo_Cuarto.svg/120px-Escudo_Asociacion_Atl%C3%A9tica_Estudiantes_de_R%C3%ADo_Cuarto.svg.png"],
  ]],
- ["Outras ligas",[
-  ["AJAX","AJA","#ffffff","#d2122e","#ffffff","vband",82],
-  ["CELTIC","CEL","#018749","#ffffff","#ffffff","hoops",81],
-  ["GALATASARAY","GAL","#fdb912","#a90432","#ffffff","halves",81],
-  ["AL-HILAL","HIL","#0057b8","#ffffff","#ffffff","sleeves",82],
-  ["AMÉRICA (MÉXICO)","AME","#f6d743","#002d62","#002d62","sleeves",80],
+ ["Liga Mexicana",[
+  ["AMÉRICA","AME","#f6d743","#002d62","#002d62","sleeves",80,"https://thumb.wikimedia.org/wikipedia/en/thumb/c/c1/Club_Am%C3%A9rica_crest.svg/120px-Club_Am%C3%A9rica_crest.svg.png"],
+  ["TIGRES","TIG","#f6d743","#0057b8","#0057b8","band",80,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/82/Tigres_UANL_logo_%28crest%29.svg/120px-Tigres_UANL_logo_%28crest%29.svg.png"],
+  ["TOLUCA","TOL","#d81f2a","#ffffff","#ffffff","sleeves",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Club_Toluca_Logo.svg/120px-Club_Toluca_Logo.svg.png"],
+  ["MONTERREY","MTY","#0057b8","#ffffff","#ffffff","stripes",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Club_de_F%C3%BAtbol_Monterrey_logo.svg/120px-Club_de_F%C3%BAtbol_Monterrey_logo.svg.png"],
+  ["CRUZ AZUL","CAZ","#0057b8","#ffffff","#ffffff","sleeves",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Club_de_F%C3%BAtbol_Cruz_Azul_logo.svg/120px-Club_de_F%C3%BAtbol_Cruz_Azul_logo.svg.png"],
+  ["CHIVAS","GUA","#d81f2a","#ffffff","#0057b8","stripes",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f0/Guadalajara_CD.svg/120px-Guadalajara_CD.svg.png"],
+  ["PACHUCA","PAC","#0057b8","#ffffff","#ffffff","stripes",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/93/Pachuca_Tuzos_logo.svg/120px-Pachuca_Tuzos_logo.svg.png"],
+  ["PUMAS UNAM","PUM","#12284b","#c39e6d","#12284b","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/b/b7/Club_Universidad_Nacional_logo.svg/120px-Club_Universidad_Nacional_logo.svg.png"],
+  ["LEÓN","LEO","#0a7a3d","#ffffff","#ffffff","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/8f/Club_Leon_Logo.svg/120px-Club_Leon_Logo.svg.png"],
+  ["ATLAS","ATL","#d81f2a","#151515","#151515","halves",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/F%C3%BAtbol_Club_Atlas.svg/120px-F%C3%BAtbol_Club_Atlas.svg.png"],
+  ["TIJUANA","TIJ","#d81f2a","#151515","#151515","stripes",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/29/Club_Tijuana_logo.svg/120px-Club_Tijuana_logo.svg.png"],
+  ["NECAXA","NEC","#d81f2a","#ffffff","#ffffff","stripes",74,"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Club_Necaxa_Logo.svg/120px-Club_Necaxa_Logo.svg.png"],
+  ["SANTOS LAGUNA","SAN","#0a7a3d","#ffffff","#ffffff","hoops",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/96/Santos_Laguna_logo.svg/120px-Santos_Laguna_logo.svg.png"],
+  ["ATLÉTICO SAN LUIS","ASL","#d81f2a","#ffffff","#0057b8","stripes",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/28/Atl%C3%A9tico_San_Luis_Logo_Proper.svg/120px-Atl%C3%A9tico_San_Luis_Logo_Proper.svg.png"],
+  ["PUEBLA","PUE","#0057b8","#ffffff","#0057b8","sash",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/5/5d/Club_Puebla_logo.svg/120px-Club_Puebla_logo.svg.png"],
+  ["QUERÉTARO","QUE","#0057b8","#151515","#151515","halves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/1/11/Quer%C3%A9taro_F.C._logo.svg/120px-Quer%C3%A9taro_F.C._logo.svg.png"],
+  ["ATLANTE","ATL","#0057b8","#d81f2a","#0057b8","stripes",71,"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Atlante_FC_2022_Logo.svg/120px-Atlante_FC_2022_Logo.svg.png"],
+  ["JUÁREZ","JUA","#0a7a3d","#d81f2a","#151515","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/FC_Ju%C3%A1rez_logo.svg/120px-FC_Ju%C3%A1rez_logo.svg.png"],
+ ]],
+ ["Liga Saudita",[
+  ["AL-HILAL","HIL","#0057b8","#ffffff","#ffffff","sleeves",83,"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Al_Hilal_SFC_Logo.svg/120px-Al_Hilal_SFC_Logo.svg.png"],
+  ["AL-NASSR","NAS","#f6d743","#0057b8","#0057b8","sleeves",82,"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Nassr_FC_Logo.svg/120px-Nassr_FC_Logo.svg.png"],
+  ["AL-AHLI","AHL","#0a7a3d","#ffffff","#ffffff","sleeves",81,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Al_Ahli_Saudi_FC_logo.svg/120px-Al_Ahli_Saudi_FC_logo.svg.png"],
+  ["AL-ITTIHAD","ITT","#f6d743","#151515","#151515","stripes",81,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Al-Ittihad_Club_%28Jeddah%29_logo.svg/120px-Al-Ittihad_Club_%28Jeddah%29_logo.svg.png"],
+  ["AL-QADSIAH","QAD","#d81f2a","#f6d743","#d81f2a","sleeves",79,"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/QAD_LOGO.png/120px-QAD_LOGO.png"],
+  ["AL-SHABAB","SHA","#ffffff","#151515","#ffffff","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/2d/Al_Shabab_FC_%28Riyadh%29.svg/120px-Al_Shabab_FC_%28Riyadh%29.svg.png"],
+  ["AL-ETTIFAQ","ETT","#0a7a3d","#ffffff","#ffffff","sleeves",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/34/Al-Ettifaq_FC_logo.svg/120px-Al-Ettifaq_FC_logo.svg.png"],
+  ["AL-TAAWOUN","TAA","#f6d743","#d81f2a","#f6d743","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/08/Al_Taawoun_FC_Logo.svg/120px-Al_Taawoun_FC_Logo.svg.png"],
+  ["NEOM","NEO","#f26522","#12284b","#12284b","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/09/Neom_SC_logo.svg/120px-Neom_SC_logo.svg.png"],
+  ["AL-KHALEEJ","KHA","#0a7a3d","#f6d743","#ffffff","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/Al-Khaleej_FC_Logo.svg/120px-Al-Khaleej_FC_Logo.svg.png"],
+  ["AL-FAYHA","FAY","#f26522","#0057b8","#ffffff","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/0f/Al-Fayha_FC.svg/120px-Al-Fayha_FC.svg.png"],
+  ["AL-KHOLOOD","KHO","#d81f2a","#ffffff","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/b/b6/Al_Kholood_Club_Logo.svg/120px-Al_Kholood_Club_Logo.svg.png"],
+  ["AL-RIYADH","RIY","#d81f2a","#151515","#151515","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/39/Al-Riyadh_SC.svg/120px-Al-Riyadh_SC.svg.png"],
+  ["AL-FATEH","FAT","#0057b8","#0a7a3d","#0057b8","sleeves",72,"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Al_Fateh_SC_Logo.svg/120px-Al_Fateh_SC_Logo.svg.png"],
+  ["AL-HAZEM","HAZ","#d81f2a","#f6d743","#d81f2a","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/ab/Al-Hazem_FC_Logo.svg/120px-Al-Hazem_FC_Logo.svg.png"],
+  ["AL-FAISALY","FAI","#6d1f3c","#ffffff","#ffffff","sleeves",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/b/b0/Al_Faisaly_FC_logo.svg/120px-Al_Faisaly_FC_logo.svg.png"],
+  ["AL-DIRIYAH","DIR","#f6d743","#151515","#151515","sleeves",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/Diriyah_Club_Logo.svg/120px-Diriyah_Club_Logo.svg.png"],
+  ["ABHA","ABH","#0057b8","#d81f2a","#ffffff","sleeves",69,"https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/Abha_Club_Logo.svg/120px-Abha_Club_Logo.svg.png"],
+ ]],
+ ["J-League",[
+  ["KASHIMA ANTLERS","KAS","#a50034","#12284b","#12284b","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/Kashima_Antlers.svg/120px-Kashima_Antlers.svg.png"],
+  ["KAWASAKI FRONTALE","KAW","#5aa9e6","#151515","#151515","sleeves",78,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/Kawasaki_Frontale_logo.svg/120px-Kawasaki_Frontale_logo.svg.png"],
+  ["VISSEL KOBE","VIS","#6d1f3c","#ffffff","#6d1f3c","sleeves",77,"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Vissel_Kobe_logo.svg/120px-Vissel_Kobe_logo.svg.png"],
+  ["SANFRECCE HIROSHIMA","SAN","#6f2c91","#ffffff","#ffffff","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e9/Sanfrecce_Hiroshima_logo.svg/120px-Sanfrecce_Hiroshima_logo.svg.png"],
+  ["URAWA REDS","URA","#d81f2a","#ffffff","#ffffff","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/ae/Urawa_Red_Diamonds_logo.svg/120px-Urawa_Red_Diamonds_logo.svg.png"],
+  ["YOKOHAMA F. MARINOS","YFM","#0057b8","#d81f2a","#ffffff","stripes",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/65/Yokohama_F_Marinos_logo.svg/120px-Yokohama_F_Marinos_logo.svg.png"],
+  ["FC TOKYO","FCT","#0057b8","#d81f2a","#0057b8","stripes",76,"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/FC_Tokyo_%28logo%29.svg/120px-FC_Tokyo_%28logo%29.svg.png"],
+  ["MACHIDA ZELVIA","MAC","#0057b8","#ffffff","#0057b8","sleeves",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/FC_Machida_Zelvia_%28logo%29.svg/120px-FC_Machida_Zelvia_%28logo%29.svg.png"],
+  ["KASHIWA REYSOL","KRE","#f6d743","#151515","#151515","sleeves",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/99/Kashiwa_Reysol_logo.svg/120px-Kashiwa_Reysol_logo.svg.png"],
+  ["GAMBA OSAKA","GAM","#0057b8","#151515","#151515","stripes",75,"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Gamba_Osaka_logo.svg/120px-Gamba_Osaka_logo.svg.png"],
+  ["CEREZO OSAKA","CER","#f5b6cd","#12284b","#12284b","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/Cerezo_Osaka_logo.svg/120px-Cerezo_Osaka_logo.svg.png"],
+  ["NAGOYA GRAMPUS","NAG","#d81f2a","#f6d743","#d81f2a","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/95/Nagoya_Grampus_Logo.svg/120px-Nagoya_Grampus_Logo.svg.png"],
+  ["KYOTO SANGA","KYO","#6f2c91","#d81f2a","#6f2c91","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/a/a2/Kyoto_Sanga_FC_logo.svg/120px-Kyoto_Sanga_FC_logo.svg.png"],
+  ["TOKYO VERDY","VER","#0a7a3d","#ffffff","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/f8/Tokyo_Verdy_logo.svg/120px-Tokyo_Verdy_logo.svg.png"],
+  ["SHIMIZU S-PULSE","SHI","#f26522","#0057b8","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/60/Shimizu_S-Pulse_logo.svg/120px-Shimizu_S-Pulse_logo.svg.png"],
+  ["FAGIANO OKAYAMA","FAG","#6d1f3c","#ffffff","#ffffff","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/0/07/Fagiano_Okayama_logo.svg/120px-Fagiano_Okayama_logo.svg.png"],
+  ["V-VAREN NAGASAKI","VVN","#0057b8","#f26522","#0057b8","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/e/e5/V-Varen_Nagasaki_logo.svg/120px-V-Varen_Nagasaki_logo.svg.png"],
+  ["AVISPA FUKUOKA","AVI","#12284b","#5aa9e6","#12284b","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/b/bc/Avispa_Fukuoka_logo.svg/120px-Avispa_Fukuoka_logo.svg.png"],
+  ["MITO HOLLYHOCK","MIT","#5aa9e6","#12284b","#ffffff","sleeves",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/fc/Mito_HollyHock_logo.svg/120px-Mito_HollyHock_logo.svg.png"],
+  ["JEF UNITED CHIBA","JEF","#f6d743","#0a7a3d","#0a7a3d","sleeves",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/29/JEF_United_Chiba_logo.svg/120px-JEF_United_Chiba_logo.svg.png"],
+ ]],
+ ["K-League",[
+  ["ULSAN HD","ULS","#0057b8","#f6d743","#0057b8","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/b/b5/Ulsan_Hyundai_FC.svg/120px-Ulsan_Hyundai_FC.svg.png"],
+  ["JEONBUK HYUNDAI","JEO","#0a7a3d","#ffffff","#0a7a3d","sleeves",77,"https://thumb.wikimedia.org/wikipedia/en/thumb/2/23/Jeonbuk_Hyundai_Motors.svg/120px-Jeonbuk_Hyundai_Motors.svg.png"],
+  ["FC SEOUL","SEO","#d81f2a","#151515","#151515","stripes",76,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/FC_Seoul_logo.svg/120px-FC_Seoul_logo.svg.png"],
+  ["POHANG STEELERS","POH","#d81f2a","#151515","#151515","hoops",75,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/46/Pohang_Steelers_emblem_%285_stars%29.svg/120px-Pohang_Steelers_emblem_%285_stars%29.svg.png"],
+  ["DAEJEON HANA","DAE","#0a7a3d","#ffffff","#ffffff","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/40/Daejeon_Hana_Citizen.svg/120px-Daejeon_Hana_Citizen.svg.png"],
+  ["GANGWON","GAN","#f26522","#12284b","#12284b","sleeves",74,"https://thumb.wikimedia.org/wikipedia/en/thumb/f/fe/Gangwon_FC.svg/120px-Gangwon_FC.svg.png"],
+  ["INCHEON UNITED","INC","#0057b8","#151515","#151515","stripes",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/66/Emblem_of_Incheon_United.svg/120px-Emblem_of_Incheon_United.svg.png"],
+  ["JEJU SK","JEJ","#f26522","#ffffff","#ffffff","sleeves",73,"https://thumb.wikimedia.org/wikipedia/en/thumb/4/47/Jeju_SK_FC.svg/120px-Jeju_SK_FC.svg.png"],
+  ["GWANGJU","GWA","#f6d743","#d81f2a","#151515","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/65/Gwangju_FC.svg/120px-Gwangju_FC.svg.png"],
+  ["GIMCHEON SANGMU","GIM","#d81f2a","#ffffff","#ffffff","sleeves",72,"https://thumb.wikimedia.org/wikipedia/en/thumb/1/19/Gimcheon_Sangmu_FC.svg/120px-Gimcheon_Sangmu_FC.svg.png"],
+  ["FC ANYANG","ANY","#6f2c91","#ffffff","#ffffff","sleeves",71,"https://thumb.wikimedia.org/wikipedia/en/thumb/6/6a/FC_Anyang_logo.svg/120px-FC_Anyang_logo.svg.png"],
+  ["BUCHEON","BUC","#d81f2a","#ffffff","#0057b8","stripes",70,"https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/Bucheon_FC_1995_logo.svg/120px-Bucheon_FC_1995_logo.svg.png"],
  ]],
 ];
 const NATION_GROUPS=[
  ["América do Sul",[
-  ["URUGUAI","h:#ffffff,#5aa9e6,#ffffff,#5aa9e6,#ffffff|disc:#f6b73c","#5aa9e6","#151515","#151515","sleeves",82],
-  ["COLÔMBIA","h:#fcd116*2,#003893,#ce1126","#fcd116","#003893","#003893","sleeves",80],
-  ["CHILE","canton:#ffffff,#0039a6,#d52b1e","#d52b1e","#0039a6","#0039a6","sleeves",78],
-  ["PERU","v:#d91023,#ffffff,#d91023","#ffffff","#d91023","#ffffff","sash",76],
+  ["URUGUAI","uy","#5aa9e6","#151515","#151515","sleeves",83],
+  ["COLÔMBIA","co","#fcd116","#003893","#003893","sleeves",82],
+  ["EQUADOR","ec","#fcd116","#003893","#003893","sleeves",80],
+  ["PARAGUAI","py","#d52b1e","#ffffff","#0057b8","stripes",78],
+  ["CHILE","cl","#d52b1e","#0039a6","#0039a6","sleeves",77],
+  ["PERU","pe","#ffffff","#d91023","#ffffff","sash",75],
+  ["VENEZUELA","ve","#6d1f3c","#ffffff","#6d1f3c","sleeves",74],
+  ["BOLÍVIA","bo","#0a7a3d","#ffffff","#ffffff","sleeves",71],
  ]],
  ["Europa",[
-  ["FRANÇA","v:#0055a4,#ffffff,#ef4135","#0055a4","#ffffff","#ffffff","sleeves",89],
-  ["INGLATERRA","cross:#ffffff,#ce1124","#ffffff","#00247d","#00247d","sleeves",87],
-  ["HOLANDA","h:#ae1c28,#ffffff,#21468b","#ff7f00","#ffffff","#ffffff","sleeves",86],
-  ["ITÁLIA","v:#009246,#ffffff,#ce2b37","#0064aa","#ffffff","#ffffff","sleeves",85],
+  ["FRANÇA","fr","#0055a4","#ffffff","#ffffff","sleeves",89],
+  ["INGLATERRA","gb-eng","#ffffff","#00247d","#00247d","sleeves",87],
+  ["HOLANDA","nl","#ff7f00","#ffffff","#ffffff","sleeves",86],
+  ["ITÁLIA","it","#0064aa","#ffffff","#ffffff","sleeves",85],
+  ["BÉLGICA","be","#d81f2a","#f6d743","#151515","sleeves",84],
+  ["CROÁCIA","hr","#d81f2a","#ffffff","#ffffff","hoops",84],
+  ["DINAMARCA","dk","#c8102e","#ffffff","#ffffff","sleeves",82],
+  ["SUÍÇA","ch","#d52b1e","#ffffff","#d52b1e","sleeves",82],
+  ["NORUEGA","no","#ba0c2f","#00205b","#ffffff","sleeves",81],
+  ["ÁUSTRIA","at","#ed2939","#ffffff","#151515","sleeves",81],
+  ["TURQUIA","tr","#e30a17","#ffffff","#ffffff","sleeves",81],
+  ["UCRÂNIA","ua","#f6d743","#0057b8","#0057b8","sleeves",80],
+  ["POLÔNIA","pl","#ffffff","#dc143c","#ffffff","sleeves",79],
+  ["SUÉCIA","se","#f6d743","#0057b8","#0057b8","sleeves",79],
+  ["RÚSSIA","ru","#d52b1e","#ffffff","#d52b1e","sleeves",78],
+  ["SÉRVIA","rs","#c6363c","#ffffff","#c6363c","sleeves",78],
+  ["TCHÉQUIA","cz","#d7141a","#ffffff","#d7141a","sleeves",78],
+  ["HUNGRIA","hu","#d52b1e","#ffffff","#0a7a3d","sleeves",77],
+  ["GRÉCIA","gr","#0057b8","#ffffff","#ffffff","sleeves",77],
+  ["ROMÊNIA","ro","#fcd116","#002b7f","#002b7f","sleeves",76],
+  ["ESLOVÁQUIA","sk","#0057b8","#ffffff","#ffffff","sleeves",76],
+  ["ESCÓCIA","gb-sct","#12284b","#ffffff","#ffffff","sleeves",76],
+  ["ESLOVÊNIA","si","#ffffff","#0057b8","#ffffff","sleeves",75],
+  ["GEÓRGIA","ge","#ffffff","#d81f2a","#ffffff","sleeves",75],
+  ["PAÍS DE GALES","gb-wls","#d81f2a","#0a7a3d","#ffffff","sleeves",75],
+  ["IRLANDA","ie","#169b62","#ffffff","#ffffff","sleeves",74],
+  ["ISLÂNDIA","is","#0057b8","#ffffff","#0057b8","sleeves",74],
+  ["ALBÂNIA","al","#d81f2a","#151515","#151515","sleeves",74],
+  ["BÓSNIA","ba","#002395","#f6d743","#ffffff","sleeves",74],
+  ["FINLÂNDIA","fi","#ffffff","#002f6c","#ffffff","sleeves",73],
+  ["MACEDÔNIA DO NORTE","mk","#d20000","#ffe600","#d20000","sleeves",73],
+  ["MONTENEGRO","me","#d81f2a","#f6d743","#d81f2a","sleeves",73],
+  ["ISRAEL","il","#0057b8","#ffffff","#ffffff","sleeves",73],
+  ["KOSOVO","xk","#244aa5","#f6d743","#244aa5","sleeves",73],
+  ["BULGÁRIA","bg","#ffffff","#0a7a3d","#d81f2a","sleeves",72],
  ]],
  ["África",[
-  ["MARROCOS","plain:#c1272d|star:#006233","#c1272d","#006233","#006233","sleeves",82],
-  ["SENEGAL","v:#00853f,#fdef42,#e31b23|star:#00853f","#ffffff","#00853f","#ffffff","sleeves",80],
-  ["NIGÉRIA","v:#008751,#ffffff,#008751","#008751","#ffffff","#ffffff","sleeves",79],
-  ["CAMARÕES","v:#007a5e,#ce1126,#fcd116|star:#fcd116","#007a5e","#ce1126","#ce1126","sleeves",78],
-  ["EGITO","h:#ce1126,#ffffff,#151515","#ce1126","#ffffff","#ffffff","sleeves",77],
+  ["MARROCOS","ma","#c1272d","#006233","#006233","sleeves",84],
+  ["SENEGAL","sn","#ffffff","#00853f","#ffffff","sleeves",82],
+  ["NIGÉRIA","ng","#008751","#ffffff","#ffffff","sleeves",80],
+  ["COSTA DO MARFIM","ci","#f77f00","#ffffff","#0a7a3d","sleeves",80],
+  ["ARGÉLIA","dz","#ffffff","#006233","#ffffff","sleeves",80],
+  ["CAMARÕES","cm","#007a5e","#ce1126","#ce1126","sleeves",79],
+  ["GANA","gh","#ffffff","#d81f2a","#ffffff","sleeves",78],
+  ["EGITO","eg","#ce1126","#ffffff","#ffffff","sleeves",78],
+  ["TUNÍSIA","tn","#d81f2a","#ffffff","#d81f2a","sleeves",77],
+  ["MALI","ml","#fcd116","#0a7a3d","#0a7a3d","sleeves",77],
+  ["ÁFRICA DO SUL","za","#f6d743","#007749","#007749","sleeves",76],
+  ["RD CONGO","cd","#5aa9e6","#d81f2a","#ffffff","sleeves",76],
+  ["BURKINA FASO","bf","#0a7a3d","#d81f2a","#ffffff","sleeves",75],
+  ["GUINÉ","gn","#d81f2a","#fcd116","#0a7a3d","sleeves",74],
+  ["CABO VERDE","cv","#0057b8","#ffffff","#0057b8","sleeves",74],
+  ["ANGOLA","ao","#d81f2a","#151515","#151515","sleeves",74],
+  ["EQUATORIAL GUINÉ","gq","#d81f2a","#ffffff","#ffffff","sleeves",73],
+  ["GABÃO","ga","#fcd116","#0a7a3d","#0057b8","sleeves",73],
+  ["ZÂMBIA","zm","#0a7a3d","#f26522","#0a7a3d","sleeves",73],
+  ["BENIN","bj","#fcd116","#0a7a3d","#0a7a3d","sleeves",72],
+  ["MOÇAMBIQUE","mz","#d81f2a","#ffffff","#ffffff","sleeves",72],
+  ["ZIMBÁBUE","zw","#fcd116","#0a7a3d","#0a7a3d","sleeves",72],
+  ["UGANDA","ug","#fcd116","#151515","#151515","sleeves",72],
+  ["TANZÂNIA","tz","#5aa9e6","#151515","#151515","sleeves",71],
+  ["QUÊNIA","ke","#d81f2a","#151515","#151515","sleeves",71],
+  ["NAMÍBIA","na","#d81f2a","#ffffff","#ffffff","sleeves",71],
  ]],
  ["Ásia",[
-  ["JAPÃO","disc:#ffffff,#bc002d","#001e60","#ffffff","#001e60","sleeves",80],
-  ["COREIA DO SUL","disc2:#ffffff,#cd2e3a,#0047a0","#cd2e3a","#151515","#151515","sleeves",79],
-  ["IRÃ","h:#239f40,#ffffff,#da0000","#ffffff","#239f40","#ffffff","sleeves",78],
-  ["ARÁBIA SAUDITA","plain:#165d31|band:#ffffff","#165d31","#ffffff","#ffffff","sleeves",76],
+  ["JAPÃO","jp","#001e60","#ffffff","#001e60","sleeves",82],
+  ["COREIA DO SUL","kr","#cd2e3a","#151515","#151515","sleeves",81],
+  ["IRÃ","ir","#ffffff","#239f40","#ffffff","sleeves",80],
+  ["ARÁBIA SAUDITA","sa","#165d31","#ffffff","#ffffff","sleeves",76],
+  ["UZBEQUISTÃO","uz","#ffffff","#0099b5","#ffffff","sleeves",76],
+  ["CATAR","qa","#6d1f3c","#ffffff","#ffffff","sleeves",75],
+  ["IRAQUE","iq","#0a7a3d","#ffffff","#ffffff","sleeves",75],
+  ["EMIRADOS ÁRABES","ae","#d81f2a","#ffffff","#ffffff","sleeves",74],
+  ["JORDÂNIA","jo","#d81f2a","#151515","#151515","sleeves",74],
+  ["OMÃ","om","#d81f2a","#ffffff","#ffffff","sleeves",73],
+  ["BAHREIN","bh","#d81f2a","#ffffff","#d81f2a","sleeves",72],
+  ["CHINA","cn","#d81f2a","#f6d743","#d81f2a","sleeves",72],
+  ["SÍRIA","sy","#d81f2a","#ffffff","#151515","sleeves",72],
+  ["PALESTINA","ps","#ffffff","#d81f2a","#151515","sleeves",72],
+  ["COREIA DO NORTE","kp","#d81f2a","#ffffff","#d81f2a","sleeves",72],
+  ["INDONÉSIA","id","#d81f2a","#ffffff","#ffffff","sleeves",72],
+  ["TAILÂNDIA","th","#12284b","#d81f2a","#12284b","sleeves",71],
+  ["VIETNÃ","vn","#d81f2a","#f6d743","#d81f2a","sleeves",71],
+  ["QUIRGUISTÃO","kg","#d81f2a","#f6d743","#d81f2a","sleeves",71],
+  ["TAJIQUISTÃO","tj","#d81f2a","#ffffff","#0a7a3d","sleeves",71],
+  ["LÍBANO","lb","#d81f2a","#ffffff","#ffffff","sleeves",71],
  ]],
  ["América do Norte e Central",[
-  ["MÉXICO","v:#006847,#ffffff,#ce1126|disc:#8a5a12","#006847","#ffffff","#ffffff","sleeves",80],
-  ["CANADÁ","v:#d80621,#ffffff*2,#d80621|disc:#d80621","#d80621","#ffffff","#d80621","sleeves",78],
-  ["COSTA RICA","h:#002b7f,#ffffff,#ce1126*2,#ffffff,#002b7f","#ce1126","#002b7f","#002b7f","sleeves",75],
+  ["MÉXICO","mx","#006847","#ffffff","#ffffff","sleeves",80],
+  ["CANADÁ","ca","#d80621","#ffffff","#d80621","sleeves",79],
+  ["PANAMÁ","pa","#d81f2a","#0057b8","#0057b8","sleeves",76],
+  ["COSTA RICA","cr","#ce1126","#002b7f","#002b7f","sleeves",75],
+  ["JAMAICA","jm","#f6d743","#0a7a3d","#151515","sleeves",74],
+  ["HONDURAS","hn","#5aa9e6","#ffffff","#ffffff","sleeves",73],
+  ["CURAÇAO","cw","#0057b8","#f6d743","#0057b8","sleeves",73],
+  ["HAITI","ht","#0057b8","#d81f2a","#0057b8","sleeves",72],
+  ["SURINAME","sr","#0a7a3d","#ffffff","#ffffff","sleeves",72],
+  ["GUATEMALA","gt","#5aa9e6","#ffffff","#ffffff","sleeves",72],
+  ["TRINIDAD E TOBAGO","tt","#d81f2a","#151515","#151515","sleeves",71],
+  ["EL SALVADOR","sv","#0057b8","#ffffff","#ffffff","sleeves",71],
  ]],
  ["Oceania",[
-  ["AUSTRÁLIA","plain:#00247d|star:#ffffff","#f6d743","#00843d","#00843d","sleeves",78],
-  ["NOVA ZELÂNDIA","plain:#00247d|star:#ce1126","#ffffff","#151515","#151515","sleeves",74],
-  ["FIJI","canton:#68bfe5,#012169,#68bfe5","#ffffff","#68bfe5","#ffffff","sleeves",68],
-  ["PAPUA-NOVA GUINÉ","diag:#151515,#ce1126|star:#fcd116","#fcd116","#151515","#151515","sleeves",66],
+  ["AUSTRÁLIA","au","#f6d743","#00843d","#00843d","sleeves",79],
+  ["NOVA ZELÂNDIA","nz","#ffffff","#151515","#151515","sleeves",74],
  ]],
 ];
 (function buildCatalog(){
   /* os 8 times que já existiam entram na organização nova */
-  const known={arg:["sel","América do Sul"],bra:["sel","América do Sul"],
-    ger:["sel","Europa"],por:["sel","Europa"],esp:["sel","Europa"],
-    usa:["sel","América do Norte e Central"],ind:["sel","Ásia"],
-    star:["club","Outras ligas"]};
-  TEAMS.forEach(t=>{const k=known[t.id]||["sel","Europa"];t.kind=k[0];t.group=k[1];
-    if(t.kind==="club")t.badge={ini:"★",c1:t.kit.shirt,c2:t.kit.shirt2,pattern:"star"};});
+  const known={arg:["sel","América do Sul","ar"],bra:["sel","América do Sul","br"],
+    ger:["sel","Europa","de"],por:["sel","Europa","pt"],esp:["sel","Europa","es"],
+    usa:["sel","América do Norte e Central","us"]};
+  TEAMS.forEach(t=>{const k=known[t.id]||["sel","Europa",""];t.kind=k[0];t.group=k[1];
+    t.img=k[2]?"https://flagcdn.com/w80/"+k[2]+".png":"";});
   const skins=["#f6cf9f","#f2c49b","#e8b083","#d99a68","#c98a5e","#a96b3f","#8a5a33"];
   const hairs=["#14100c","#241a12","#4a2f1d","#8a5a24","#101010","#2e1c10"];
   const hash=str=>{let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h;};
   const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
-  function add(kind,group,name,emblem,c1,c2,shorts,pattern,power){
+  function add(kind,group,name,emblem,c1,c2,shorts,pattern,power,img){
     const h=hash(name);
     const t={id:"t"+TEAMS.length,name:name,kind:kind,group:group,
       power:power,
@@ -757,12 +1193,12 @@ const NATION_GROUPS=[
       skin:skins[h%skins.length],hair:hairs[(h>>4)%hairs.length],hairStyle:(h>>6)%8,
       kit:{shirt:c1,shirt2:c2,shorts:shorts,socks:pattern==="hoops"?c2:c1,pattern:pattern},
       alt:{shirt:c2,shirt2:c1,shorts:c1,socks:c2,pattern:pattern}};
-    if(kind==="club")t.badge={ini:emblem,c1:c1,c2:c2,pattern:pattern};
-    else t.flagSpec=emblem;
+    if(kind==="club"){t.badge={ini:emblem,c1:c1,c2:c2,pattern:pattern};t.img=img||"";}
+    else t.img="https://flagcdn.com/w80/"+emblem+".png"; /* bandeira real; reserva desenhada nas cores */
     TEAMS.push(t);
   }
   CLUB_LEAGUES.forEach(([league,clubs])=>clubs.forEach(c=>
-    add("club",league,c[0],c[1],c[2],c[3],c[4],c[5],c[6])));
+    add("club",league,c[0],c[1],c[2],c[3],c[4],c[5],c[6],c[7])));
   NATION_GROUPS.forEach(([continent,nations])=>nations.forEach(n=>
     add("sel",continent,n[0],n[1],n[2],n[3],n[4],n[5],n[6])));
 })();
@@ -774,6 +1210,7 @@ function flagSVG(team){
   const id=typeof team==="string"?team:team.id;
   const o='<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true">',c='</svg>';
   if(team&&typeof team==="object"&&team.flagSpec)return o+flagSpecSVG(team.flagSpec)+c;
+  if(team&&typeof team==="object"&&team.kit)return o+'<rect width="60" height="40" fill="'+team.kit.shirt+'"/><rect y="13.3" width="60" height="13.4" fill="'+team.kit.shirt2+'"/><rect y="26.6" width="60" height="13.4" fill="'+team.kit.shorts+'"/>'+c;
   switch(id){
     case "arg":return o+'<rect width="60" height="40" fill="#fff"/><rect width="60" height="13.4" fill="#74c7ee"/><rect y="26.6" width="60" height="13.4" fill="#74c7ee"/><circle cx="30" cy="20" r="5" fill="#f6b73c" stroke="#d98a12" stroke-width="1.4"/>'+c;
     case "ger":return o+'<rect width="60" height="13.4" fill="#151515"/><rect y="13.3" width="60" height="13.4" fill="#dd2027"/><rect y="26.6" width="60" height="13.4" fill="#ffcf00"/>'+c;
@@ -838,6 +1275,14 @@ function badgeSVG(team){
     '</svg>';
 }
 function emblemSVG(team){return team.kind==="club"?badgeSVG(team):flagSVG(team);}
+/* escudo/bandeira reais (miniatura, preguiçoso) sobre a reserva desenhada:
+   sem internet a imagem some no onerror e a reserva continua na tela */
+function emblemHTML(team){
+  const drawn=emblemSVG(team);
+  if(!team.img)return drawn;
+  return '<span class="emblem-wrap '+(team.kind==="club"?"club":"flag")+'">'+drawn+
+    '<img class="emblem-img" src="'+team.img+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span>';
+}
 
 /* ================= Áudio (apito, chute, gol) ================= */
 let AC=null;
@@ -1086,7 +1531,7 @@ function setSwitchMode(p,mode,opts){
   if(NET.active&&p===NET.myTeam&&!(opts&&opts.remote))netSendCtrl({t:"switchMode",mode:mode});
 }
 const $=id=>document.getElementById(id);
-/* estado da navegação da prévia, um para cada jogador:
+/* estado da navegação da seleção, um para cada jogador:
    aba (clubes/seleções) e grupo aberto em cada aba */
 const selUI=[0,1].map(p=>{
   const t=TEAMS[sel.team[p]];
@@ -1168,16 +1613,19 @@ function renderBrowser(p){
       const n=teamsOfGroup(ui.tab,g).length;
       return '<button class="group-btn'+(g===ui.group[ui.tab]?" sel":"")+'" data-group="'+g+'" role="option" aria-selected="'+(g===ui.group[ui.tab])+'">'+
         g+'<small>'+n+(n===1?" time":" times")+'</small></button>';
-    }).join("")+
-    '<div class="group-note">Prévia: alguns times por '+(ui.tab==="club"?"liga":"continente")+'. A lista completa vem depois.</div>';
+    }).join("");
   const list=teamsOfGroup(ui.tab,ui.group[ui.tab]);
   el.querySelector(".team-grid").innerHTML=list.length?list.map(x=>
     '<button class="team-cell'+(x.i===sel.team[p]?" sel":"")+'" data-team="'+x.i+'" aria-label="'+x.t.name+', força '+x.t.power+'">'+
-      '<span class="emblem">'+emblemSVG(x.t)+'</span>'+
+      '<span class="emblem">'+emblemHTML(x.t)+'</span>'+
       '<span class="tname">'+x.t.name+'</span>'+
       '<span class="tpow">Força '+x.t.power+'</span>'+
     '</button>').join("")
     :'<div class="grid-empty">Nenhum time aqui ainda.</div>';
+  const selCell=el.querySelector(".team-cell.sel");
+  if(selCell)selCell.scrollIntoView({block:"nearest"});
+  const selGroup=el.querySelector(".group-btn.sel");
+  if(selGroup)selGroup.scrollIntoView({block:"nearest"});
 }
 function setReady(p,v){
   sel.ready[p]=v;
@@ -1190,7 +1638,7 @@ function refreshPanel(p){
   const el=$("panel"+p),t=TEAMS[sel.team[p]]||TEAMS[4];
   el.querySelectorAll(".team-cell").forEach(b=>
     b.classList.toggle("sel",+b.dataset.team===sel.team[p]));
-  el.querySelector(".mini-emblem").innerHTML=emblemSVG(t);
+  el.querySelector(".mini-emblem").innerHTML=emblemHTML(t);
   const nameEl=el.querySelector(".team-name");
   nameEl.textContent=t.name;
   nameEl.style.fontSize=t.name.length>17?"15px":(t.name.length>13?"17px":"");
@@ -1503,8 +1951,8 @@ function startMatch(){
   resizeCanvas();
   makePlayers();
   G.score=[0,0];G.timeLeft=MATCH_TIME;G.golden=false;
-  $("sbFlag0").innerHTML=emblemSVG(teamOf(0));
-  $("sbFlag1").innerHTML=emblemSVG(teamOf(1));
+  $("sbFlag0").innerHTML=emblemHTML(teamOf(0));
+  $("sbFlag1").innerHTML=emblemHTML(teamOf(1));
   $("sbScore0").style.background="rgba(160,20,14,.92)";
   $("sbScore1").style.background="rgba(13,60,150,.92)";
   hideOverlays();hideBanners();
