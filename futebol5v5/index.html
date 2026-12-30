@@ -401,7 +401,7 @@
         <h3 class="red">Jogador 1 (embaixo) e Jogador 2 (em cima)</h3>
         <ul>
           <li><b>Joystick</b> do seu lado: move o jogador com o círculo amarelo.</li>
-          <li><b>CHUTE</b>: segura para carregar a força e solta para chutar. Sem a bola, vira <b>CARRINHO</b> de verdade: o boneco desliza no chão de perna esticada. Acertando a bola, rouba; acertando só o adversário, derruba ele e é falta.</li>
+          <li><b>CHUTE</b>: segura para carregar a força e solta para chutar. Sem a bola, vira <b>CARRINHO</b> de verdade: o boneco desliza no chão de perna esticada. Acertando a bola, rouba; acertando só o adversário, derruba ele e é falta. No goleiro não tem carrinho: ele não cai nem perde a bola assim.</li>
           <li><b>PASSE</b>: toca a bola para o companheiro mais livre.</li>
           <li><b>TROCAR</b>: muda para o boneco de linha mais perto da bola. O goleiro tem inteligência própria: ele nunca entra no seu comando, defende e repõe a bola sozinho.</li>
         </ul>
@@ -1110,8 +1110,10 @@ function resetPositions(kickoffTeam){
 function giveBall(pl,snap){
   G.ball.owner=pl;G.ball.vx=G.ball.vy=0;G.ball.passTarget=null;G.ball.shotBy=null;
   pl.diveT=0;
-  /* goleiro segura um pouco: espera o time se posicionar antes de repor */
-  pl.gkHold=pl.role==="GK"?1.4:0;
+  /* goleiro segura só um instante curto: espera o time se posicionar e
+     já toca a bola para o companheiro — nunca fica segurando a partida */
+  pl.gkHold=pl.role==="GK"?0.85:0;
+  if(pl.role==="GK"){pl.gkCheckT=0;pl.recover=0;pl.slide=0;}
   /* troca de controle conforme o modo escolhido: manual nunca troca
      sozinho; semi/automática assumem o boneco de linha que ganhou a bola.
      Goleiro com a bola NÃO assume o controle em modo nenhum: quem repõe
@@ -1319,6 +1321,9 @@ function shootPress(p){
   /* goleiro do seu time com a bola: CHUTE não comanda ele nem faz o seu
      boneco dar carrinho — a reposição é sempre automática, pela IA dele */
   if(G.ball.owner&&G.ball.owner.team===p&&G.ball.owner.role==="GK")return;
+  /* goleiro adversário com a bola: NÃO tem carrinho nele — ele não cai
+     nem perde a bola assim; espera ele repor e disputa a bola em jogo */
+  if(G.ball.owner&&G.ball.owner.team!==p&&G.ball.owner.role==="GK")return;
   /* companheiro de linha da inteligência com a bola (manual): CHUTE manda
      ele chutar, sem trocar o controle de boneco */
   if(G.ball.owner&&G.ball.owner.team===p&&G.ball.owner!==me){
@@ -1454,6 +1459,7 @@ function maybeAutoSwitch(p,dt){
 function startSlide(pl,dx,dy){
   /* carrinho de verdade: desliza no chão de perna esticada, com atrito,
      e fica vulnerável levantando depois — nada de só um impulso */
+  if(pl.role==="GK")return false; /* goleiro não dá carrinho: ele mergulha */
   if(pl.slide>0||pl.slideCd>0||pl.recover>0||pl.down>0||pl.diveT>0)return false;
   const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;
   pl.slide=0.46;pl.slideCd=isHuman(pl)?1.55:2.1;pl.slideHit=false;
@@ -1465,6 +1471,8 @@ function startSlide(pl,dx,dy){
   return true;
 }
 function tackle(pl,p){
+  /* carrinho no goleiro é proibido, com ou sem a bola na mão dele */
+  if(G.ball.owner&&G.ball.owner.team!==p&&G.ball.owner.role==="GK")return;
   const inp=playerInput(p);
   let dx=pl.dirX,dy=pl.dirY;
   if(inp.mag>0.25){dx=inp.x/inp.mag;dy=inp.y/inp.mag;}
@@ -1478,6 +1486,7 @@ function resolveTackle(tackler,owner,clean){
   /* clean=true: pé na bola primeiro, rouba limpo. clean=false: pegou o
      adversário sem a bola — derruba, é falta, e quem deu o carrinho fica
      mais tempo no chão. A partida não para. */
+  if(owner.role==="GK")return; /* goleiro não cai nem perde a bola em carrinho */
   const op=teamOf(owner.team);
   G.ball.owner=null;G.ball.passTarget=null;G.ball.shotBy=null;
   if(clean){
@@ -1570,7 +1579,7 @@ function computePressers(){
        dobra em cima: vira cobertura em vez de enxame */
     const human=G.controlled[t];
     if(best&&isHumanTeam(t)&&human&&human.role!=="GK"&&human.down<=0&&
-       ball.owner&&ball.owner.team!==t&&dist(human,ball)<bd-24&&dist(human,ball)<210){
+       ball.owner&&ball.owner.team!==t&&ball.owner.role!=="GK"&&dist(human,ball)<bd-24&&dist(human,ball)<210){
       second=best;best=null;
     }
     _presserCache[t]=best;
@@ -1681,12 +1690,14 @@ function gkDesired(pl,dt){
   const ballSpeed=Math.hypot(ball.vx,ball.vy);
   /* saída do gol: bola solta na área e ele chega primeiro (chute a gol não
      é bola solta: quem cuida dele é a leitura de trajetória acima) */
-  if(!ball.owner&&(ball.shotBy===null||ballSpeed<260)&&distBallGoal<395&&ballSpeed<700){
+  if(!ball.owner&&(ball.shotBy===null||ballSpeed<260)&&
+     distBallGoal<(ballSpeed<240?430:395)&&ballSpeed<700){
     const tGk=dist(pl,ball)/(baseSpeed(pl)*1.14);
     let tOpp=99;
     for(const op of G.players)if(op.team===opp&&op.down<=0)
       tOpp=Math.min(tOpp,dist(op,ball)/(baseSpeed(op)*1.05));
-    if(tGk<tOpp-0.05&&tGk<1.25){
+    /* bola morta ou devagar na área é dele: sai e pega para tocar em seguida */
+    if(tGk<tOpp+(ballSpeed<240?0.18:-0.05)&&tGk<1.45){
       const lead=clamp(tGk,0,0.8)*0.75;
       aiTarget(pl,ball.x+ball.vx*lead,ball.y+ball.vy*lead,baseSpeed(pl)*1.16);return;
     }
@@ -1725,9 +1736,27 @@ function gkDesired(pl,dt){
   aiTarget(pl,tx,ty,baseSpeed(pl)*(farFromSpot?1.22:1.02));
 }
 function gkDistribute(pl){
-  /* repõe para o companheiro livre com linha limpa, sem jogar no adversário */
+  /* toca a bola de verdade: repõe para o companheiro livre com linha
+     limpa; se não há companheiro em condições (todos marcados, caídos ou
+     deslizando), lança para frente, para a ponta com mais espaço — o que
+     ele nunca faz é ficar segurando a bola e travar a partida */
   const best=bestPassTarget(pl,pl.team,false);
-  if(best)doPass(pl,pl.team,best,false);
+  if(best&&doPass(pl,pl.team,best,false))return;
+  const p=pl.team,inward=attackDir(p);
+  let leftSpace=0,rightSpace=0;
+  for(const op of G.players)if(op.team!==p&&op.role!=="GK"){
+    if(op.x<FW/2)leftSpace++;else rightSpace++;
+  }
+  const tx=FW/2+(leftSpace<=rightSpace?-200:200);
+  const ty=goalY(p)+inward*640;
+  const d=Math.hypot(tx-pl.x,ty-pl.y)||1;
+  const dx=(tx-pl.x)/d,dy=(ty-pl.y)/d;
+  G.ball.owner=null;G.ball.passTarget=null;G.ball.shotBy=null;
+  launchBall(pl,dx,dy);
+  G.ball.vx=dx*820;G.ball.vy=dy*820;
+  G.ball.noPick=pl;G.ball.noPickT=0.35;
+  pl.dirX=dx;pl.dirY=dy;pl.gkHold=0;
+  sfx.pass();pushNetEvent("pass",p);
 }
 
 /* ---------- jogadores de linha ---------- */
@@ -1785,7 +1814,9 @@ function aiDesired(pl,dt){
   }
 
   const presser=presserOf(p),cover=coverOf(p);
-  const ownerOpp=ball.owner&&ball.owner.team===opp;
+  /* goleiro adversário com a bola ninguém pressiona nem caça: a defesa
+     volta para a formação e espera ele repor — carrinho nele, nunca */
+  const ownerOpp=ball.owner&&ball.owner.team===opp&&ball.owner.role!=="GK";
   const ownerMine=ball.owner&&ball.owner.team===p;
 
   if(presser===pl){
@@ -1936,6 +1967,7 @@ function aiTackleCheck(pl,dt){
      de frente para a bola exposta — e com respiro longo entre um e outro */
   const owner=G.ball.owner;
   if(!owner||owner.team===pl.team||owner.invuln>0)return;
+  if(owner.role==="GK")return; /* inteligência nunca dá carrinho no goleiro */
   if(pl.role==="GK"||isHuman(pl))return;
   if(presserOf(pl.team)!==pl)return;
   pl.aiT-=dt;
@@ -2097,12 +2129,15 @@ function update(dt){
       pl.gkHold-=dt;
       pl.gkCheckT-=dt;
       if(pl.gkCheckT<=0){
-        pl.gkCheckT=0.1;
-        const pressed=nearestOppDist(pl)<128;
+        pl.gkCheckT=0.08;
+        const pressed=nearestOppDist(pl)<150;
         let someoneOpen=false;
         for(const tm of G.players)
-          if(tm.team===pl.team&&tm.role!=="GK"&&tm.down<=0&&nearestOppDist(tm)>118)someoneOpen=true;
-        if(pl.gkHold<=0&&(someoneOpen||pressed||pl.gkHold<-1.0))gkDistribute(pl);
+          if(tm.team===pl.team&&tm.role!=="GK"&&tm.down<=0&&nearestOppDist(tm)>105)someoneOpen=true;
+        /* toca logo: companheiro livre ou pressão adianta a reposição, e
+           no limite ele lança — segurar a bola para sempre, nunca */
+        if((pl.gkHold<=0&&(someoneOpen||pressed))||pl.gkHold<-0.75||
+           (pressed&&pl.gkHold<0.3))gkDistribute(pl);
       }
     }
   }
@@ -2111,7 +2146,8 @@ function update(dt){
     if(pl.slide<=0||pl.slideHit)continue;
     if(Math.hypot(pl.vx,pl.vy)<165)continue;
     for(const op of G.players){
-      if(op.team===pl.team||op.down>0||G.ball.owner===op)continue;
+      /* goleiro não cai em carrinho, nem sem a bola: o carrinho passa por ele */
+      if(op.team===pl.team||op.down>0||G.ball.owner===op||op.role==="GK")continue;
       if(dist(pl,op)<34){
         pl.slideHit=true;pl.slide=0;pl.recover=0.95;
         pl.slideCd=Math.max(pl.slideCd,2.2);pl.vx*=0.2;pl.vy*=0.2;
@@ -2138,6 +2174,9 @@ function update(dt){
       const total=aToward+bToward;
       let aShare=total>1?aToward/total:0.5;
       if(a.down>0)aShare=0;else if(b.down>0)aShare=1; /* caído não é empurrado */
+      /* carrinho não empurra o goleiro: quem desliza é desviado para o lado */
+      if(a.role==="GK"&&b.slide>0)aShare=0;
+      else if(b.role==="GK"&&a.slide>0)aShare=1;
       const overlap=minD-d;
       a.x=clamp(a.x-dx*overlap*aShare,15,FW-15);a.y=clamp(a.y-dy*overlap*aShare,13,FH-13);
       b.x=clamp(b.x+dx*overlap*(1-aShare),15,FW-15);b.y=clamp(b.y+dy*overlap*(1-aShare),13,FH-13);
@@ -2156,9 +2195,10 @@ function updateBall(dt){
     collideOwnedBall();
     const o=ball.owner;
     /* carrinho no dono da bola: pé na bola primeiro rouba limpo;
-       corpo no adversário sem tocar na bola derruba e é falta */
+       corpo no adversário sem tocar na bola derruba e é falta.
+       Goleiro com a bola está fora disso: não cai nem perde a bola. */
     for(const pl of G.players){
-      if(pl.team===o.team||pl.slide<=0||pl.slideHit||o.invuln>0)continue;
+      if(pl.team===o.team||pl.slide<=0||pl.slideHit||o.invuln>0||o.role==="GK")continue;
       const footX=pl.x+pl.slideDirX*31,footY=pl.y+FOOT_DY+pl.slideDirY*31;
       const footBall=Math.hypot(ball.x-footX,ball.y-footY);
       /* dono protegendo a bola com o corpo: carrinho por trás pega ele
@@ -2173,9 +2213,10 @@ function updateBall(dt){
       }
     }
     if(ball.owner){
-      /* roubo no corpo a corpo: quem pressiona de frente desarma */
+      /* roubo no corpo a corpo: quem pressiona de frente desarma —
+         menos do goleiro, que repõe a bola sem ninguém tirar da mão dele */
       for(const pl of G.players){
-        if(pl.team===o.team||pl.down>0||pl.slide>0||o.invuln>0)continue;
+        if(pl.team===o.team||pl.down>0||pl.slide>0||o.invuln>0||o.role==="GK")continue;
         const spd=Math.hypot(pl.vx,pl.vy);
         const pressing=presserOf(pl.team)===pl;
         if(dist(pl,o)<29&&(spd>245||(pressing&&spd>110))&&Math.random()<dt*(pressing?0.55:1.5)){
@@ -2250,7 +2291,7 @@ function updateBall(dt){
       /* defesa do goleiro: chute fraco ou no corpo ele encaixa;
          chute forte ele espalma para longe do gol, para o lado */
       pushBallOut(pl,nx,ny,cr);
-      if(bSpeed<=720||(bSpeed<=890&&nearD<cr-6)){
+      if(bSpeed<=800||(bSpeed<=960&&nearD<cr-6)){
         giveBall(pl);
         floatText(pl.x,pl.y-48,"ENCAIXOU!","#69f0ae");
         burst(ball.x,ball.y,8,"#d8f5c8",90);
@@ -2260,7 +2301,7 @@ function updateBall(dt){
       let side=ball.x>=FW/2?1:-1;
       if(Math.abs(ball.x-FW/2)<20)side=pl.diveDirX>=0?1:-1;
       const quality=clamp((cr-nearD+8)/22,0,1);
-      if(quality<0.45&&bSpeed>960){
+      if(quality<0.38&&bSpeed>1020){
         /* só na ponta dos dedos: desvia um pouco, mas o chute perfeito
            no canto ainda pode entrar ou sair raspando a trave */
         ball.vx=ball.vx*0.74+side*150;
