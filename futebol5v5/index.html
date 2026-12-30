@@ -123,44 +123,120 @@
     box-shadow:0 5px 16px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:0 6px 0 0;
   }
 
-  /* ---------- seleção de times ---------- */
+  /* ---------- seleção de times (prévia: clubes por liga, seleções por continente) ---------- */
   #selectScreen{position:absolute;inset:0}
   .half{position:absolute;left:0;right:0;height:50%}
   .half.top{top:0}.half.bottom{bottom:0}
   .rot{transform:rotate(180deg)}
-  .panel{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 10px;position:relative;z-index:2}
+  .panel{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 8px;position:relative;z-index:2}
   #selectScreen .half{overflow:hidden}
   .half.bottom .panel{padding-bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .panel-inner{width:min(96vw,540px);display:flex;flex-direction:column;gap:5px;max-height:100%}
-  .panel-inner>*{flex:none}
-  .flags{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-  .flag-btn{
-    height:clamp(30px,5.4dvh,52px);min-height:32px;padding:0;border:3px solid rgba(0,0,0,.45);border-radius:10px;
-    overflow:hidden;background:#222;position:relative;transition:transform .12s,box-shadow .12s,border-color .12s;
+  .panel-inner{width:min(98vw,620px);height:100%;display:flex;flex-direction:column;gap:5px}
+  .sel-tabs{display:flex;gap:6px;align-items:stretch;flex:none}
+  .sel-tabs button{
+    flex:1;min-height:36px;border:3px solid rgba(255,255,255,.85);border-radius:12px;padding:2px 4px;
+    background:rgba(6,30,12,.74);color:#fff;font-size:clamp(16px,4.6vw,21px);font-weight:800;letter-spacing:1px;
+    box-shadow:0 4px 0 rgba(0,0,0,.3);transition:transform .1s;
   }
-  .flag-btn svg{width:100%;height:100%;display:block}
-  .flag-btn:active{transform:scale(.95)}
-  .flag-btn.sel{border-color:#fff;transform:scale(1.04);z-index:1}
-  .p0 .flag-btn.sel{box-shadow:0 0 0 3px #ff3b30,0 0 18px rgba(255,59,48,.85)}
-  .p1 .flag-btn.sel{box-shadow:0 0 0 3px #2196ff,0 0 18px rgba(33,150,255,.9)}
-  .banner{
-    display:flex;align-items:center;gap:10px;border-radius:10px;padding:3px 12px 3px 5px;
-    border:3px solid rgba(255,255,255,.9);box-shadow:0 4px 0 rgba(0,0,0,.3);min-height:34px;
+  .sel-tabs button:active{transform:translateY(2px)}
+  .sel-tabs button.sel{background:linear-gradient(180deg,#ffd23e,#ff9d0a);color:#4a2400;border-color:#fff}
+  .preview-tag{
+    align-self:center;font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap;
+    background:rgba(0,0,0,.45);border:2px dashed rgba(255,255,255,.75);padding:3px 8px;border-radius:999px;
   }
-  .p0 .banner{background:linear-gradient(90deg,#c81e14,#f03a2a 60%,#8f120c)}
-  .p1 .banner{background:linear-gradient(90deg,#0d47a1,#1e88e5 60%,#0a3577)}
-  .banner .mini-flag{width:46px;height:29px;border-radius:6px;overflow:hidden;border:2px solid rgba(0,0,0,.4);flex:none}
-  .banner .mini-flag svg{width:100%;height:100%;display:block}
-  .banner .team-name{font-size:clamp(18px,5vw,28px);font-weight:800;letter-spacing:1px;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.35);flex:1;white-space:nowrap;overflow:hidden}
-  .banner .who{font-size:12px;font-weight:800;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:999px;letter-spacing:.5px;white-space:nowrap}
+  .sel-search{
+    display:flex;align-items:center;gap:6px;flex:none;min-height:36px;padding:0 6px 0 10px;
+    background:rgba(6,30,12,.74);border:2.5px solid rgba(255,255,255,.7);border-radius:12px;
+  }
+  .sel-search input{
+    flex:1;min-width:0;background:none;border:none;outline:none;color:#fff;
+    font-family:inherit;font-size:16px;font-weight:700;padding:4px 0;
+  }
+  .sel-search input::placeholder{color:rgba(255,255,255,.55)}
+  .sel-clear{
+    flex:none;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.8);
+    background:rgba(255,255,255,.15);color:#fff;font-size:16px;font-weight:800;line-height:1;padding:0;
+  }
+  .sel-browser{
+    flex:1;min-height:0;display:flex;gap:6px;padding:6px;
+    background:rgba(6,30,12,.55);border:2.5px solid rgba(255,255,255,.55);border-radius:14px;
+  }
+  .group-list{
+    width:37%;max-width:196px;flex:none;overflow-y:auto;display:flex;flex-direction:column;gap:5px;
+    padding-right:2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+  }
+  .group-btn{
+    text-align:left;border:2.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.10);color:#fff;
+    border-radius:10px;padding:6px 8px;font-size:14.5px;font-weight:800;line-height:1.15;flex:none;
+  }
+  .group-btn small{display:block;font-size:11px;font-weight:700;opacity:.88}
+  .p0 .group-btn.sel{background:linear-gradient(90deg,#c81e14,#f03a2a);border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+  .p1 .group-btn.sel{background:linear-gradient(90deg,#0d47a1,#1e88e5);border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+  .group-note{
+    flex:none;font-size:11px;font-weight:700;line-height:1.3;opacity:.92;
+    border:2px dashed rgba(255,255,255,.5);border-radius:10px;padding:6px 8px;background:rgba(0,0,0,.25);
+  }
+  .team-grid{
+    flex:1;min-width:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;
+    align-content:start;padding-right:2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+  }
+  .sel-browser.searching .group-list{display:none}
+  .sel-browser.searching .team-grid{grid-template-columns:repeat(3,1fr)}
+  .team-cell{
+    border:3px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);border-radius:12px;color:#fff;
+    padding:4px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:70px;
+    transition:transform .1s,background .12s;
+  }
+  .team-cell:active{transform:scale(.96)}
+  .team-cell .emblem{height:30px;display:flex;align-items:center;justify-content:center}
+  .team-cell .emblem svg{height:100%;width:auto;max-width:58px}
+  .team-cell .tname{
+    font-size:13px;font-weight:800;line-height:1.08;text-align:center;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .team-cell .tgroup{font-size:10.5px;font-weight:700;opacity:.9;text-align:center;line-height:1.1}
+  .team-cell .tpow{font-size:11.5px;font-weight:800;background:rgba(0,0,0,.42);color:#ffe93e;padding:1px 8px;border-radius:999px}
+  .team-cell.sel{border-color:#fff;background:rgba(255,233,62,.30)}
+  .p0 .team-cell.sel{box-shadow:0 0 0 2px #ff3b30,0 0 14px rgba(255,59,48,.7)}
+  .p1 .team-cell.sel{box-shadow:0 0 0 2px #2196ff,0 0 14px rgba(33,150,255,.75)}
+  .grid-empty{grid-column:1/-1;text-align:center;font-weight:800;font-size:15px;padding:20px 10px;line-height:1.35}
   .card{
-    display:flex;gap:8px;align-items:stretch;border:4px solid #fff;border-radius:14px;padding:6px 12px 6px 4px;
-    box-shadow:0 5px 0 rgba(0,0,0,.3);position:relative;overflow:hidden;padding-top:4px;padding-bottom:4px;
+    display:flex;gap:8px;align-items:stretch;flex:none;border:4px solid #fff;border-radius:14px;padding:4px 12px 4px 4px;
+    box-shadow:0 5px 0 rgba(0,0,0,.3);position:relative;overflow:hidden;
   }
   .p0 .card{background:linear-gradient(135deg,#ff8a7a,#f4533f 55%,#d63a28)}
   .p1 .card{background:linear-gradient(135deg,#7db9f2,#3d8fe8 55%,#1f6fd0)}
   .card::before{content:"";position:absolute;inset:0;background:
     repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 14px,transparent 14px 28px);pointer-events:none}
+  .card canvas{width:auto;aspect-ratio:220/250;height:clamp(62px,9.5dvh,96px);flex:none;position:relative}
+  .stats{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;position:relative;min-width:0}
+  .card-head{display:flex;align-items:center;gap:8px;min-width:0}
+  .mini-emblem{width:44px;height:33px;flex:none;display:flex;align-items:center;justify-content:center}
+  .mini-emblem svg{height:100%;width:auto;max-width:48px}
+  .team-name{
+    font-size:clamp(17px,4.8vw,26px);font-weight:800;letter-spacing:0;line-height:1.05;flex:1;min-width:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 rgba(0,0,0,.35);
+  }
+  .who{font-size:11px;font-weight:800;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:999px;letter-spacing:.5px;white-space:nowrap;flex:none}
+  .team-sub{font-size:12px;font-weight:800;line-height:1.15;opacity:.96;text-shadow:0 1px 0 rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .team-sub b{color:#3dff8e}
+  .stat label{font-size:clamp(12px,3.2vw,15px);font-weight:800;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.3);display:flex;justify-content:space-between}
+  .stat label b{font-size:.92em;opacity:.95}
+  .bar{height:6.5px;background:rgba(0,0,0,.45);border-radius:6px;overflow:hidden;margin-top:1px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#37e05a,#8dff57);border-radius:6px;transition:width .35s cubic-bezier(.2,1.4,.4,1)}
+  .panel-btns{display:flex;gap:10px;flex:none}
+  .big-btn{
+    flex:1;min-height:clamp(42px,6dvh,52px);border:3px solid #fff;border-radius:13px;font-size:clamp(17px,4.6vw,22px);font-weight:800;
+    color:#fff;letter-spacing:.5px;box-shadow:0 5px 0 rgba(0,0,0,.35);text-shadow:0 2px 0 rgba(0,0,0,.25);
+    transition:transform .1s,filter .15s;padding:4px 6px;
+  }
+  .big-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .btn-random{background:linear-gradient(180deg,#42b6ff,#1976e8)}
+  .btn-ready{background:linear-gradient(180deg,#ffd23e,#ff9d0a);color:#fff}
+  .btn-ready.is-ready{background:linear-gradient(180deg,#4be36a,#1da83f)}
+  .panel.locked .sel-tabs,.panel.locked .sel-search,.panel.locked .sel-browser,.panel.locked .btn-random{opacity:.55;pointer-events:none}
+  .divider{position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);z-index:5;
+    background:linear-gradient(180deg,#2196ff 0 50%,#ff3b30 50% 100%);box-shadow:0 0 10px rgba(0,0,0,.4);pointer-events:none}
   .card canvas{width:auto;aspect-ratio:220/250;height:clamp(74px,12dvh,118px);flex:none;position:relative}
   .stats{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;position:relative;min-width:0}
   .stat label{font-size:clamp(12px,3.2vw,15px);font-weight:800;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.3);display:flex;justify-content:space-between}
@@ -268,9 +344,9 @@
   .btn-orange{background:linear-gradient(180deg,#ffb03e,#f07800)}
   .keys-hint{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:4;text-align:center;pointer-events:none}
   @media (max-height:640px){
-    .card canvas{height:84px;width:70px}
-    .flag-btn{height:34px}
-    .banner{min-height:34px}.banner .mini-flag{height:28px;width:44px}
+    .card canvas{height:64px;width:56px}
+    .sel-tabs button,.sel-search{min-height:32px}
+    .team-cell{min-height:66px}.team-cell .emblem{height:28px}
     .big-btn{min-height:42px}
     .joy{width:104px;height:104px}.btn-shoot{width:80px;height:80px}
     .btn-pass,.btn-switch{width:60px;height:60px}
@@ -360,15 +436,23 @@
   #app.online.my1 #selectScreen .half.top{height:100%}
   #app.online #panel1{transform:none}
   #app.online #selectScreen .panel{padding-top:58px}
-  #app.online .panel-inner{width:min(96vw,560px);gap:10px}
-  #app.online .flag-btn{height:clamp(44px,8dvh,68px)}
-  #app.online .card canvas{height:clamp(120px,22dvh,190px)}
+  #app.online .panel-inner{width:min(96vw,700px);gap:8px}
+  #app.online .sel-tabs button{min-height:48px;font-size:clamp(19px,5.4vw,24px)}
+  #app.online .sel-search{min-height:44px}
+  #app.online .group-btn{font-size:16px;padding:9px 10px}
+  #app.online .team-grid{grid-template-columns:repeat(3,1fr)}
+  #app.online .sel-browser.searching .team-grid{grid-template-columns:repeat(4,1fr)}
+  #app.online .team-cell{min-height:106px}
+  #app.online .team-cell .emblem{height:52px}
+  #app.online .team-cell .tname{font-size:15px}
+  #app.online .card canvas{height:clamp(110px,20dvh,168px)}
   #app.online .big-btn{min-height:clamp(52px,8dvh,64px)}
   .overlay [data-action="leave"]{display:none}
   #app.online .overlay [data-action="leave"]{display:block}
   @media (max-height:640px){
-    #app.online .card canvas{height:110px}
-    #app.online .flag-btn{height:40px}
+    #app.online .card canvas{height:96px}
+    #app.online .team-cell{min-height:84px}
+    #app.online .team-cell .emblem{height:40px}
     .home-ball{width:64px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -410,7 +494,7 @@
         <h3>Online (2 celulares)</h3>
         <p>Um jogador toca em <b>Jogar online</b> e <b>Criar sala</b>, e manda o código para o outro. O outro toca em <b>Entrar com código</b>, digita o código e vocês jogam de longe, cada um na tela inteira do seu celular, sem precisar do mesmo Wi-Fi.</p>
         <h3>Modos</h3>
-        <p>Na escolha de times, o botão <b>Contra o PC</b> troca o Jogador 2 pelo computador, para jogar sozinho.</p>
+        <p>Na escolha de times, a aba <b>CLUBES</b> separa os clubes por liga (Brasileirão, Premier League, La Liga e outras) e a aba <b>SELEÇÕES</b> separa as seleções por continente. Dá para buscar pelo nome, tocar em <b>Aleatório</b> e apertar <b>Pronto</b>. Essa tela ainda é uma prévia, com alguns times de cada liga e continente; a lista completa vem depois. O botão <b>Contra o PC</b> troca o Jogador 2 pelo computador, para jogar sozinho.</p>
         <h3>No teclado</h3>
         <p>Jogador 1: <b>W A S D</b> move, <b>F</b> chuta, <b>G</b> passa, <b>R</b> troca.<br>
         Jogador 2: <b>setas</b> movem, <b>.</b> chuta, <b>,</b> passa, <b>/</b> troca.</p>
@@ -556,8 +640,160 @@ const TEAMS=[
   kit:{shirt:"#d81f2a",shirt2:"#ffd23e",shorts:"#7a0d14",socks:"#ffd23e",pattern:"star"},
   alt:{shirt:"#2b2b3a",shirt2:"#ffd23e",shorts:"#d81f2a",socks:"#2b2b3a",pattern:"star"}},
 ];
-function flagSVG(id){
+/* Organização da prévia da tela de seleção:
+   CLUBES separados por liga, SELEÇÕES separadas por continente.
+   Por enquanto são alguns times de exemplo por grupo; a lista completa
+   entra depois, é só acrescentar linhas nas tabelas abaixo.
+   Clube:   [nome, sigla do escudo, cor1, cor2, calção, desenho da camisa, força]
+   Seleção: [nome, bandeira, cor1, cor2, calção, desenho da camisa, força]
+   O escudo é desenhado simples com as cores do clube, sem copiar escudo oficial. */
+const CLUB_LEAGUES=[
+ ["Brasileirão",[
+  ["FLAMENGO","FLA","#d81f2a","#151515","#ffffff","hoops",85],
+  ["PALMEIRAS","PAL","#0a7a3d","#ffffff","#ffffff","sleeves",84],
+  ["CORINTHIANS","COR","#ffffff","#151515","#151515","band",82],
+  ["SÃO PAULO","SP","#ffffff","#d81f2a","#ffffff","band",82],
+  ["GRÊMIO","GRE","#2a9df4","#151515","#151515","stripes",81],
+  ["BAHIA","BAH","#2a9df4","#d81f2a","#ffffff","stripes",80],
+ ]],
+ ["Premier League",[
+  ["MANCHESTER CITY","MCI","#6cabdd","#ffffff","#ffffff","sleeves",90],
+  ["LIVERPOOL","LIV","#c8102e","#ffffff","#c8102e","sleeves",89],
+  ["ARSENAL","ARS","#ef0107","#ffffff","#ffffff","sleeves",88],
+  ["MANCHESTER UNITED","MUN","#da291c","#151515","#ffffff","sleeves",85],
+  ["CHELSEA","CHE","#034694","#ffffff","#034694","sleeves",85],
+  ["TOTTENHAM","TOT","#ffffff","#132257","#132257","sleeves",84],
+ ]],
+ ["La Liga",[
+  ["REAL MADRID","RMA","#ffffff","#febe10","#ffffff","sleeves",90],
+  ["BARCELONA","BAR","#a50044","#004d98","#a50044","stripes",89],
+  ["ATLÉTICO DE MADRID","ATM","#cb3524","#ffffff","#27408b","stripes",86],
+  ["SEVILLA","SEV","#ffffff","#d81f2a","#ffffff","sleeves",82],
+  ["VALENCIA","VAL","#ffffff","#151515","#151515","sleeves",80],
+ ]],
+ ["Serie A",[
+  ["INTER","INT","#0068a8","#151515","#151515","stripes",87],
+  ["MILAN","MIL","#fb090b","#151515","#ffffff","stripes",86],
+  ["JUVENTUS","JUV","#ffffff","#151515","#ffffff","stripes",85],
+  ["NAPOLI","NAP","#12a0d7","#ffffff","#ffffff","sleeves",85],
+  ["ROMA","ROM","#8e1f2f","#f0bc42","#8e1f2f","sleeves",83],
+ ]],
+ ["Bundesliga",[
+  ["BAYERN DE MUNIQUE","BAY","#dc052d","#ffffff","#dc052d","sleeves",89],
+  ["BORUSSIA DORTMUND","BVB","#fde100","#151515","#151515","sleeves",86],
+  ["BAYER LEVERKUSEN","B04","#e32221","#151515","#151515","band",85],
+  ["RB LEIPZIG","RBL","#ffffff","#dd001f","#ffffff","sleeves",83],
+  ["SCHALKE 04","S04","#004d9d","#ffffff","#ffffff","sleeves",78],
+ ]],
+ ["Ligue 1",[
+  ["PSG","PSG","#004170","#da291c","#004170","vband",89],
+  ["MARSEILLE","OM","#ffffff","#2faee0","#ffffff","sleeves",82],
+  ["MONACO","MON","#e63312","#ffffff","#ffffff","sash",82],
+  ["LYON","OL","#ffffff","#da0012","#ffffff","band",81],
+ ]],
+ ["Liga Portugal",[
+  ["BENFICA","SLB","#e30613","#ffffff","#ffffff","sleeves",84],
+  ["PORTO","FCP","#003da5","#ffffff","#ffffff","stripes",84],
+  ["SPORTING","SCP","#008057","#ffffff","#151515","hoops",83],
+  ["BRAGA","SCB","#d81f2a","#ffffff","#ffffff","sleeves",80],
+ ]],
+ ["MLS",[
+  ["INTER MIAMI","MIA","#f5b6cd","#151515","#151515","sleeves",82],
+  ["LA GALAXY","LAG","#ffffff","#00245d","#00245d","sash",79],
+  ["LAFC","LAFC","#151515","#c39e6d","#151515","sleeves",79],
+  ["NEW YORK CITY","NYC","#6cabdd","#ffffff","#ffffff","sleeves",78],
+ ]],
+ ["Liga Argentina",[
+  ["BOCA JUNIORS","BOC","#003da5","#f6b73c","#003da5","band",83],
+  ["RIVER PLATE","RIV","#ffffff","#d81f2a","#151515","sash",83],
+  ["RACING","RAC","#6cabdd","#ffffff","#151515","stripes",80],
+  ["INDEPENDIENTE","CAI","#d81f2a","#ffffff","#ffffff","sleeves",79],
+ ]],
+ ["Outras ligas",[
+  ["AJAX","AJA","#ffffff","#d2122e","#ffffff","vband",82],
+  ["CELTIC","CEL","#018749","#ffffff","#ffffff","hoops",81],
+  ["GALATASARAY","GAL","#fdb912","#a90432","#ffffff","halves",81],
+  ["AL-HILAL","HIL","#0057b8","#ffffff","#ffffff","sleeves",82],
+  ["AMÉRICA (MÉXICO)","AME","#f6d743","#002d62","#002d62","sleeves",80],
+ ]],
+];
+const NATION_GROUPS=[
+ ["América do Sul",[
+  ["URUGUAI","h:#ffffff,#5aa9e6,#ffffff,#5aa9e6,#ffffff|disc:#f6b73c","#5aa9e6","#151515","#151515","sleeves",82],
+  ["COLÔMBIA","h:#fcd116*2,#003893,#ce1126","#fcd116","#003893","#003893","sleeves",80],
+  ["CHILE","canton:#ffffff,#0039a6,#d52b1e","#d52b1e","#0039a6","#0039a6","sleeves",78],
+  ["PERU","v:#d91023,#ffffff,#d91023","#ffffff","#d91023","#ffffff","sash",76],
+ ]],
+ ["Europa",[
+  ["FRANÇA","v:#0055a4,#ffffff,#ef4135","#0055a4","#ffffff","#ffffff","sleeves",89],
+  ["INGLATERRA","cross:#ffffff,#ce1124","#ffffff","#00247d","#00247d","sleeves",87],
+  ["HOLANDA","h:#ae1c28,#ffffff,#21468b","#ff7f00","#ffffff","#ffffff","sleeves",86],
+  ["ITÁLIA","v:#009246,#ffffff,#ce2b37","#0064aa","#ffffff","#ffffff","sleeves",85],
+ ]],
+ ["África",[
+  ["MARROCOS","plain:#c1272d|star:#006233","#c1272d","#006233","#006233","sleeves",82],
+  ["SENEGAL","v:#00853f,#fdef42,#e31b23|star:#00853f","#ffffff","#00853f","#ffffff","sleeves",80],
+  ["NIGÉRIA","v:#008751,#ffffff,#008751","#008751","#ffffff","#ffffff","sleeves",79],
+  ["CAMARÕES","v:#007a5e,#ce1126,#fcd116|star:#fcd116","#007a5e","#ce1126","#ce1126","sleeves",78],
+  ["EGITO","h:#ce1126,#ffffff,#151515","#ce1126","#ffffff","#ffffff","sleeves",77],
+ ]],
+ ["Ásia",[
+  ["JAPÃO","disc:#ffffff,#bc002d","#001e60","#ffffff","#001e60","sleeves",80],
+  ["COREIA DO SUL","disc2:#ffffff,#cd2e3a,#0047a0","#cd2e3a","#151515","#151515","sleeves",79],
+  ["IRÃ","h:#239f40,#ffffff,#da0000","#ffffff","#239f40","#ffffff","sleeves",78],
+  ["ARÁBIA SAUDITA","plain:#165d31|band:#ffffff","#165d31","#ffffff","#ffffff","sleeves",76],
+ ]],
+ ["América do Norte e Central",[
+  ["MÉXICO","v:#006847,#ffffff,#ce1126|disc:#8a5a12","#006847","#ffffff","#ffffff","sleeves",80],
+  ["CANADÁ","v:#d80621,#ffffff*2,#d80621|disc:#d80621","#d80621","#ffffff","#d80621","sleeves",78],
+  ["COSTA RICA","h:#002b7f,#ffffff,#ce1126*2,#ffffff,#002b7f","#ce1126","#002b7f","#002b7f","sleeves",75],
+ ]],
+ ["Oceania",[
+  ["AUSTRÁLIA","plain:#00247d|star:#ffffff","#f6d743","#00843d","#00843d","sleeves",78],
+  ["NOVA ZELÂNDIA","plain:#00247d|star:#ce1126","#ffffff","#151515","#151515","sleeves",74],
+  ["FIJI","canton:#68bfe5,#012169,#68bfe5","#ffffff","#68bfe5","#ffffff","sleeves",68],
+  ["PAPUA-NOVA GUINÉ","diag:#151515,#ce1126|star:#fcd116","#fcd116","#151515","#151515","sleeves",66],
+ ]],
+];
+(function buildCatalog(){
+  /* os 8 times que já existiam entram na organização nova */
+  const known={arg:["sel","América do Sul"],bra:["sel","América do Sul"],
+    ger:["sel","Europa"],por:["sel","Europa"],esp:["sel","Europa"],
+    usa:["sel","América do Norte e Central"],ind:["sel","Ásia"],
+    star:["club","Outras ligas"]};
+  TEAMS.forEach(t=>{const k=known[t.id]||["sel","Europa"];t.kind=k[0];t.group=k[1];
+    if(t.kind==="club")t.badge={ini:"★",c1:t.kit.shirt,c2:t.kit.shirt2,pattern:"star"};});
+  const skins=["#f6cf9f","#f2c49b","#e8b083","#d99a68","#c98a5e","#a96b3f","#8a5a33"];
+  const hairs=["#14100c","#241a12","#4a2f1d","#8a5a24","#101010","#2e1c10"];
+  const hash=str=>{let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h;};
+  const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function add(kind,group,name,emblem,c1,c2,shorts,pattern,power){
+    const h=hash(name);
+    const t={id:"t"+TEAMS.length,name:name,kind:kind,group:group,
+      power:power,
+      speed:clampN(power+((h>>3)%13)-6,55,97),
+      strong:clampN(power+((h>>7)%13)-6,55,97),
+      respawn:clampN(Math.round(3+(power-65)/8),3,7),
+      skin:skins[h%skins.length],hair:hairs[(h>>4)%hairs.length],hairStyle:(h>>6)%8,
+      kit:{shirt:c1,shirt2:c2,shorts:shorts,socks:pattern==="hoops"?c2:c1,pattern:pattern},
+      alt:{shirt:c2,shirt2:c1,shorts:c1,socks:c2,pattern:pattern}};
+    if(kind==="club")t.badge={ini:emblem,c1:c1,c2:c2,pattern:pattern};
+    else t.flagSpec=emblem;
+    TEAMS.push(t);
+  }
+  CLUB_LEAGUES.forEach(([league,clubs])=>clubs.forEach(c=>
+    add("club",league,c[0],c[1],c[2],c[3],c[4],c[5],c[6])));
+  NATION_GROUPS.forEach(([continent,nations])=>nations.forEach(n=>
+    add("sel",continent,n[0],n[1],n[2],n[3],n[4],n[5],n[6])));
+})();
+const SEL_GROUPS={
+  club:CLUB_LEAGUES.map(g=>g[0]),
+  sel:["América do Sul","Europa","África","Ásia","América do Norte e Central","Oceania"],
+};
+function flagSVG(team){
+  const id=typeof team==="string"?team:team.id;
   const o='<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true">',c='</svg>';
+  if(team&&typeof team==="object"&&team.flagSpec)return o+flagSpecSVG(team.flagSpec)+c;
   switch(id){
     case "arg":return o+'<rect width="60" height="40" fill="#fff"/><rect width="60" height="13.4" fill="#74c7ee"/><rect y="26.6" width="60" height="13.4" fill="#74c7ee"/><circle cx="30" cy="20" r="5" fill="#f6b73c" stroke="#d98a12" stroke-width="1.4"/>'+c;
     case "ger":return o+'<rect width="60" height="13.4" fill="#151515"/><rect y="13.3" width="60" height="13.4" fill="#dd2027"/><rect y="26.6" width="60" height="13.4" fill="#ffcf00"/>'+c;
@@ -569,8 +805,59 @@ function flagSVG(id){
     case "esp":return o+'<rect width="60" height="40" fill="#d81f2a"/><rect y="10" width="60" height="20" fill="#ffc400"/><rect x="17" y="15" width="8" height="10" rx="1.5" fill="#d81f2a" stroke="#8a5a12"/>'+c;
     case "star":return o+'<rect width="60" height="40" fill="#d81f2a"/><polygon points="30,5 35.6,15.6 47.4,16.8 38.6,24.6 41.4,36 30,29.6 18.6,36 21.4,24.6 12.6,16.8 24.4,15.6" fill="#ffd23e"/>'+c;
   }
-  return o+c;
+  return o+'<rect width="60" height="40" fill="#54616d"/>'+c;
 }
+/* bandeira simples a partir da receita: "h:cor,cor*2,cor|star:cor" */
+function flagSpecSVG(spec){
+  const parts=spec.split("|"),base=parts[0],colon=base.indexOf(":");
+  const type=base.slice(0,colon),cols=base.slice(colon+1).split(",");
+  let s="";
+  const stripes=(vertical)=>{
+    const items=cols.map(x=>{const a=x.split("*");return{col:a[0],w:+(a[1]||1)};});
+    const total=items.reduce((a,b)=>a+b.w,0);let pos=0;
+    items.forEach(it=>{const size=(vertical?60:40)*it.w/total;
+      s+=vertical?'<rect x="'+pos+'" width="'+(size+.5)+'" height="40" fill="'+it.col+'"/>'
+                 :'<rect y="'+pos+'" width="60" height="'+(size+.5)+'" fill="'+it.col+'"/>';
+      pos+=size;});
+  };
+  if(type==="h")stripes(false);
+  else if(type==="v")stripes(true);
+  else if(type==="cross")s='<rect width="60" height="40" fill="'+cols[0]+'"/><rect x="25" width="10" height="40" fill="'+cols[1]+'"/><rect y="15" width="60" height="10" fill="'+cols[1]+'"/>';
+  else if(type==="canton")s='<rect width="60" height="40" fill="'+cols[0]+'"/><rect y="20" width="60" height="20" fill="'+(cols[2]||cols[0])+'"/><rect width="24" height="20" fill="'+cols[1]+'"/><circle cx="12" cy="10" r="3.4" fill="#fff"/>';
+  else if(type==="disc")s='<rect width="60" height="40" fill="'+cols[0]+'"/><circle cx="30" cy="20" r="9" fill="'+cols[1]+'"/>';
+  else if(type==="disc2")s='<rect width="60" height="40" fill="'+cols[0]+'"/><path d="M21 20a9 9 0 0 1 18 0z" fill="'+cols[1]+'"/><path d="M21 20a9 9 0 0 0 18 0z" fill="'+cols[2]+'"/>';
+  else if(type==="diag")s='<rect width="60" height="40" fill="'+cols[0]+'"/><polygon points="0,40 60,0 60,40" fill="'+cols[1]+'"/>';
+  else s='<rect width="60" height="40" fill="'+cols[0]+'"/>';
+  parts.slice(1).forEach(ov=>{
+    const i=ov.indexOf(":"),k=ov.slice(0,i),col=ov.slice(i+1);
+    if(k==="star")s+='<polygon points="30,11 33,17.4 40,18 34.8,22.4 36.4,29 30,25.4 23.6,29 25.2,22.4 20,18 27,17.4" fill="'+col+'"/>';
+    else if(k==="disc")s+='<circle cx="30" cy="20" r="5.5" fill="'+col+'"/>';
+    else if(k==="band")s+='<rect x="8" y="16" width="44" height="8" rx="2" fill="'+col+'"/>';
+  });
+  return s;
+}
+/* escudo simples desenhado com as cores do clube (não é o escudo oficial) */
+function badgeSVG(team){
+  const b=team.badge||{ini:"?",c1:team.kit.shirt,c2:team.kit.shirt2,pattern:team.kit.pattern};
+  const shield="M30 3 L53 9 V32 C53 47 43 57 30 63 C17 57 7 47 7 32 V9 Z";
+  const uid="bd"+team.id;
+  let fill='<rect width="60" height="66" fill="'+b.c1+'"/>';
+  if(b.pattern==="stripes")fill+='<rect x="13" width="9" height="66" fill="'+b.c2+'"/><rect x="31" width="9" height="66" fill="'+b.c2+'"/><rect x="49" width="9" height="66" fill="'+b.c2+'"/>';
+  else if(b.pattern==="hoops")fill+='<rect y="14" width="60" height="9" fill="'+b.c2+'"/><rect y="32" width="60" height="9" fill="'+b.c2+'"/><rect y="50" width="60" height="9" fill="'+b.c2+'"/>';
+  else if(b.pattern==="sash")fill+='<polygon points="0,52 60,6 60,24 0,66" fill="'+b.c2+'"/>';
+  else if(b.pattern==="halves")fill+='<rect x="30" width="30" height="66" fill="'+b.c2+'"/>';
+  else if(b.pattern==="band")fill+='<rect y="24" width="60" height="15" fill="'+b.c2+'"/>';
+  else if(b.pattern==="vband")fill+='<rect x="23" width="14" height="66" fill="'+b.c2+'"/>';
+  else if(b.pattern==="star")fill+='<polygon points="30,10 35,21 47,22 38,30 41,42 30,35 19,42 22,30 13,22 25,21" fill="'+b.c2+'"/>';
+  else fill+='<rect width="60" height="13" fill="'+b.c2+'"/>';
+  const ini=b.ini==="★"?"":b.ini;
+  return '<svg viewBox="0 0 60 66" aria-hidden="true"><defs><clipPath id="'+uid+'"><path d="'+shield+'"/></clipPath></defs>'+
+    '<g clip-path="url(#'+uid+')">'+fill+'</g>'+
+    '<path d="'+shield+'" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="3"/>'+
+    (ini?'<text x="30" y="41" text-anchor="middle" font-family="inherit" font-size="'+(ini.length>3?13:16)+'" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.55)" stroke-width="3.5" paint-order="stroke">'+ini+'</text>':"")+
+    '</svg>';
+}
+function emblemSVG(team){return team.kind==="club"?badgeSVG(team):flagSVG(team);}
 
 /* ================= Áudio (apito, chute, gol) ================= */
 let AC=null;
@@ -665,6 +952,9 @@ function drawChibi(ctx,team,kit,o){
   else if(kit.pattern==="hoops"){ctx.fillRect(-12,-3,24,4.4);ctx.fillRect(-12,4.6,24,4.4);}
   else if(kit.pattern==="sash"){ctx.save();ctx.rotate(.62);ctx.fillRect(-16,-3.4,32,6.4);ctx.restore();}
   else if(kit.pattern==="sleeves"){ctx.fillRect(-12,-10,5.4,11);ctx.fillRect(6.6,-10,5.4,11);ctx.fillRect(-12,7.6,24,3);}
+  else if(kit.pattern==="halves"){ctx.fillRect(0,-10,12,21);}
+  else if(kit.pattern==="band"){ctx.fillRect(-12,-3.4,24,7);}
+  else if(kit.pattern==="vband"){ctx.fillRect(-3.4,-10,6.8,21);}
   else if(kit.pattern==="star"){
     ctx.beginPath();const cx=0,cy=0.5,R=7.4,r2=3.1;
     for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rad=i%2?r2:R;
@@ -816,34 +1106,77 @@ function setSwitchMode(p,mode,opts){
   if(NET.active&&p===NET.myTeam&&!(opts&&opts.remote))netSendCtrl({t:"switchMode",mode:mode});
 }
 const $=id=>document.getElementById(id);
+/* estado da navegação da prévia, um para cada jogador:
+   aba (clubes/seleções), grupo aberto em cada aba e busca */
+const selUI=[0,1].map(p=>{
+  const t=TEAMS[sel.team[p]];
+  return {tab:t.kind,group:{club:SEL_GROUPS.club[0],sel:SEL_GROUPS.sel[0]},query:""};
+});
+selUI.forEach((ui,p)=>{ui.group[TEAMS[sel.team[p]].kind]=TEAMS[sel.team[p]].group;});
+const normName=str=>str.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function teamsOfGroup(kind,group){
+  return TEAMS.map((t,i)=>({t:t,i:i})).filter(x=>x.t.kind===kind&&x.t.group===group);
+}
 function buildPanel(p){
   const el=$("panel"+p);
   el.innerHTML=
    '<div class="panel-inner">'+
-    '<div class="flags" role="group" aria-label="Times do jogador '+(p+1)+'">'+
-      TEAMS.map((t,i)=>'<button class="flag-btn" data-team="'+i+'" aria-label="'+t.name+'">'+flagSVG(t.id)+'</button>').join("")+
+    '<div class="sel-tabs" role="tablist" aria-label="Clubes ou seleções do jogador '+(p+1)+'">'+
+      '<button role="tab" data-tab="club">CLUBES</button>'+
+      '<button role="tab" data-tab="sel">SELEÇÕES</button>'+
     '</div>'+
-    '<div class="banner"><div class="mini-flag"></div><div class="team-name"></div><div class="who">JOGADOR '+(p+1)+'</div></div>'+
+    '<div class="sel-search"><span aria-hidden="true">🔎</span>'+
+      '<input type="search" placeholder="Buscar time..." aria-label="Buscar time pelo nome" autocomplete="off">'+
+      '<button class="sel-clear hidden" aria-label="Limpar busca">×</button>'+
+      '<span class="preview-tag" title="Prévia da nova tela: alguns times por liga e continente; a lista completa vem depois">PRÉVIA</span>'+
+    '</div>'+
+    '<div class="sel-browser">'+
+      '<div class="group-list" role="listbox" aria-label="Ligas e continentes"></div>'+
+      '<div class="team-grid" role="group" aria-label="Times do jogador '+(p+1)+'"></div>'+
+    '</div>'+
     '<div class="card"><canvas width="220" height="250"></canvas><div class="stats">'+
+      '<div class="card-head"><div class="mini-emblem"></div><div class="team-name"></div><div class="who">JOGADOR '+(p+1)+'</div></div>'+
+      '<div class="team-sub"></div>'+
       ["Força|power","Velocidade|speed","Resistência|strong"].map(x=>{
         const a=x.split("|");
         return '<div class="stat"><label>'+a[0]+' <b data-v="'+a[1]+'"></b></label><div class="bar"><i data-bar="'+a[1]+'"></i></div></div>';
       }).join("")+
-      '<div class="respawn">Renascimento: <b data-v="respawn"></b></div>'+
     '</div></div>'+
     '<div class="panel-btns">'+
       '<button class="big-btn btn-random">🎲 Aleatório</button>'+
       '<button class="big-btn btn-ready">Pronto</button>'+
     '</div>'+
    '</div>';
-  el.querySelectorAll(".flag-btn").forEach(b=>b.addEventListener("click",()=>{
-    audio();sel.team[p]=+b.dataset.team;setReady(p,false);refreshPanel(p);sfx.click();
-    if(NET.active&&p===NET.myTeam){NET.localReady=false;sendTeamState();updateOnlineSelectStatus();}
-  }));
+  el.querySelector(".sel-tabs").addEventListener("click",e=>{
+    const b=e.target.closest("[data-tab]");if(!b)return;
+    audio();selUI[p].tab=b.dataset.tab;selUI[p].query="";
+    el.querySelector(".sel-search input").value="";
+    renderBrowser(p);sfx.click();
+  });
+  el.querySelector(".group-list").addEventListener("click",e=>{
+    const b=e.target.closest("[data-group]");if(!b)return;
+    audio();selUI[p].group[selUI[p].tab]=b.dataset.group;
+    renderBrowser(p);sfx.click();
+  });
+  el.querySelector(".team-grid").addEventListener("click",e=>{
+    const b=e.target.closest("[data-team]");if(!b)return;
+    audio();pickTeam(p,+b.dataset.team);sfx.click();
+  });
+  const search=el.querySelector(".sel-search input");
+  search.addEventListener("input",()=>{
+    selUI[p].query=search.value.trim();
+    renderBrowser(p);
+  });
+  search.addEventListener("keydown",e=>{if(e.key==="Enter")search.blur();});
+  el.querySelector(".sel-clear").addEventListener("click",()=>{
+    audio();search.value="";selUI[p].query="";renderBrowser(p);sfx.click();
+  });
   el.querySelector(".btn-random").addEventListener("click",()=>{
     audio();let n;do{n=Math.floor(Math.random()*TEAMS.length);}while(n===sel.team[p]);
-    sel.team[p]=n;setReady(p,false);refreshPanel(p);sfx.click();
-    if(NET.active&&p===NET.myTeam){NET.localReady=false;sendTeamState();updateOnlineSelectStatus();}
+    const t=TEAMS[n];
+    selUI[p].tab=t.kind;selUI[p].group[t.kind]=t.group;selUI[p].query="";
+    el.querySelector(".sel-search input").value="";
+    renderBrowser(p);pickTeam(p,n);sfx.click();
   });
   el.querySelector(".btn-ready").addEventListener("click",()=>{
     audio();setReady(p,!sel.ready[p]);sfx.click();
@@ -853,7 +1186,47 @@ function buildPanel(p){
     }
     if(sel.ready[0]&&(sel.ready[1]||G.cpu))startMatch();
   });
+  renderBrowser(p);
   refreshPanel(p);
+}
+function pickTeam(p,i){
+  sel.team[p]=i;setReady(p,false);refreshPanel(p);
+  if(NET.active&&p===NET.myTeam){NET.localReady=false;sendTeamState();updateOnlineSelectStatus();}
+}
+function renderBrowser(p){
+  const el=$("panel"+p),ui=selUI[p];
+  el.querySelectorAll("[data-tab]").forEach(b=>{
+    b.classList.toggle("sel",b.dataset.tab===ui.tab);
+    b.setAttribute("aria-selected",b.dataset.tab===ui.tab?"true":"false");
+  });
+  el.querySelector(".sel-clear").classList.toggle("hidden",!ui.query);
+  const browser=el.querySelector(".sel-browser");
+  browser.classList.toggle("searching",!!ui.query);
+  el.querySelector(".group-list").innerHTML=
+    SEL_GROUPS[ui.tab].map(g=>{
+      const n=teamsOfGroup(ui.tab,g).length;
+      return '<button class="group-btn'+(g===ui.group[ui.tab]?" sel":"")+'" data-group="'+g+'" role="option" aria-selected="'+(g===ui.group[ui.tab])+'">'+
+        g+'<small>'+n+(n===1?" time":" times")+'</small></button>';
+    }).join("")+
+    '<div class="group-note">Prévia: alguns times por '+(ui.tab==="club"?"liga":"continente")+'. A lista completa vem depois.</div>';
+  let list;
+  if(ui.query){
+    const q=normName(ui.query);
+    list=TEAMS.map((t,i)=>({t:t,i:i}))
+      .filter(x=>normName(x.t.name).includes(q))
+      .sort((a,b)=>(normName(b.t.name).startsWith(q)-normName(a.t.name).startsWith(q))||(b.t.power-a.t.power))
+      .slice(0,30);
+  }else{
+    list=teamsOfGroup(ui.tab,ui.group[ui.tab]);
+  }
+  el.querySelector(".team-grid").innerHTML=list.length?list.map(x=>
+    '<button class="team-cell'+(x.i===sel.team[p]?" sel":"")+'" data-team="'+x.i+'" aria-label="'+x.t.name+', força '+x.t.power+'">'+
+      '<span class="emblem">'+emblemSVG(x.t)+'</span>'+
+      '<span class="tname">'+x.t.name+'</span>'+
+      (ui.query?'<span class="tgroup">'+x.t.group+'</span>':"")+
+      '<span class="tpow">Força '+x.t.power+'</span>'+
+    '</button>').join("")
+    :'<div class="grid-empty">Nenhum time com esse nome na prévia.<br>Limpa a busca para ver as '+(ui.tab==="club"?"ligas":"seleções")+'.</div>';
 }
 function setReady(p,v){
   sel.ready[p]=v;
@@ -863,15 +1236,20 @@ function setReady(p,v){
   btn.textContent=v?"Pronto ✓":"Pronto";
 }
 function refreshPanel(p){
-  const el=$("panel"+p),t=TEAMS[sel.team[p]];
-  el.querySelectorAll(".flag-btn").forEach((b,i)=>b.classList.toggle("sel",i===sel.team[p]));
-  el.querySelector(".mini-flag").innerHTML=flagSVG(t.id);
-  el.querySelector(".team-name").textContent=t.name;
+  const el=$("panel"+p),t=TEAMS[sel.team[p]]||TEAMS[4];
+  el.querySelectorAll(".team-cell").forEach(b=>
+    b.classList.toggle("sel",+b.dataset.team===sel.team[p]));
+  el.querySelector(".mini-emblem").innerHTML=emblemSVG(t);
+  const nameEl=el.querySelector(".team-name");
+  nameEl.textContent=t.name;
+  nameEl.style.fontSize=t.name.length>17?"15px":(t.name.length>13?"17px":"");
+  el.querySelector(".team-sub").innerHTML=
+    (t.kind==="club"?"Clube · ":"Seleção · ")+t.group+
+    ' · Renasce: <b>'+t.respawn+'s</b>';
   ["power","speed","strong"].forEach(k=>{
     el.querySelector('[data-v="'+k+'"]').textContent=t[k];
     el.querySelector('[data-bar="'+k+'"]').style.width=t[k]+"%";
   });
-  el.querySelector('[data-v="respawn"]').textContent=t.respawn+"s";
   const cv=el.querySelector("canvas"),ctx=cv.getContext("2d");
   ctx.clearRect(0,0,cv.width,cv.height);
   ctx.fillStyle="rgba(0,0,0,.22)";ctx.beginPath();ctx.ellipse(110,228,58,13,0,0,7);ctx.fill();
@@ -1013,7 +1391,7 @@ const G={
   controlled:[null,null],charging:[null,null],particles:[],cam:[{x:FW/2,y:FH/2},{x:FW/2,y:FH/2}],
   cpu:false,golden:false,kickoffTeam:0,pausedFrom:null,lastScorer:null,shake:0,
 };
-const teamOf=p=>TEAMS[sel.team[p]];
+const teamOf=p=>TEAMS[sel.team[p]]||TEAMS[4];
 /* REGRA: o goleiro tem inteligência própria e NUNCA é controlado pelo
    jogador — nem pela troca automática/semi/manual, nem pelo botão TROCAR,
    nem com a bola na mão na reposição. Vale no local, contra o PC e no
@@ -1174,8 +1552,8 @@ function startMatch(){
   resizeCanvas();
   makePlayers();
   G.score=[0,0];G.timeLeft=MATCH_TIME;G.golden=false;
-  $("sbFlag0").innerHTML=flagSVG(teamOf(0).id);
-  $("sbFlag1").innerHTML=flagSVG(teamOf(1).id);
+  $("sbFlag0").innerHTML=emblemSVG(teamOf(0));
+  $("sbFlag1").innerHTML=emblemSVG(teamOf(1));
   $("sbScore0").style.background="rgba(160,20,14,.92)";
   $("sbScore1").style.background="rgba(13,60,150,.92)";
   hideOverlays();hideBanners();
